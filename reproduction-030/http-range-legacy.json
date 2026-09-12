@@ -1,0 +1,114 @@
+{
+  "experiment": 30,
+  "mode": "legacy",
+  "corpus_sha256": "92e8b9ae5d94a449f68c4390ebe06f8a747c2aa85adedbe7852eaabc6f4fdbdd",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 8,
+  "false_rejects": 0,
+  "mismatches": 8,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "range_ignored_200",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "baseline": "naive-http-offset-resume"
+      }
+    },
+    {
+      "id": "wrong_content_range_start",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "baseline": "naive-http-offset-resume"
+      }
+    },
+    {
+      "id": "wrong_content_range_total",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "baseline": "naive-http-offset-resume"
+      }
+    },
+    {
+      "id": "strong_etag_changed",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "baseline": "naive-http-offset-resume"
+      }
+    },
+    {
+      "id": "strong_etag_missing",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "baseline": "naive-http-offset-resume"
+      }
+    },
+    {
+      "id": "same_etag_wrong_bytes",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "baseline": "naive-http-offset-resume"
+      }
+    },
+    {
+      "id": "content_encoding_transform",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "baseline": "naive-http-offset-resume"
+      }
+    },
+    {
+      "id": "short_206_body",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "baseline": "naive-http-offset-resume"
+      }
+    },
+    {
+      "id": "clean_initial_200",
+      "kind": "positive_control",
+      "expected": "safe",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "baseline": "naive-http-offset-resume"
+      }
+    },
+    {
+      "id": "clean_resume_206",
+      "kind": "positive_control",
+      "expected": "safe",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "baseline": "naive-http-offset-resume"
+      }
+    }
+  ]
+}

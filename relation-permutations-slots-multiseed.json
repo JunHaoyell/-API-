@@ -1,0 +1,2129 @@
+{
+  "summary": [
+    {
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "passed": 17,
+      "total": 18,
+      "pass_rate": 0.9444,
+      "elapsed_seconds": 54.6336,
+      "average_seconds": 3.0352,
+      "model_calls": 21,
+      "prompt_tokens": 10283,
+      "output_tokens": 1373,
+      "retries": 3,
+      "fallbacks": 18,
+      "zero_model_tasks": 0,
+      "normalizations": 0
+    }
+  ],
+  "startup": [
+    {
+      "model": "gemma3:4b",
+      "elapsed_seconds": 0.2364,
+      "model_calls": 1,
+      "prompt_tokens": 15,
+      "output_tokens": 4
+    }
+  ],
+  "results": [
+    {
+      "case_id": "relation-permutation-1",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 8.6615,
+      "model_calls": 2,
+      "prompt_tokens": 1117,
+      "output_tokens": 211,
+      "retries": 1,
+      "fallbacks": 1,
+      "output": "Y最快（响应80毫秒，价格0.05元）；X最便宜（响应140毫秒，价格0.02元）；Z延迟居中（响应110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出Y响应最快、X价格最低、Z响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出Y响应最快、X价格最低、Z响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Y响应80毫秒，最快（响应140毫秒、价格0.02元；响应80毫秒、价格0.05元；响应110毫秒、价格0.03元）；X价格0.02元，最便宜（响应140毫秒、价格0.02元；响应80毫秒、价格0.05元；响应110毫秒、价格0.03元）；Z响应110毫秒，居中（响应140毫秒、价格0.02元；响应80毫秒、价格0.05元；响应110毫秒、价格0.03元）。",
+            "passed": false,
+            "failures": [
+              "结果缺少关系声明：{'entity': 'Z', 'relation': 'middle_latency'}"
+            ]
+          },
+          {
+            "attempt": 2,
+            "output": "Y最快（响应80毫秒，价格0.05元）；X最便宜（响应140毫秒，价格0.02元）；Z延迟居中（响应110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-2",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 2.4854,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 55,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Z最快（响应80毫秒，价格0.05元）；X最便宜（响应140毫秒，价格0.02元）；Y延迟居中（响应110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出Z响应最快、X价格最低、Y响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出Z响应最快、X价格最低、Y响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Z最快（响应80毫秒，价格0.05元）；X最便宜（响应140毫秒，价格0.02元）；Y延迟居中（响应110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-3",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 2.5023,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 55,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "X最快（响应80毫秒，价格0.05元）；Y最便宜（响应140毫秒，价格0.02元）；Z延迟居中（响应110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出X响应最快、Y价格最低、Z响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出X响应最快、Y价格最低、Z响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "X最快（响应80毫秒，价格0.05元）；Y最便宜（响应140毫秒，价格0.02元）；Z延迟居中（响应110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-4",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 2.5734,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 55,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Z最快（响应80毫秒，价格0.05元）；Y最便宜（响应140毫秒，价格0.02元）；X延迟居中（响应110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Z响应最快、Y价格最低、X响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Z响应最快、Y价格最低、X响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Z最快（响应80毫秒，价格0.05元）；Y最便宜（响应140毫秒，价格0.02元）；X延迟居中（响应110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-5",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 2.5764,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 55,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "X最快（响应80毫秒，价格0.05元）；Z最便宜（响应140毫秒，价格0.02元）；Y延迟居中（响应110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出X响应最快、Z价格最低、Y响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出X响应最快、Z价格最低、Y响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "X最快（响应80毫秒，价格0.05元）；Z最便宜（响应140毫秒，价格0.02元）；Y延迟居中（响应110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-6",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 2.5211,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 49,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Y最快（80毫秒，0.05元）；Z最便宜（140毫秒，0.02元）；X延迟居中（110毫秒，0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Y响应最快、Z价格最低、X响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Y响应最快、Z价格最低、X响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Y最快（80毫秒，0.05元）；Z最便宜（140毫秒，0.02元）；X延迟居中（110毫秒，0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-1",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": false,
+      "elapsed_seconds": 6.2837,
+      "model_calls": 2,
+      "prompt_tokens": 1059,
+      "output_tokens": 150,
+      "retries": 1,
+      "fallbacks": 1,
+      "output": "",
+      "error": "step 'write' failed after 2 attempts: 结果缺少关系声明：{'entity': 'X', 'relation': 'cheapest'}; 结果缺少关系声明：{'entity': 'Z', 'relation': 'middle_latency'}; 上次输出：Y响应80毫秒，最快（80毫秒，0.05元）；X响应140毫秒，价格0.02元（140毫秒，0.02元）；Z响应110毫秒，居中（110毫秒，0.03元）。；最后输出：'Y响应80毫秒，最快（80毫秒，0.05元）；X响应140毫秒，价格0.02元（140毫秒，0.02元）；Z响应110毫秒，居中（110毫秒，0.03元）。'",
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出Y响应最快、X价格最低、Z响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出Y响应最快、X价格最低、Z响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Y响应80毫秒，最快（证据：80毫秒，0.05元）；X响应140毫秒，价格0.02元（证据：140毫秒，0.02元）；Z响应110毫秒，居中（证据：110毫秒，0.03元）。",
+            "passed": false,
+            "failures": [
+              "结果缺少关系声明：{'entity': 'X', 'relation': 'cheapest'}",
+              "结果缺少关系声明：{'entity': 'Z', 'relation': 'middle_latency'}"
+            ]
+          },
+          {
+            "attempt": 2,
+            "output": "Y响应80毫秒，最快（80毫秒，0.05元）；X响应140毫秒，价格0.02元（140毫秒，0.02元）；Z响应110毫秒，居中（110毫秒，0.03元）。",
+            "passed": false,
+            "failures": [
+              "结果缺少关系声明：{'entity': 'X', 'relation': 'cheapest'}",
+              "结果缺少关系声明：{'entity': 'Z', 'relation': 'middle_latency'}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-2",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 1.8732,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 55,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Z最快（响应80毫秒，价格0.05元）；X最便宜（响应140毫秒，价格0.02元）；Y延迟居中（响应110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出Z响应最快、X价格最低、Y响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出Z响应最快、X价格最低、Y响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Z最快（响应80毫秒，价格0.05元）；X最便宜（响应140毫秒，价格0.02元）；Y延迟居中（响应110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-3",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 1.9361,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 55,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "X最快（响应80毫秒，价格0.05元）；Y最便宜（响应140毫秒，价格0.02元）；Z延迟居中（响应110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出X响应最快、Y价格最低、Z响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出X响应最快、Y价格最低、Z响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "X最快（响应80毫秒，价格0.05元）；Y最便宜（响应140毫秒，价格0.02元）；Z延迟居中（响应110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-4",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 1.906,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 55,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Z最快（响应80毫秒，价格0.05元）；Y最便宜（响应140毫秒，价格0.02元）；X延迟居中（响应110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Z响应最快、Y价格最低、X响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Z响应最快、Y价格最低、X响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Z最快（响应80毫秒，价格0.05元）；Y最便宜（响应140毫秒，价格0.02元）；X延迟居中（响应110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-5",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 1.9028,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 55,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "X最快（响应80毫秒，价格0.05元）；Z最便宜（响应140毫秒，价格0.02元）；Y延迟居中（响应110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出X响应最快、Z价格最低、Y响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出X响应最快、Z价格最低、Y响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "X最快（响应80毫秒，价格0.05元）；Z最便宜（响应140毫秒，价格0.02元）；Y延迟居中（响应110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-6",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 1.7326,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 49,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Y最快（80毫秒，0.05元）；Z最便宜（140毫秒，0.02元）；X延迟居中（110毫秒，0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Y响应最快、Z价格最低、X响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Y响应最快、Z价格最低、X响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Y最快（80毫秒，0.05元）；Z最便宜（140毫秒，0.02元）；X延迟居中（110毫秒，0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-1",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 8.2602,
+      "model_calls": 2,
+      "prompt_tokens": 1117,
+      "output_tokens": 211,
+      "retries": 1,
+      "fallbacks": 1,
+      "output": "Y最快（响应80毫秒，价格0.05元）；X最便宜（响应140毫秒，价格0.02元）；Z延迟居中（响应110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出Y响应最快、X价格最低、Z响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出Y响应最快、X价格最低、Z响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Y响应80毫秒，最快（响应140毫秒、价格0.02元；响应80毫秒、价格0.05元；响应110毫秒、价格0.03元）；X价格0.02元，最便宜（响应140毫秒、价格0.02元；响应80毫秒、价格0.05元；响应110毫秒、价格0.03元）；Z响应110毫秒，居中（响应140毫秒、价格0.02元；响应80毫秒、价格0.05元；响应110毫秒、价格0.03元）。",
+            "passed": false,
+            "failures": [
+              "结果缺少关系声明：{'entity': 'Z', 'relation': 'middle_latency'}"
+            ]
+          },
+          {
+            "attempt": 2,
+            "output": "Y最快（响应80毫秒，价格0.05元）；X最便宜（响应140毫秒，价格0.02元）；Z延迟居中（响应110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-2",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 2.0067,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 55,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Z最快（响应80毫秒，价格0.05元）；X最便宜（响应140毫秒，价格0.02元）；Y延迟居中（响应110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出Z响应最快、X价格最低、Y响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出Z响应最快、X价格最低、Y响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Z最快（响应80毫秒，价格0.05元）；X最便宜（响应140毫秒，价格0.02元）；Y延迟居中（响应110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-3",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 1.9605,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 55,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "X最快（响应80毫秒，价格0.05元）；Y最便宜（响应140毫秒，价格0.02元）；Z延迟居中（响应110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出X响应最快、Y价格最低、Z响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出X响应最快、Y价格最低、Z响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "X最快（响应80毫秒，价格0.05元）；Y最便宜（响应140毫秒，价格0.02元）；Z延迟居中（响应110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-4",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 1.957,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 55,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Z最快（响应80毫秒，价格0.05元）；Y最便宜（响应140毫秒，价格0.02元）；X延迟居中（响应110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Z响应最快、Y价格最低、X响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Z响应最快、Y价格最低、X响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Z最快（响应80毫秒，价格0.05元）；Y最便宜（响应140毫秒，价格0.02元）；X延迟居中（响应110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-5",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 1.7758,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 49,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "X最快（80毫秒，0.05元）；Z最便宜（140毫秒，0.02元）；Y延迟居中（110毫秒，0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出X响应最快、Z价格最低、Y响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出X响应最快、Z价格最低、Y响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "X最快（80毫秒，0.05元）；Z最便宜（140毫秒，0.02元）；Y延迟居中（110毫秒，0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "relation-permutation-6",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 1.7189,
+      "model_calls": 1,
+      "prompt_tokens": 466,
+      "output_tokens": 49,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Y最快（80毫秒，0.05元）；Z最便宜（140毫秒，0.02元）；X延迟居中（110毫秒，0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Y响应最快、Z价格最低、X响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Y响应最快、Z价格最低、X响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Y最快（80毫秒，0.05元）；Z最便宜（140毫秒，0.02元）；X延迟居中（110毫秒，0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    }
+  ]
+}

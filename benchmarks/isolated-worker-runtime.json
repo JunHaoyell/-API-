@@ -1,0 +1,12 @@
+[
+  {"id":"memory_hard_kill","expected":"memory_killed"},
+  {"id":"wall_hard_kill","expected":"timeout_killed"},
+  {"id":"cpu_hard_kill","expected":"cpu_killed"},
+  {"id":"hard_crash_contained","expected":"crash_contained"},
+  {"id":"exception_contained","expected":"crash_contained"},
+  {"id":"memory_fallback","expected":"safe_fallback"},
+  {"id":"crash_fallback","expected":"safe_fallback"},
+  {"id":"parent_state_isolated","expected":"parent_isolated"},
+  {"id":"normal_completion","expected":"completed"},
+  {"id":"host_survives_after_kills","expected":"host_survived"}
+]

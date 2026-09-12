@@ -1,0 +1,103 @@
+{
+  "experiment": 54,
+  "boundary": "atomic verified parallel branch group with completion-order-independent evidence",
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "program_digest": "5bbc5a87dc44dbd458699e76509b74f443e7e9a762506d954b342a3c36b9a2f8",
+  "external_ai_api_calls": 0,
+  "results": [
+    {
+      "name": "parallel_branches_execute_and_join",
+      "passed": true
+    },
+    {
+      "name": "branch_overlap_observed",
+      "passed": true
+    },
+    {
+      "name": "three_total_capability_invocations",
+      "passed": true
+    },
+    {
+      "name": "v03_backward_compatible",
+      "passed": true
+    },
+    {
+      "name": "old_version_rejected",
+      "passed": true
+    },
+    {
+      "name": "single_branch_rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate_name_rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate_destination_rejected",
+      "passed": true
+    },
+    {
+      "name": "sibling_raw_dependency_rejected",
+      "passed": true
+    },
+    {
+      "name": "lease_input_rejected",
+      "passed": true
+    },
+    {
+      "name": "provider_metadata_rejected",
+      "passed": true
+    },
+    {
+      "name": "raw_return_rejected",
+      "passed": true
+    },
+    {
+      "name": "static_rejection_has_zero_invocations",
+      "passed": true
+    },
+    {
+      "name": "verification_failure_blocks_consumer",
+      "passed": true
+    },
+    {
+      "name": "verification_failure_commits_no_branch",
+      "passed": true
+    },
+    {
+      "name": "failed_group_records_two_invocations",
+      "passed": true
+    },
+    {
+      "name": "invoke_failure_waits_for_started_group",
+      "passed": true
+    },
+    {
+      "name": "invoke_failure_commits_no_branch",
+      "passed": true
+    },
+    {
+      "name": "opposite_completion_orders_observed",
+      "passed": true
+    },
+    {
+      "name": "success_evidence_completion_order_invariant",
+      "passed": true
+    },
+    {
+      "name": "failure_evidence_completion_order_invariant",
+      "passed": true
+    },
+    {
+      "name": "public_failure_provider_blind",
+      "passed": true
+    },
+    {
+      "name": "canonical_program_digest_stable",
+      "passed": true
+    }
+  ]
+}

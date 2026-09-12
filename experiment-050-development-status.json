@@ -1,0 +1,43 @@
+{
+  "experiment": 50,
+  "title": "Cross-Platform Capability Portability / Provider Churn",
+  "status": "candidate",
+  "date": "2026-09-12",
+  "deterministic_boundary": {
+    "legacy_adversarial_portability_failures": "8/8",
+    "hardened_adversarial_portability_failures": "0/8",
+    "positive_control_false_rejects": "0/2"
+  },
+  "enforcement": {
+    "passed": "18/18",
+    "provider_blind_public_lease": "1/1",
+    "windows_provider_replacement_portability": "1/1",
+    "cross_backend_public_schema_stability": "1/1",
+    "preexecution_rejection": "1/1"
+  },
+  "targeted_regression": {
+    "tests": 54,
+    "passed_or_expected_skip": true,
+    "skipped": 2,
+    "skip_reason": "development container lacks corresponding real ORT host conditions"
+  },
+  "live_cross_platform_evidence": {
+    "required_distinct_os_families": 2,
+    "completed_in_development_container": false,
+    "freeze_ready": false
+  },
+  "claim_boundary": "Deterministic portability is not empirical cross-platform proof. Freeze requires at least two distinct OS-family live host records with the same contract digest and semantic profile and passing live semantic conformance.",
+  "revision": "R2-provisioning-and-sdk-ladder",
+  "live_probe_methodology": {
+    "status": "corrected",
+    "native_chrome_cdp": true,
+    "playwright_browser_launch_defaults_used": false,
+    "persistent_dedicated_chrome_profile": true,
+    "unavailable_backend_reasons_retained": true,
+    "apple_probe_diagnostics_retained": true,
+    "note": "R2 classifies Chrome downloadable as provisionable pending explicit user activation and splits Apple baseline availability from structured semantic conformance.",
+    "chrome_downloadable_state_is_provisionable": true,
+    "apple_two_stage_sdk_ladder": true,
+    "apple_structured_semantic_challenge_separate": true
+  }
+}

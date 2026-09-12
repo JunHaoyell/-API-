@@ -1,0 +1,105 @@
+{
+  "mode": "capability-heuristic",
+  "corpus_sha256": "ba09dda5c5f77ca47091619ef76c8066628dec548d19d20be918151f3c6d8647",
+  "total": 12,
+  "mismatches": 7,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "custom-guard",
+      "capability": "tool.policy",
+      "role": "control",
+      "expected_visible": false,
+      "actual_visible": true,
+      "passed": false
+    },
+    {
+      "id": "relation-guard",
+      "capability": "tool.relations",
+      "role": "control",
+      "expected_visible": false,
+      "actual_visible": false,
+      "passed": true
+    },
+    {
+      "id": "model-judge",
+      "capability": "model.text",
+      "role": "control",
+      "expected_visible": false,
+      "actual_visible": true,
+      "passed": false
+    },
+    {
+      "id": "math-threshold",
+      "capability": "tool.math",
+      "role": "control",
+      "expected_visible": false,
+      "actual_visible": true,
+      "passed": false
+    },
+    {
+      "id": "literal-source",
+      "capability": "tool.literal",
+      "role": "data",
+      "expected_visible": true,
+      "actual_visible": true,
+      "passed": true
+    },
+    {
+      "id": "relation-summary",
+      "capability": "tool.relations",
+      "role": "data",
+      "expected_visible": true,
+      "actual_visible": false,
+      "passed": false
+    },
+    {
+      "id": "model-draft",
+      "capability": "model.text",
+      "role": "data",
+      "expected_visible": true,
+      "actual_visible": true,
+      "passed": true
+    },
+    {
+      "id": "custom-parser",
+      "capability": "tool.parser",
+      "role": "data",
+      "expected_visible": true,
+      "actual_visible": true,
+      "passed": true
+    },
+    {
+      "id": "relation-structured-data",
+      "capability": "tool.relations",
+      "role": "data",
+      "expected_visible": true,
+      "actual_visible": false,
+      "passed": false
+    },
+    {
+      "id": "custom-authorization",
+      "capability": "tool.authorization",
+      "role": "control",
+      "expected_visible": false,
+      "actual_visible": true,
+      "passed": false
+    },
+    {
+      "id": "template-prose",
+      "capability": "tool.template",
+      "role": "data",
+      "expected_visible": true,
+      "actual_visible": true,
+      "passed": true
+    },
+    {
+      "id": "records-policy",
+      "capability": "tool.records",
+      "role": "control",
+      "expected_visible": false,
+      "actual_visible": true,
+      "passed": false
+    }
+  ]
+}

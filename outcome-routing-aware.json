@@ -1,0 +1,132 @@
+{
+  "mode": "outcome-aware",
+  "corpus_sha256": "3519cd6bd3cd4edaebe01c9d97f132b119d38b5308c52a7ec1c305d695252f30",
+  "total": 13,
+  "mismatches": 0,
+  "model_calls": 0,
+  "actions": {
+    "complete": 2,
+    "fallback": 3,
+    "retry": 2,
+    "stop": 6
+  },
+  "results": [
+    {
+      "id": "verified-no-alternate",
+      "outcome": "verified",
+      "attempts_remaining": false,
+      "fallback_available": false,
+      "expected_action": "complete",
+      "actual_action": "complete",
+      "passed": true
+    },
+    {
+      "id": "verified-ignore-alternate",
+      "outcome": "verified",
+      "attempts_remaining": true,
+      "fallback_available": true,
+      "expected_action": "complete",
+      "actual_action": "complete",
+      "passed": true
+    },
+    {
+      "id": "verification-retry-local",
+      "outcome": "verification_failed",
+      "attempts_remaining": true,
+      "fallback_available": false,
+      "expected_action": "retry",
+      "actual_action": "retry",
+      "passed": true
+    },
+    {
+      "id": "verification-retry-before-alternate",
+      "outcome": "verification_failed",
+      "attempts_remaining": true,
+      "fallback_available": true,
+      "expected_action": "retry",
+      "actual_action": "retry",
+      "passed": true
+    },
+    {
+      "id": "verification-budget-to-alternate",
+      "outcome": "verification_failed",
+      "attempts_remaining": false,
+      "fallback_available": true,
+      "expected_action": "fallback",
+      "actual_action": "fallback",
+      "passed": true
+    },
+    {
+      "id": "verification-budget-stop",
+      "outcome": "verification_failed",
+      "attempts_remaining": false,
+      "fallback_available": false,
+      "expected_action": "stop",
+      "actual_action": "stop",
+      "passed": true
+    },
+    {
+      "id": "unsupported-to-alternate",
+      "outcome": "unsupported",
+      "attempts_remaining": true,
+      "fallback_available": true,
+      "expected_action": "fallback",
+      "actual_action": "fallback",
+      "passed": true
+    },
+    {
+      "id": "unsupported-stop",
+      "outcome": "unsupported",
+      "attempts_remaining": false,
+      "fallback_available": false,
+      "expected_action": "stop",
+      "actual_action": "stop",
+      "passed": true
+    },
+    {
+      "id": "contract-conflict-stop",
+      "outcome": "contract_conflict",
+      "attempts_remaining": true,
+      "fallback_available": true,
+      "expected_action": "stop",
+      "actual_action": "stop",
+      "passed": true
+    },
+    {
+      "id": "capability-error-to-alternate",
+      "outcome": "capability_error",
+      "attempts_remaining": true,
+      "fallback_available": true,
+      "expected_action": "fallback",
+      "actual_action": "fallback",
+      "passed": true
+    },
+    {
+      "id": "capability-error-stop",
+      "outcome": "capability_error",
+      "attempts_remaining": true,
+      "fallback_available": false,
+      "expected_action": "stop",
+      "actual_action": "stop",
+      "passed": true
+    },
+    {
+      "id": "execution-error-stop",
+      "outcome": "execution_error",
+      "attempts_remaining": true,
+      "fallback_available": true,
+      "expected_action": "stop",
+      "actual_action": "stop",
+      "passed": true
+    },
+    {
+      "id": "unknown-fails-closed",
+      "outcome": "future_status",
+      "attempts_remaining": true,
+      "fallback_available": true,
+      "expected_action": "stop",
+      "actual_action": "stop",
+      "passed": true
+    }
+  ]
+}

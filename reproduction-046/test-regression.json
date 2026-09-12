@@ -1,0 +1,32 @@
+{
+  "experiment": 46,
+  "batches": [
+    {
+      "name": "historical-a",
+      "passed": 141,
+      "total": 141
+    },
+    {
+      "name": "historical-b",
+      "passed": 196,
+      "total": 196
+    },
+    {
+      "name": "experiment-044-targeted",
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "name": "experiment-045-targeted",
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "name": "experiment-046-targeted",
+      "passed": 10,
+      "total": 10
+    }
+  ],
+  "passed": 367,
+  "total": 367
+}

@@ -1,0 +1,12 @@
+[
+  {"id":"rss_overrun","adversarial":true,"expected":"impl.b.good"},
+  {"id":"wall_overrun","adversarial":true,"expected":"impl.b.good"},
+  {"id":"cpu_overrun","adversarial":true,"expected":"impl.b.good"},
+  {"id":"missing_budget_profile","adversarial":true,"expected":"impl.b.good"},
+  {"id":"modified_budget_profile","adversarial":true,"expected":"impl.b.good"},
+  {"id":"rebound_budget_profile","adversarial":true,"expected":"impl.b.good"},
+  {"id":"stale_budget_profile","adversarial":true,"expected":"impl.b.good"},
+  {"id":"wrong_publisher_budget","adversarial":true,"expected":"impl.b.good"},
+  {"id":"within_budget","adversarial":false,"expected":"impl.a.fit"},
+  {"id":"two_valid_candidates","adversarial":false,"expected":"impl.a.fit"}
+]

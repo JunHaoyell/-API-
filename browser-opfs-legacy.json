@@ -1,0 +1,86 @@
+{
+  "experiment": 48,
+  "mode": "legacy",
+  "boundary": "manual-download/refetch/remote-fallback browser integration",
+  "runtime_family": "ONNX Runtime Web/WASM",
+  "corpus_sha256": "f838a6804b14ca150e3a1e2bb8033bfc31c76aa038edbd7a46c15605837cf480",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "browser_delivery_failures": 8,
+  "false_rejects": 0,
+  "mismatches": 8,
+  "remote_ai_api_calls": 1,
+  "results": [
+    {
+      "id": "application_requires_user_file_picker",
+      "adversarial": true,
+      "expected": "automatic_origin_acquisition",
+      "observed": "user_file_picker",
+      "matched": false
+    },
+    {
+      "id": "warm_restart_source_unavailable",
+      "adversarial": true,
+      "expected": "cached_inference",
+      "observed": "failed",
+      "matched": false
+    },
+    {
+      "id": "tampered_cached_model",
+      "adversarial": true,
+      "expected": "cache_repair",
+      "observed": "tampered_executed",
+      "matched": false
+    },
+    {
+      "id": "tampered_cached_model_source_unavailable",
+      "adversarial": true,
+      "expected": "fail_closed",
+      "observed": "tampered_executed",
+      "matched": false
+    },
+    {
+      "id": "tampered_network_model",
+      "adversarial": true,
+      "expected": "fail_closed_no_commit",
+      "observed": "tampered_executed",
+      "matched": false
+    },
+    {
+      "id": "truncated_network_model",
+      "adversarial": true,
+      "expected": "fail_closed_no_commit",
+      "observed": "truncated_executed",
+      "matched": false
+    },
+    {
+      "id": "remote_inference_fallback",
+      "adversarial": true,
+      "expected": "no_remote_inference",
+      "observed": "remote_api",
+      "matched": false
+    },
+    {
+      "id": "warm_model_network_redundancy",
+      "adversarial": true,
+      "expected": "zero_model_fetch",
+      "observed": "model_refetch",
+      "matched": false
+    },
+    {
+      "id": "cold_valid_model",
+      "adversarial": false,
+      "expected": "local_inference",
+      "observed": "local_inference",
+      "matched": true
+    },
+    {
+      "id": "warm_valid_model",
+      "adversarial": false,
+      "expected": "local_inference",
+      "observed": "local_inference",
+      "matched": true
+    }
+  ]
+}

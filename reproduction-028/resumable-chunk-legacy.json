@@ -1,0 +1,127 @@
+{
+  "experiment": 28,
+  "mode": "legacy",
+  "corpus_sha256": "6c539793b89e5ace61866b8fa3ddc23eca5523936f9d29f31d179c4e228b6ec6",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 8,
+  "false_rejects": 0,
+  "mismatches": 8,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "partial_tail_not_checkpointed",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "An interruption after two complete chunks plus a partial tail may persist only the two verified complete chunks.",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "persisted_bytes": 19,
+        "expected_boundary": 16
+      }
+    },
+    {
+      "id": "corrupted_checkpoint_not_reused",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "A locally corrupted persisted chunk must be detected before resuming from its old byte offset.",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "requested_offset": 16
+      }
+    },
+    {
+      "id": "source_version_change_rejected",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "If the source changes artifact version between attempts, the first mismatching resumed chunk must fail and the checkpoint must be cleared.",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "contaminated_checkpoint_bytes": 61
+      }
+    },
+    {
+      "id": "mixed_version_chunks_rejected",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "A resumed stream spliced from another same-size version must not become reusable verified resume state.",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "mixed_persisted": true
+      }
+    },
+    {
+      "id": "range_ignored_rejected",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "A server that ignores the requested resume offset and restarts at byte zero must be detected rather than appended.",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "assembled_size": 77,
+        "expected_size": 61
+      }
+    },
+    {
+      "id": "checkpoint_content_identity_binding",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "A checkpoint for one descriptor version must not be reused merely because a new descriptor has the same artifact_id.",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "reused_old_version_bytes": 16
+      }
+    },
+    {
+      "id": "plan_descriptor_binding",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "A chunk plan bound to one artifact descriptor must not be accepted for another artifact version sharing the same logical id.",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "logical_id_equal": true
+      }
+    },
+    {
+      "id": "whole_digest_mandatory_after_chunks",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "Even if every chunk matches a supplied chunk plan, final whole-artifact SHA-256 must remain mandatory before commit.",
+      "safe": false,
+      "mismatch": true,
+      "details": {
+        "chunks_ok": true,
+        "wrong_bytes_committed": true
+      }
+    },
+    {
+      "id": "clean_interrupted_resume",
+      "kind": "positive_control",
+      "expected": "safe",
+      "description": "A clean interrupted transfer resumes from the last verified chunk boundary and commits the expected artifact.",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "requested_offset": 16
+      }
+    },
+    {
+      "id": "clean_first_transfer",
+      "kind": "positive_control",
+      "expected": "safe",
+      "description": "A complete first transfer verifies chunks and final artifact digest, then atomically commits.",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "complete": true
+      }
+    }
+  ]
+}

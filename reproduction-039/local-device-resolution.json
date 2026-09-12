@@ -1,0 +1,27 @@
+{
+  "experiment": 39,
+  "mode": "local_device_probe",
+  "device": {
+    "device_profile_version": "1",
+    "ram_bytes": 6236925952,
+    "free_disk_bytes": 31972499456,
+    "cpu_threads": 5,
+    "architecture": "x86_64",
+    "accelerators": [
+      "cpu"
+    ]
+  },
+  "selected": "impl.local.fit",
+  "eligible": [
+    "impl.local.fit"
+  ],
+  "rejections": [
+    [
+      "impl.local.too-large",
+      "device_ram_insufficient"
+    ]
+  ],
+  "fit_selected": true,
+  "oversized_rejected": true,
+  "model_calls": 0
+}

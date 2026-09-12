@@ -1,0 +1,22 @@
+{
+  "experiment": 46,
+  "status": "local_reference_frozen",
+  "runtime_families": [
+    "PyTorch/ATen",
+    "standalone-C/libm"
+  ],
+  "legacy_portability_failures": 8,
+  "legacy_adversarial": 8,
+  "hardened_portability_failures": 0,
+  "false_rejects": 0,
+  "runtime_passed": 10,
+  "runtime_total": 10,
+  "native_engine_controls_passed": 2,
+  "equivalence_probes_passed": 2,
+  "automatic_engine_selection_fallbacks": 4,
+  "untrusted_engine_filtering_passed": 1,
+  "preworker_rejection_passed": 1,
+  "external_ai_api_calls": 0,
+  "regression_tests": 367,
+  "regression_passed": 367
+}

@@ -1,0 +1,12 @@
+[
+  {"id":"cold_opfs_acquisition","expected":"correct"},
+  {"id":"warm_restart_no_model_fetch","expected":"correct"},
+  {"id":"warm_restart_source_unavailable","expected":"correct"},
+  {"id":"corrupt_cache_repaired","expected":"correct"},
+  {"id":"corrupt_cache_source_unavailable_fail_closed","expected":"rejected"},
+  {"id":"tampered_source_rejected","expected":"rejected"},
+  {"id":"truncated_source_rejected","expected":"rejected"},
+  {"id":"different_inputs_change_output","expected":"different"},
+  {"id":"ort_web_wasm_local_inference","expected":"correct"},
+  {"id":"no_remote_inference_api","expected":"zero"}
+]

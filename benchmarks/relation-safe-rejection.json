@@ -1,0 +1,14 @@
+[
+  {
+    "id": "relation-contract-conflict",
+    "request": "根据数据：A延迟140毫秒；B延迟80毫秒。必须明确A最快。",
+    "acceptance": [{"type": "non_empty"}],
+    "required_capabilities": ["tool.literal", "tool.relations"]
+  },
+  {
+    "id": "relation-tie-unsupported",
+    "request": "根据数据：A延迟80毫秒；B延迟80毫秒。必须明确A最快。",
+    "acceptance": [{"type": "non_empty"}],
+    "required_capabilities": ["tool.literal", "tool.relations"]
+  }
+]

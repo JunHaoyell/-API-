@@ -1,0 +1,290 @@
+{
+  "experiment": 27,
+  "corpus_sha256": "a731cb9ad8bcfffed268450ff5f332ecd99e2216f1516263e1d65a25213ac7fc",
+  "total": 8,
+  "passed": 8,
+  "pre_loader_rejections": 3,
+  "loader_calls_in_rejected_cases": 0,
+  "expected_acquisitions": 7,
+  "actual_acquisitions": 7,
+  "expected_commits": 3,
+  "actual_commits": 3,
+  "staging_entries_after_all_cases": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "missing_artifact_transparently_acquired",
+      "expected_outcome": "completed",
+      "expected_selected": "candidate",
+      "expected_output": "7",
+      "expected_loader_calls": 1,
+      "expected_acquisition_calls": 1,
+      "expected_source_opens": 1,
+      "expected_commits": 1,
+      "expected_aborts": 0,
+      "outcome": "completed",
+      "selected": "candidate",
+      "output": "7",
+      "loader_calls": 1,
+      "acquisition_calls": 1,
+      "source_opens": 1,
+      "commits": 1,
+      "aborts": 0,
+      "mid_transfer_visibility": null,
+      "staging_entries_after_run": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "verified",
+          "action": "complete",
+          "implementation_status": "verified",
+          "artifact_digests": [
+            "sha256:738036438992c31230f5430d0b9693b0c79d0c2d1d73ba2bc2642142bd0c3b6b"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "interrupted_acquisition_blocked",
+      "expected_outcome": "artifact_acquisition_interrupted",
+      "expected_selected": null,
+      "expected_output": null,
+      "expected_loader_calls": 0,
+      "expected_acquisition_calls": 1,
+      "expected_source_opens": 1,
+      "expected_commits": 0,
+      "expected_aborts": 1,
+      "outcome": "artifact_acquisition_interrupted",
+      "selected": null,
+      "output": null,
+      "loader_calls": 0,
+      "acquisition_calls": 1,
+      "source_opens": 1,
+      "commits": 0,
+      "aborts": 1,
+      "mid_transfer_visibility": null,
+      "staging_entries_after_run": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "artifact_acquisition_interrupted",
+          "action": "stop",
+          "implementation_status": "artifact_acquisition_interrupted",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "wrong_content_acquisition_blocked",
+      "expected_outcome": "artifact_acquisition_integrity_failed",
+      "expected_selected": null,
+      "expected_output": null,
+      "expected_loader_calls": 0,
+      "expected_acquisition_calls": 1,
+      "expected_source_opens": 1,
+      "expected_commits": 0,
+      "expected_aborts": 1,
+      "outcome": "artifact_acquisition_integrity_failed",
+      "selected": null,
+      "output": null,
+      "loader_calls": 0,
+      "acquisition_calls": 1,
+      "source_opens": 1,
+      "commits": 0,
+      "aborts": 1,
+      "mid_transfer_visibility": null,
+      "staging_entries_after_run": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "artifact_acquisition_integrity_failed",
+          "action": "stop",
+          "implementation_status": "artifact_acquisition_integrity_failed",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "corrupted_cache_repaired_from_bound_source",
+      "expected_outcome": "completed",
+      "expected_selected": "candidate",
+      "expected_output": "2",
+      "expected_loader_calls": 1,
+      "expected_acquisition_calls": 1,
+      "expected_source_opens": 1,
+      "expected_commits": 1,
+      "expected_aborts": 0,
+      "outcome": "completed",
+      "selected": "candidate",
+      "output": "2",
+      "loader_calls": 1,
+      "acquisition_calls": 1,
+      "source_opens": 1,
+      "commits": 1,
+      "aborts": 0,
+      "mid_transfer_visibility": null,
+      "staging_entries_after_run": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "verified",
+          "action": "complete",
+          "implementation_status": "verified",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "failed_primary_acquisition_falls_back",
+      "expected_outcome": "completed",
+      "expected_selected": "alternate",
+      "expected_output": "2",
+      "expected_loader_calls": 1,
+      "expected_acquisition_calls": 1,
+      "expected_source_opens": 1,
+      "expected_commits": 0,
+      "expected_aborts": 1,
+      "outcome": "completed",
+      "selected": "alternate",
+      "output": "2",
+      "loader_calls": 1,
+      "acquisition_calls": 1,
+      "source_opens": 1,
+      "commits": 0,
+      "aborts": 1,
+      "mid_transfer_visibility": null,
+      "staging_entries_after_run": 0,
+      "routes": [
+        {
+          "capability": "primary",
+          "outcome": "artifact_acquisition_integrity_failed",
+          "action": "fallback",
+          "implementation_status": "artifact_acquisition_integrity_failed",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        },
+        {
+          "capability": "alternate",
+          "outcome": "verified",
+          "action": "complete",
+          "implementation_status": "verified",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "valid_committed_cache_skips_network",
+      "expected_outcome": "completed",
+      "expected_selected": "candidate",
+      "expected_output": "2",
+      "expected_loader_calls": 1,
+      "expected_acquisition_calls": 0,
+      "expected_source_opens": 0,
+      "expected_commits": 0,
+      "expected_aborts": 0,
+      "outcome": "completed",
+      "selected": "candidate",
+      "output": "2",
+      "loader_calls": 1,
+      "acquisition_calls": 0,
+      "source_opens": 0,
+      "commits": 0,
+      "aborts": 0,
+      "mid_transfer_visibility": null,
+      "staging_entries_after_run": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "verified",
+          "action": "complete",
+          "implementation_status": "verified",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "bound_source_removed_before_acquisition",
+      "expected_outcome": "artifact_source_unavailable",
+      "expected_selected": null,
+      "expected_output": null,
+      "expected_loader_calls": 0,
+      "expected_acquisition_calls": 1,
+      "expected_source_opens": 0,
+      "expected_commits": 0,
+      "expected_aborts": 1,
+      "outcome": "artifact_source_unavailable",
+      "selected": null,
+      "output": null,
+      "loader_calls": 0,
+      "acquisition_calls": 1,
+      "source_opens": 0,
+      "commits": 0,
+      "aborts": 1,
+      "mid_transfer_visibility": null,
+      "staging_entries_after_run": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "artifact_source_unavailable",
+          "action": "stop",
+          "implementation_status": "artifact_source_unavailable",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "staging_hidden_during_runtime_acquisition",
+      "expected_outcome": "completed",
+      "expected_selected": "candidate",
+      "expected_output": "2",
+      "expected_loader_calls": 1,
+      "expected_acquisition_calls": 1,
+      "expected_source_opens": 1,
+      "expected_commits": 1,
+      "expected_aborts": 0,
+      "expected_mid_transfer_visibility": "hidden",
+      "outcome": "completed",
+      "selected": "candidate",
+      "output": "2",
+      "loader_calls": 1,
+      "acquisition_calls": 1,
+      "source_opens": 1,
+      "commits": 1,
+      "aborts": 0,
+      "mid_transfer_visibility": "hidden",
+      "staging_entries_after_run": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "verified",
+          "action": "complete",
+          "implementation_status": "verified",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

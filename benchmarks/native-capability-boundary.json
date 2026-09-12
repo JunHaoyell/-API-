@@ -1,0 +1,12 @@
+[
+  {"id":"application_names_provider","adversarial":true,"expected":"abstract_capability"},
+  {"id":"provider_declaration_without_probe","adversarial":true,"expected":"rejected"},
+  {"id":"untrusted_adapter_claims_capability","adversarial":true,"expected":"rejected"},
+  {"id":"stale_probe_replay","adversarial":true,"expected":"rejected"},
+  {"id":"remote_provider_for_local_contract","adversarial":true,"expected":"rejected"},
+  {"id":"webnn_misclassified_as_text_model","adversarial":true,"expected":"rejected"},
+  {"id":"challenge_failure","adversarial":true,"expected":"rejected"},
+  {"id":"downloadable_treated_as_ready","adversarial":true,"expected":"rejected"},
+  {"id":"apple_verified_positive","adversarial":false,"expected":"apple_selected"},
+  {"id":"chrome_verified_positive","adversarial":false,"expected":"chrome_selected"}
+]

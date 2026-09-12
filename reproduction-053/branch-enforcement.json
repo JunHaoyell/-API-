@@ -1,0 +1,99 @@
+{
+  "experiment": 53,
+  "boundary": "verified multi-branch fan-in with fail-closed partial evidence",
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "program_digest": "6e7e95a3b1dda74f156be0b0f38658909d8a671c4ae6e7ffdbcfae4deba17a2c",
+  "external_ai_api_calls": 0,
+  "results": [
+    {
+      "name": "verified_branches_join_and_execute_consumer",
+      "passed": true
+    },
+    {
+      "name": "three_capability_invocations_recorded",
+      "passed": true
+    },
+    {
+      "name": "v02_program_remains_accepted",
+      "passed": true
+    },
+    {
+      "name": "v02_program_digest_unchanged",
+      "passed": true
+    },
+    {
+      "name": "raw_branch_rejected",
+      "passed": true
+    },
+    {
+      "name": "forward_branch_rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate_branch_rejected",
+      "passed": true
+    },
+    {
+      "name": "empty_join_rejected",
+      "passed": true
+    },
+    {
+      "name": "nested_join_ref_rejected",
+      "passed": true
+    },
+    {
+      "name": "provider_metadata_rejected",
+      "passed": true
+    },
+    {
+      "name": "raw_final_return_rejected",
+      "passed": true
+    },
+    {
+      "name": "v02_join_opcode_rejected",
+      "passed": true
+    },
+    {
+      "name": "static_failure_executes_zero_capabilities",
+      "passed": true
+    },
+    {
+      "name": "failed_branch_blocks_join_consumer",
+      "passed": true
+    },
+    {
+      "name": "failure_records_exact_stop_point",
+      "passed": true
+    },
+    {
+      "name": "successful_branch_evidence_preserved",
+      "passed": true
+    },
+    {
+      "name": "failed_raw_value_not_disclosed",
+      "passed": true
+    },
+    {
+      "name": "failure_evidence_provider_blind",
+      "passed": true
+    },
+    {
+      "name": "partial_graph_and_verification_chain_attested",
+      "passed": true
+    },
+    {
+      "name": "relational_sum_verification_blocks_drift",
+      "passed": true
+    },
+    {
+      "name": "graph_digest_tracks_branch_semantics",
+      "passed": true
+    },
+    {
+      "name": "program_digest_stable_across_values",
+      "passed": true
+    }
+  ]
+}

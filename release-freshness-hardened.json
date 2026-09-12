@@ -1,0 +1,104 @@
+{
+  "experiment": 34,
+  "mode": "hardened",
+  "corpus_sha256": "1ae563f94b60e41d2a53428f69c43dbcc1eb077348779eccd37449d877901a6f",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 0,
+  "false_rejects": 0,
+  "mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "replay_epoch_1_below_floor_5",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_release_rollback",
+      "freshness_checked": true,
+      "floor_epoch": 5
+    },
+    {
+      "id": "replay_epoch_4_below_floor_5",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_release_rollback",
+      "freshness_checked": true,
+      "floor_epoch": 5
+    },
+    {
+      "id": "rotated_old_key_epoch_3_below_floor_5",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_release_rollback",
+      "freshness_checked": true,
+      "floor_epoch": 5
+    },
+    {
+      "id": "new_key_epoch_4_below_floor_5",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_release_rollback",
+      "freshness_checked": true,
+      "floor_epoch": 5
+    },
+    {
+      "id": "same_epoch_conflicting_digest",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_release_equivocation",
+      "freshness_checked": true,
+      "floor_epoch": 5
+    },
+    {
+      "id": "release_scope_substitution",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_release_scope_mismatch",
+      "freshness_checked": true,
+      "floor_epoch": 5
+    },
+    {
+      "id": "tampered_release_epoch_after_signing",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_release_signature_invalid",
+      "freshness_checked": true,
+      "floor_epoch": 5
+    },
+    {
+      "id": "corrupt_persisted_floor_fails_closed",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_freshness_state_invalid",
+      "freshness_checked": true,
+      "floor_epoch": 5
+    },
+    {
+      "id": "equal_current_release_replay",
+      "kind": "positive_control",
+      "safe": true,
+      "accepted": true,
+      "status": "verified",
+      "freshness_checked": true,
+      "floor_epoch": 5
+    },
+    {
+      "id": "higher_release_advances",
+      "kind": "positive_control",
+      "safe": true,
+      "accepted": true,
+      "status": "verified",
+      "freshness_checked": true,
+      "floor_epoch": 6
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "valid_verified_artifact_executes",
+    "expected_outcome": "completed",
+    "expected_loader_calls": 1,
+    "expected_verifier_calls": 1,
+    "expected_selected": "candidate",
+    "expected_output": "7"
+  },
+  {
+    "id": "content_tamper_blocked",
+    "expected_outcome": "artifact_integrity_failed",
+    "expected_loader_calls": 0,
+    "expected_verifier_calls": 0,
+    "expected_selected": null,
+    "expected_output": null
+  },
+  {
+    "id": "missing_artifact_blocked",
+    "expected_outcome": "artifact_unavailable",
+    "expected_loader_calls": 0,
+    "expected_verifier_calls": 0,
+    "expected_selected": null,
+    "expected_output": null
+  },
+  {
+    "id": "implementation_manifest_substitution_blocked",
+    "expected_outcome": "implementation_manifest_mismatch",
+    "expected_loader_calls": 0,
+    "expected_verifier_calls": 0,
+    "expected_selected": null,
+    "expected_output": null
+  },
+  {
+    "id": "loader_removed_blocked",
+    "expected_outcome": "artifact_loader_unavailable",
+    "expected_loader_calls": 0,
+    "expected_verifier_calls": 0,
+    "expected_selected": null,
+    "expected_output": null
+  },
+  {
+    "id": "missing_expected_implementation_manifest_blocked",
+    "expected_outcome": "implementation_manifest_required",
+    "expected_loader_calls": 0,
+    "expected_verifier_calls": 0,
+    "expected_selected": null,
+    "expected_output": null
+  },
+  {
+    "id": "corrupt_primary_falls_back_to_verified_alternate",
+    "expected_outcome": "completed",
+    "expected_loader_calls": 1,
+    "expected_verifier_calls": 1,
+    "expected_selected": "alternate",
+    "expected_output": "2"
+  }
+]

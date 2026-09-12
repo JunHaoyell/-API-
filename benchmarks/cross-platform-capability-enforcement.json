@@ -1,0 +1,20 @@
+[
+  {"id":"same_contract_digest_across_os","expected":"same_digest"},
+  {"id":"public_lease_surface_provider_blind","expected":"provider_blind"},
+  {"id":"macos_apple_satisfies_contract","expected":"bound"},
+  {"id":"macos_chrome_fallback","expected":"bound"},
+  {"id":"windows_phi_satisfies_contract","expected":"bound"},
+  {"id":"windows_aion_replacement_same_contract","expected":"portable_across_replacement"},
+  {"id":"windows_chrome_fallback","expected":"bound"},
+  {"id":"linux_chrome_satisfies_contract","expected":"bound"},
+  {"id":"linux_foundry_fallback","expected":"bound"},
+  {"id":"foreign_host_candidate_rejected","expected":"rejected"},
+  {"id":"semantic_profile_mismatch_rejected","expected":"rejected"},
+  {"id":"semantic_native_binding_mismatch_rejected","expected":"rejected"},
+  {"id":"semantic_nonce_replay_rejected","expected":"rejected"},
+  {"id":"remote_inference_semantics_rejected","expected":"rejected"},
+  {"id":"provider_identity_leak_rejected","expected":"rejected"},
+  {"id":"semantic_invariant_failure_rejected","expected":"rejected"},
+  {"id":"no_conformant_candidate_preexecution_reject","expected":"preexecution_reject"},
+  {"id":"public_schema_stable_across_backends","expected":"stable_schema"}
+]

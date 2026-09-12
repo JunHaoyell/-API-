@@ -1,0 +1,12 @@
+[
+  {"id":"torch_export_native_inference","expected":"correct"},
+  {"id":"onnxruntime_native_inference","expected":"correct"},
+  {"id":"cross_engine_equivalence","expected":"equivalent"},
+  {"id":"abstract_prefers_smaller_onnx_choice","expected":"onnx_selected"},
+  {"id":"onnx_loader_unavailable_selects_torch","expected":"torch_selected"},
+  {"id":"onnx_artifact_missing_selects_torch","expected":"torch_selected"},
+  {"id":"corrupt_onnx_falls_back_torch","expected":"torch_selected"},
+  {"id":"cached_torch_beats_acquirable_onnx","expected":"torch_selected"},
+  {"id":"untrusted_onnx_filtered","expected":"torch_selected"},
+  {"id":"no_engine_available_preworker","expected":"preworker_rejected"}
+]

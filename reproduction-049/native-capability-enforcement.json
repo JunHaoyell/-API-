@@ -1,0 +1,296 @@
+{
+  "experiment": 49,
+  "boundary": "native capability discovery-attestation-negotiation-binding",
+  "corpus_sha256": "696857c8c34908ffde5dd485b7483d83c20e93562759ad2f6332874e3b5ddf87",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "provider_blind_contracts": 1,
+  "verification_filters_passed": 7,
+  "prebind_rejection_passed": 1,
+  "results": [
+    {
+      "id": "application_contract_contains_no_provider_or_model",
+      "expected": "provider_blind",
+      "observed": "provider_blind",
+      "contract": {
+        "capability_id": "neural.text.generate",
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "languages": [
+          "en"
+        ],
+        "min_context_tokens": 2048,
+        "required_features": [
+          "guided_generation"
+        ],
+        "locality": "local_only",
+        "allow_platform_managed_download": false,
+        "require_offline_challenge": true
+      },
+      "matched": true
+    },
+    {
+      "id": "prefer_verified_on_device_over_browser_local",
+      "expected": "apple_selected",
+      "observed": "apple_selected",
+      "binding": {
+        "provider_id": "apple.system-language-model",
+        "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+        "api_surface": "FoundationModels.SystemLanguageModel",
+        "attestation_digest": "d24a8b4f7101bbdd3d0fd02adbe11d936856d4c827dab87efd14628abf178e0d",
+        "opaque_handle": "00d8b318daf20bcc8e7c0d727ec68a18"
+      },
+      "audit": [
+        {
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": true,
+          "reasons": [],
+          "attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36"
+        },
+        {
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": true,
+          "reasons": [],
+          "attestation_digest": "d24a8b4f7101bbdd3d0fd02adbe11d936856d4c827dab87efd14628abf178e0d"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "apple_unavailable_falls_back_chrome",
+      "expected": "chrome_selected",
+      "observed": "chrome_selected",
+      "binding": {
+        "provider_id": "chrome.language-model",
+        "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+        "api_surface": "globalThis.LanguageModel",
+        "attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36",
+        "opaque_handle": "ff594b8540bc0e23081817ebb0197823"
+      },
+      "audit": [
+        {
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": false,
+          "reasons": [
+            "provider_not_ready",
+            "challenge_not_executed",
+            "challenge_failed"
+          ],
+          "attestation_digest": "e61c3f314b583aa743e1344116a1583a9abaadc888ebbf8f30932e16f6ae5cfe"
+        },
+        {
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": true,
+          "reasons": [],
+          "attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "untrusted_adapter_filtered",
+      "expected": "chrome_selected",
+      "observed": "chrome_selected",
+      "audit": [
+        {
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "evil.adapter/v1",
+          "eligible": false,
+          "reasons": [
+            "adapter_untrusted"
+          ],
+          "attestation_digest": "6f3bd0664b894fe2d7e0d1bb3c44abcc09e201770cf4503f19dedc0c7dceab9e"
+        },
+        {
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": true,
+          "reasons": [],
+          "attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "challenge_failure_filtered",
+      "expected": "chrome_selected",
+      "observed": "chrome_selected",
+      "audit": [
+        {
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": false,
+          "reasons": [
+            "challenge_failed"
+          ],
+          "attestation_digest": "18ba2dc34985e886c48d2879396d9807d0630a5172f0aa0aa6ec37508031c68c"
+        },
+        {
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": true,
+          "reasons": [],
+          "attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "stale_nonce_filtered",
+      "expected": "chrome_selected",
+      "observed": "chrome_selected",
+      "audit": [
+        {
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": false,
+          "reasons": [
+            "probe_nonce_mismatch"
+          ],
+          "attestation_digest": "ef6fdd6625ddd12bdbcd8a4da1da66171c250c5dca74c426c241128a35869629"
+        },
+        {
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": true,
+          "reasons": [],
+          "attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "local_only_filters_remote_even_if_feature_richer",
+      "expected": "apple_selected",
+      "observed": "apple_selected",
+      "audit": [
+        {
+          "provider_id": "remote.example-provider",
+          "adapter_id": "vdnc.adapter.remote-test/v1",
+          "eligible": false,
+          "reasons": [
+            "locality_not_verified_local"
+          ],
+          "attestation_digest": "771bd7ab730d0aeced033203063c8bdf11927e049212d3ccbd51d8b50c2415a2"
+        },
+        {
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": true,
+          "reasons": [],
+          "attestation_digest": "d24a8b4f7101bbdd3d0fd02adbe11d936856d4c827dab87efd14628abf178e0d"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "webnn_not_text_generation_provider",
+      "expected": "no_binding",
+      "observed": "no_binding",
+      "audit": [
+        {
+          "provider_id": "webnn.graph-runtime",
+          "adapter_id": "vdnc.adapter.webnn/v1",
+          "eligible": false,
+          "reasons": [
+            "capability_missing",
+            "input_modality_missing",
+            "output_modality_missing",
+            "context_too_small",
+            "feature_missing"
+          ],
+          "attestation_digest": "e0df80581fddd18021248ad197a1fefb3133b0d62ce4c2c966674ef06659ce13"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "required_feature_enforced",
+      "expected": "no_binding",
+      "observed": "no_binding",
+      "audit": [
+        {
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": false,
+          "reasons": [
+            "feature_missing"
+          ],
+          "attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "context_floor_enforced",
+      "expected": "no_binding",
+      "observed": "no_binding",
+      "audit": [
+        {
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": false,
+          "reasons": [
+            "context_too_small"
+          ],
+          "attestation_digest": "d24a8b4f7101bbdd3d0fd02adbe11d936856d4c827dab87efd14628abf178e0d"
+        },
+        {
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": false,
+          "reasons": [
+            "context_too_small"
+          ],
+          "attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "attestation_digest_changes_on_observation_change",
+      "expected": "digest_changed",
+      "observed": "digest_changed",
+      "a": "d24a8b4f7101bbdd3d0fd02adbe11d936856d4c827dab87efd14628abf178e0d",
+      "b": "2949db0464a7ac46fd86eca019b64144ca044106acb1312aa259ce68c2c01e59",
+      "matched": true
+    },
+    {
+      "id": "no_verified_candidate_rejects_before_bind",
+      "expected": "prebind_rejected",
+      "observed": "prebind_rejected",
+      "execution_attempts": 0,
+      "audit": [
+        {
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": false,
+          "reasons": [
+            "challenge_failed"
+          ],
+          "attestation_digest": "18ba2dc34985e886c48d2879396d9807d0630a5172f0aa0aa6ec37508031c68c"
+        },
+        {
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": false,
+          "reasons": [
+            "challenge_not_executed",
+            "challenge_failed"
+          ],
+          "attestation_digest": "7a26bd8fa3ae75ede5f6e4b2cd9303b0bed29287960a30072dd7c71af5013ec0"
+        }
+      ],
+      "matched": true
+    }
+  ]
+}

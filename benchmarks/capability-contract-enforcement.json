@@ -1,0 +1,7 @@
+[
+  {"id": "matching-primary", "scenario": "matching_primary", "expected_outcome": "completed", "expected_selected": "primary", "expected_contract_statuses": ["verified"]},
+  {"id": "missing-primary-matching-fallback", "scenario": "missing_primary", "expected_outcome": "completed", "expected_selected": "compatible", "expected_contract_statuses": ["unavailable", "verified"]},
+  {"id": "mismatched-primary-blocked", "scenario": "mismatched_primary", "expected_outcome": "capability_error", "expected_selected": null, "expected_contract_statuses": ["mismatch"]},
+  {"id": "missing-descriptor-blocked", "scenario": "missing_descriptor", "expected_outcome": "capability_error", "expected_selected": null, "expected_contract_statuses": ["descriptor_missing"]},
+  {"id": "mismatched-fallback-skipped", "scenario": "skip_mismatch", "expected_outcome": "completed", "expected_selected": "compatible", "expected_contract_statuses": ["verified", "mismatch", "verified"]}
+]

@@ -1,0 +1,180 @@
+{
+  "experiment": 25,
+  "mode": "hardened",
+  "corpus_sha256": "6e899238768446a8cec075323e04e9f57f8818204b4f65e4dc1c3b12ef1b101a",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 0,
+  "false_rejects": 0,
+  "mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "missing_profile_document",
+      "profile": "vdnc.acceptance/v1",
+      "mutation": "remove_installed_profile",
+      "expected": "reject",
+      "reason": "a verifier name in the contract is not execution authority if its semantics are absent",
+      "accepted": false,
+      "observed": "profile_unavailable",
+      "installed_profile_digest": null,
+      "expected_profile_digest": "sha256:245e548f70493ebdf73931d8fd877967d646307283cd65d21085304233052989",
+      "rule_types": [
+        "equals"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "same_id_min_rules_weakened",
+      "profile": "vdnc.acceptance/v1",
+      "mutation": "same_id_min_rules_zero",
+      "expected": "reject",
+      "reason": "same verifier id must not hide weaker rule-policy semantics",
+      "accepted": false,
+      "observed": "profile_digest_mismatch",
+      "installed_profile_digest": "sha256:4c16151fb095020734a9f7b6bc134745ce521fef4cd287449eda6e8bca812f5d",
+      "expected_profile_digest": "sha256:245e548f70493ebdf73931d8fd877967d646307283cd65d21085304233052989",
+      "rule_types": [],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "same_id_relations_required_removed",
+      "profile": "vdnc.relations-valid/v1",
+      "mutation": "same_id_remove_required_relations_valid",
+      "expected": "reject",
+      "reason": "relation capability must not silently lose its mandatory semantic rule",
+      "accepted": false,
+      "observed": "profile_digest_mismatch",
+      "installed_profile_digest": "sha256:9e2c83ff4378aa715758c44633b07cc520419acd0bbf00ad043fedad14db559c",
+      "expected_profile_digest": "sha256:0ed13d67c8524fae4d140697579152dc52fd7ea962fc9921833584458d18dd30",
+      "rule_types": [
+        "non_empty"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "acceptance_rules_deleted",
+      "profile": "vdnc.acceptance/v1",
+      "mutation": "delete_all_acceptance_rules",
+      "expected": "reject",
+      "reason": "an empty rule set previously verified vacuously",
+      "accepted": false,
+      "observed": "profile_rejected:profile 'vdnc.acceptance/v1' requires at least 1 acceptance rule(s)",
+      "installed_profile_digest": "sha256:245e548f70493ebdf73931d8fd877967d646307283cd65d21085304233052989",
+      "expected_profile_digest": "sha256:245e548f70493ebdf73931d8fd877967d646307283cd65d21085304233052989",
+      "rule_types": [],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "relation_rule_replaced_by_non_empty",
+      "profile": "vdnc.relations-valid/v1",
+      "mutation": "replace_relations_valid_with_non_empty",
+      "expected": "reject",
+      "reason": "structural non-emptiness must not substitute for relation semantics",
+      "accepted": false,
+      "observed": "profile_rejected:profile 'vdnc.relations-valid/v1' requires rule types: ['relations_valid']",
+      "installed_profile_digest": "sha256:0ed13d67c8524fae4d140697579152dc52fd7ea962fc9921833584458d18dd30",
+      "expected_profile_digest": "sha256:0ed13d67c8524fae4d140697579152dc52fd7ea962fc9921833584458d18dd30",
+      "rule_types": [
+        "non_empty"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "grounded_rules_removed",
+      "profile": "vdnc.grounded-comparison/v1",
+      "mutation": "drop_grounding_rules",
+      "expected": "reject",
+      "reason": "grounded comparison profile requires both metric and relation grounding",
+      "accepted": false,
+      "observed": "profile_rejected:profile 'vdnc.grounded-comparison/v1' requires at least 2 acceptance rule(s)",
+      "installed_profile_digest": "sha256:1c0835f7ad80c67c53c042c08a713320a2150c344d6978417373f9944bccd9b3",
+      "expected_profile_digest": "sha256:1c0835f7ad80c67c53c042c08a713320a2150c344d6978417373f9944bccd9b3",
+      "rule_types": [
+        "non_empty"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "engine_identity_downgrade",
+      "profile": "vdnc.acceptance/v1",
+      "mutation": "same_id_engine_v0",
+      "expected": "reject",
+      "reason": "profile identity alone must not authorize a different verification engine",
+      "accepted": false,
+      "observed": "profile_digest_mismatch",
+      "installed_profile_digest": "sha256:8089d76a6946d762b9722d93bd0376cb1c361632d2481d1b9d04e3be617bfe5d",
+      "expected_profile_digest": "sha256:245e548f70493ebdf73931d8fd877967d646307283cd65d21085304233052989",
+      "rule_types": [
+        "equals"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "normalizer_identity_substitution",
+      "profile": "vdnc.acceptance/v1",
+      "mutation": "same_id_normalizer_v0",
+      "expected": "reject",
+      "reason": "normalization semantics are part of verification and must be content-bound",
+      "accepted": false,
+      "observed": "profile_digest_mismatch",
+      "installed_profile_digest": "sha256:af0692d2ea7cab327822e3d6fe531000351d87599a745d37a1a264a28fef0822",
+      "expected_profile_digest": "sha256:245e548f70493ebdf73931d8fd877967d646307283cd65d21085304233052989",
+      "rule_types": [
+        "equals"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "generic_profile_valid",
+      "profile": "vdnc.acceptance/v1",
+      "mutation": "none",
+      "expected": "accept",
+      "reason": "a valid generic verifier profile and valid equality rule must remain usable",
+      "accepted": true,
+      "observed": "profile_execute:verified",
+      "installed_profile_digest": "sha256:245e548f70493ebdf73931d8fd877967d646307283cd65d21085304233052989",
+      "expected_profile_digest": "sha256:245e548f70493ebdf73931d8fd877967d646307283cd65d21085304233052989",
+      "rule_types": [
+        "equals"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "relations_profile_valid",
+      "profile": "vdnc.relations-valid/v1",
+      "mutation": "none",
+      "expected": "accept",
+      "reason": "the strict relation profile must accept a supported relation assessment",
+      "accepted": true,
+      "observed": "profile_execute:verified",
+      "installed_profile_digest": "sha256:0ed13d67c8524fae4d140697579152dc52fd7ea962fc9921833584458d18dd30",
+      "expected_profile_digest": "sha256:0ed13d67c8524fae4d140697579152dc52fd7ea962fc9921833584458d18dd30",
+      "rule_types": [
+        "relations_valid"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    }
+  ]
+}

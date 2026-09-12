@@ -1,0 +1,489 @@
+{
+  "experiment": 50,
+  "boundary": "cross-platform capability contract + semantic conformance + provider-blind public lease",
+  "corpus_sha256": "802a2357387e472707a584ea5aff84e72132d73c5d038bea33ae02741c963800",
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "provider_blind_public_lease": 1,
+  "provider_replacement_portability": 1,
+  "cross_platform_schema_stability": 1,
+  "preexecution_rejection": 1,
+  "api_calls": 0,
+  "results": [
+    {
+      "id": "same_contract_digest_across_os",
+      "expected": "same_digest",
+      "observed": "same_digest",
+      "digests": [
+        "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57"
+      ],
+      "matched": true
+    },
+    {
+      "id": "public_lease_surface_provider_blind",
+      "expected": "provider_blind",
+      "observed": "provider_blind",
+      "lease": {
+        "capability_id": "neural.text.generate",
+        "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+        "semantic_profile_id": "vdnc.text.generate.structured.v1",
+        "semantic_evidence_digest": "20f56b4d978dde4b836754fcfbfa6590d53a1f807463f3ea1d18f71ab6a06b18",
+        "opaque_handle": "5c4401b61a5fdaac0e1489684fa33565"
+      },
+      "leaks": [],
+      "audit": [
+        {
+          "platform_id": "macos",
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": true,
+          "reasons": [],
+          "native_attestation_digest": "d24a8b4f7101bbdd3d0fd02adbe11d936856d4c827dab87efd14628abf178e0d",
+          "semantic_evidence_digest": "20f56b4d978dde4b836754fcfbfa6590d53a1f807463f3ea1d18f71ab6a06b18"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "macos_apple_satisfies_contract",
+      "expected": "bound",
+      "observed": "bound",
+      "lease": {
+        "capability_id": "neural.text.generate",
+        "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+        "semantic_profile_id": "vdnc.text.generate.structured.v1",
+        "semantic_evidence_digest": "20f56b4d978dde4b836754fcfbfa6590d53a1f807463f3ea1d18f71ab6a06b18",
+        "opaque_handle": "5c4401b61a5fdaac0e1489684fa33565"
+      },
+      "audit": [
+        {
+          "platform_id": "macos",
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": true,
+          "reasons": [],
+          "native_attestation_digest": "d24a8b4f7101bbdd3d0fd02adbe11d936856d4c827dab87efd14628abf178e0d",
+          "semantic_evidence_digest": "20f56b4d978dde4b836754fcfbfa6590d53a1f807463f3ea1d18f71ab6a06b18"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "macos_chrome_fallback",
+      "expected": "bound",
+      "observed": "bound",
+      "lease": {
+        "capability_id": "neural.text.generate",
+        "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+        "semantic_profile_id": "vdnc.text.generate.structured.v1",
+        "semantic_evidence_digest": "cb76c9b2b11a487fec97244742778e71c7ec679d54e25e013b8f5e94b3641923",
+        "opaque_handle": "1c9eafaaa3a5444ee3e3d58c4bea733a"
+      },
+      "audit": [
+        {
+          "platform_id": "macos",
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": false,
+          "reasons": [
+            "provider_not_ready",
+            "challenge_failed"
+          ],
+          "native_attestation_digest": "a893e1dcc75f8a8003a14e97cf66f19c93147995b50aa27e1c1cc1273cd8b15c",
+          "semantic_evidence_digest": "09ed7990242d0e8bdf5870b80f710729a4a8ee823649d88422834117090b8e87"
+        },
+        {
+          "platform_id": "macos",
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": true,
+          "reasons": [],
+          "native_attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36",
+          "semantic_evidence_digest": "cb76c9b2b11a487fec97244742778e71c7ec679d54e25e013b8f5e94b3641923"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "windows_phi_satisfies_contract",
+      "expected": "bound",
+      "observed": "bound",
+      "lease": {
+        "capability_id": "neural.text.generate",
+        "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+        "semantic_profile_id": "vdnc.text.generate.structured.v1",
+        "semantic_evidence_digest": "ca006bb0f54f39f52c68ca9b9f7e92eec8ecd0eea3257213c2aecedbbddc9e55",
+        "opaque_handle": "874c3e329cf5ceff8f1171cc78e1870d"
+      },
+      "audit": [
+        {
+          "platform_id": "windows",
+          "provider_id": "windows.ai.phi-silica",
+          "adapter_id": "vdnc.adapter.windows-ai-phi-silica/v1",
+          "eligible": true,
+          "reasons": [],
+          "native_attestation_digest": "2db48e6bd6c8c73d607cdc2be27f1bff393e8244d066c9ca4360941466ffa78a",
+          "semantic_evidence_digest": "ca006bb0f54f39f52c68ca9b9f7e92eec8ecd0eea3257213c2aecedbbddc9e55"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "windows_aion_replacement_same_contract",
+      "expected": "portable_across_replacement",
+      "observed": "portable_across_replacement",
+      "phi": {
+        "capability_id": "neural.text.generate",
+        "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+        "semantic_profile_id": "vdnc.text.generate.structured.v1",
+        "semantic_evidence_digest": "ca006bb0f54f39f52c68ca9b9f7e92eec8ecd0eea3257213c2aecedbbddc9e55",
+        "opaque_handle": "874c3e329cf5ceff8f1171cc78e1870d"
+      },
+      "aion": {
+        "capability_id": "neural.text.generate",
+        "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+        "semantic_profile_id": "vdnc.text.generate.structured.v1",
+        "semantic_evidence_digest": "64e9a9151b7ddfeea3f72340ff9bcdc04fbced91ec18bb69a13ac1819913d67e",
+        "opaque_handle": "d73ca4cb16c1a6051e855fc2aa339ed9"
+      },
+      "phi_audit": [
+        {
+          "platform_id": "windows",
+          "provider_id": "windows.ai.phi-silica",
+          "adapter_id": "vdnc.adapter.windows-ai-phi-silica/v1",
+          "eligible": true,
+          "reasons": [],
+          "native_attestation_digest": "2db48e6bd6c8c73d607cdc2be27f1bff393e8244d066c9ca4360941466ffa78a",
+          "semantic_evidence_digest": "ca006bb0f54f39f52c68ca9b9f7e92eec8ecd0eea3257213c2aecedbbddc9e55"
+        }
+      ],
+      "aion_audit": [
+        {
+          "platform_id": "windows",
+          "provider_id": "windows.ai.aion-instruct",
+          "adapter_id": "vdnc.adapter.windows-ai-aion-instruct/v1",
+          "eligible": true,
+          "reasons": [],
+          "native_attestation_digest": "3f58ec8e14f1aa8516444be1270eaef04a2c57eab3ebd94a83e1894f65f8d31b",
+          "semantic_evidence_digest": "64e9a9151b7ddfeea3f72340ff9bcdc04fbced91ec18bb69a13ac1819913d67e"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "windows_chrome_fallback",
+      "expected": "bound",
+      "observed": "bound",
+      "lease": {
+        "capability_id": "neural.text.generate",
+        "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+        "semantic_profile_id": "vdnc.text.generate.structured.v1",
+        "semantic_evidence_digest": "01297d410df0a9ae606aa201344494bd255786a69a60e5b58595e3f8d56af173",
+        "opaque_handle": "1ecb383710e7e115a82d3ebb18b8a0b4"
+      },
+      "audit": [
+        {
+          "platform_id": "windows",
+          "provider_id": "windows.ai.phi-silica",
+          "adapter_id": "vdnc.adapter.windows-ai-phi-silica/v1",
+          "eligible": false,
+          "reasons": [
+            "provider_not_ready",
+            "challenge_failed"
+          ],
+          "native_attestation_digest": "fb7e8b1e67331aa1ed096130a308dc08cdc62aa8f7b7edf33005512f3a63cb76",
+          "semantic_evidence_digest": "d8f50592a5ce344a4cc0c0af4578387f53e4ad0ab232076aa4481773bf9874dd"
+        },
+        {
+          "platform_id": "windows",
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": true,
+          "reasons": [],
+          "native_attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36",
+          "semantic_evidence_digest": "01297d410df0a9ae606aa201344494bd255786a69a60e5b58595e3f8d56af173"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "linux_chrome_satisfies_contract",
+      "expected": "bound",
+      "observed": "bound",
+      "lease": {
+        "capability_id": "neural.text.generate",
+        "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+        "semantic_profile_id": "vdnc.text.generate.structured.v1",
+        "semantic_evidence_digest": "345b07b70c4131759a50b9206915e0a6c6528a2fa6f017d41f866b14a8816f93",
+        "opaque_handle": "311526f98e1d901d2add6a5cf8aaba16"
+      },
+      "audit": [
+        {
+          "platform_id": "linux",
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": true,
+          "reasons": [],
+          "native_attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36",
+          "semantic_evidence_digest": "345b07b70c4131759a50b9206915e0a6c6528a2fa6f017d41f866b14a8816f93"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "linux_foundry_fallback",
+      "expected": "bound",
+      "observed": "bound",
+      "lease": {
+        "capability_id": "neural.text.generate",
+        "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+        "semantic_profile_id": "vdnc.text.generate.structured.v1",
+        "semantic_evidence_digest": "fa938dbd174379a198b9562cc8f189f6716b095f7b49a3aaa09776e7f662cb36",
+        "opaque_handle": "6a43e4aa15d740bce10a3695f767b186"
+      },
+      "audit": [
+        {
+          "platform_id": "linux",
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": false,
+          "reasons": [
+            "provider_not_ready",
+            "challenge_failed"
+          ],
+          "native_attestation_digest": "c7077a13425d9e1e97d41ed9cbdd606e3151b4d3219f1867e02bb86e29622f04",
+          "semantic_evidence_digest": "966026a9353e7acf1512d6c0da7ebb2ca5b662e712c6e23c91b94a69c69c661f"
+        },
+        {
+          "platform_id": "linux",
+          "provider_id": "foundry-local.catalog-selected",
+          "adapter_id": "vdnc.adapter.foundry-local/v1",
+          "eligible": true,
+          "reasons": [],
+          "native_attestation_digest": "e4cc4ef6aaa0f3c6d4bf98477dfd68404dff06bfba1f510c2e45e5e15d9074e3",
+          "semantic_evidence_digest": "fa938dbd174379a198b9562cc8f189f6716b095f7b49a3aaa09776e7f662cb36"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "foreign_host_candidate_rejected",
+      "expected": "rejected",
+      "observed": "rejected",
+      "audit": [
+        {
+          "platform_id": "macos",
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": false,
+          "reasons": [
+            "candidate_not_for_current_host"
+          ],
+          "native_attestation_digest": "d24a8b4f7101bbdd3d0fd02adbe11d936856d4c827dab87efd14628abf178e0d",
+          "semantic_evidence_digest": "20f56b4d978dde4b836754fcfbfa6590d53a1f807463f3ea1d18f71ab6a06b18"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "semantic_profile_mismatch_rejected",
+      "expected": "rejected",
+      "observed": "rejected",
+      "audit": [
+        {
+          "platform_id": "macos",
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": false,
+          "reasons": [
+            "semantic_profile_mismatch"
+          ],
+          "native_attestation_digest": "d24a8b4f7101bbdd3d0fd02adbe11d936856d4c827dab87efd14628abf178e0d",
+          "semantic_evidence_digest": "d3bfa62e4fcad40c1b0c971aef2db8c12813ee7c4d2776cd46570700be8d21d4"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "semantic_native_binding_mismatch_rejected",
+      "expected": "rejected",
+      "observed": "rejected",
+      "audit": [
+        {
+          "platform_id": "macos",
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": false,
+          "reasons": [
+            "semantic_native_binding_mismatch"
+          ],
+          "native_attestation_digest": "d24a8b4f7101bbdd3d0fd02adbe11d936856d4c827dab87efd14628abf178e0d",
+          "semantic_evidence_digest": "33fc0062894d159a9e9bfa766324ff8885c865859f93bb5babeb8dd91aee379d"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "semantic_nonce_replay_rejected",
+      "expected": "rejected",
+      "observed": "rejected",
+      "audit": [
+        {
+          "platform_id": "linux",
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": false,
+          "reasons": [
+            "semantic_nonce_mismatch"
+          ],
+          "native_attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36",
+          "semantic_evidence_digest": "ba1507003180c7784965e3df616449be126197f4b81879624cb745dfe9afe261"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "remote_inference_semantics_rejected",
+      "expected": "rejected",
+      "observed": "rejected",
+      "audit": [
+        {
+          "platform_id": "linux",
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": false,
+          "reasons": [
+            "semantic_remote_inference_observed"
+          ],
+          "native_attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36",
+          "semantic_evidence_digest": "87cc0fb5de430349420d331b7fdd477007b9bcfcd6a59e3310525a37f37910d8"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "provider_identity_leak_rejected",
+      "expected": "rejected",
+      "observed": "rejected",
+      "audit": [
+        {
+          "platform_id": "windows",
+          "provider_id": "windows.ai.phi-silica",
+          "adapter_id": "vdnc.adapter.windows-ai-phi-silica/v1",
+          "eligible": false,
+          "reasons": [
+            "provider_identity_leaked_to_application"
+          ],
+          "native_attestation_digest": "2db48e6bd6c8c73d607cdc2be27f1bff393e8244d066c9ca4360941466ffa78a",
+          "semantic_evidence_digest": "9b1be181377ba0a7ea00f504e1058ff986531e4d935d79ddb2dbfa4f9efbf653"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "semantic_invariant_failure_rejected",
+      "expected": "rejected",
+      "observed": "rejected",
+      "audit": [
+        {
+          "platform_id": "macos",
+          "provider_id": "apple.system-language-model",
+          "adapter_id": "vdnc.adapter.apple-foundation-models/v1",
+          "eligible": false,
+          "reasons": [
+            "semantic_invariant_failed:semantic_invariant"
+          ],
+          "native_attestation_digest": "d24a8b4f7101bbdd3d0fd02adbe11d936856d4c827dab87efd14628abf178e0d",
+          "semantic_evidence_digest": "06e4d8f727d868adc5bd1188a7f770babef2acd11daf6e6811e0aeecaedc1f9b"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "no_conformant_candidate_preexecution_reject",
+      "expected": "preexecution_reject",
+      "observed": "preexecution_reject",
+      "execution_attempts": 0,
+      "audit": [
+        {
+          "platform_id": "linux",
+          "provider_id": "chrome.language-model",
+          "adapter_id": "vdnc.adapter.chrome-language-model/v1",
+          "eligible": false,
+          "reasons": [
+            "semantic_challenge_failed",
+            "semantic_invariant_failed:capability_id_stable,semantic_invariant,structured_output"
+          ],
+          "native_attestation_digest": "bd97c920e9e6a7ef495982c69aa080d5cb581a01c1861d1e6d1d7b40b9a21c36",
+          "semantic_evidence_digest": "a76b2f207a473e38c563529121c8cac20e6503f88b90445c7d70df3d488ea8d8"
+        },
+        {
+          "platform_id": "linux",
+          "provider_id": "foundry-local.catalog-selected",
+          "adapter_id": "vdnc.adapter.foundry-local/v1",
+          "eligible": false,
+          "reasons": [
+            "provider_not_ready",
+            "challenge_failed"
+          ],
+          "native_attestation_digest": "4b89fa26246bb24a93efc3882cf86741e0af02198f74f6615f1684f17171b3b0",
+          "semantic_evidence_digest": "9ef216f273f409f073bd117b000dd3b8703d0dd9ac6a7edb221f9ba9febbf385"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "public_schema_stable_across_backends",
+      "expected": "stable_schema",
+      "observed": "stable_schema",
+      "leases": [
+        {
+          "capability_id": "neural.text.generate",
+          "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+          "semantic_profile_id": "vdnc.text.generate.structured.v1",
+          "semantic_evidence_digest": "20f56b4d978dde4b836754fcfbfa6590d53a1f807463f3ea1d18f71ab6a06b18",
+          "opaque_handle": "5c4401b61a5fdaac0e1489684fa33565"
+        },
+        {
+          "capability_id": "neural.text.generate",
+          "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+          "semantic_profile_id": "vdnc.text.generate.structured.v1",
+          "semantic_evidence_digest": "ca006bb0f54f39f52c68ca9b9f7e92eec8ecd0eea3257213c2aecedbbddc9e55",
+          "opaque_handle": "874c3e329cf5ceff8f1171cc78e1870d"
+        },
+        {
+          "capability_id": "neural.text.generate",
+          "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+          "semantic_profile_id": "vdnc.text.generate.structured.v1",
+          "semantic_evidence_digest": "64e9a9151b7ddfeea3f72340ff9bcdc04fbced91ec18bb69a13ac1819913d67e",
+          "opaque_handle": "d73ca4cb16c1a6051e855fc2aa339ed9"
+        },
+        {
+          "capability_id": "neural.text.generate",
+          "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+          "semantic_profile_id": "vdnc.text.generate.structured.v1",
+          "semantic_evidence_digest": "345b07b70c4131759a50b9206915e0a6c6528a2fa6f017d41f866b14a8816f93",
+          "opaque_handle": "311526f98e1d901d2add6a5cf8aaba16"
+        },
+        {
+          "capability_id": "neural.text.generate",
+          "contract_digest": "08d6ac0b7057d31ee9dde5eb668b84f1c66fd64d275c09c3d76ed50df0c8ca57",
+          "semantic_profile_id": "vdnc.text.generate.structured.v1",
+          "semantic_evidence_digest": "fa938dbd174379a198b9562cc8f189f6716b095f7b49a3aaa09776e7f662cb36",
+          "opaque_handle": "6a43e4aa15d740bce10a3695f767b186"
+        }
+      ],
+      "keysets": [
+        [
+          "capability_id",
+          "contract_digest",
+          "opaque_handle",
+          "semantic_evidence_digest",
+          "semantic_profile_id"
+        ]
+      ],
+      "matched": true
+    }
+  ]
+}

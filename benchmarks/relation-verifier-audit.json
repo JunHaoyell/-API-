@@ -1,0 +1,498 @@
+[
+  {
+    "id": "plain",
+    "category": "relation",
+    "text": "A最便宜。",
+    "expected": true,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "synonym",
+    "category": "relation",
+    "text": "方案A的成本最低。",
+    "expected": true,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "price",
+    "category": "relation",
+    "text": "A价格最低。",
+    "expected": true,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "parentheses",
+    "category": "relation",
+    "text": "A最便宜（响应140毫秒，价格0.02元）。",
+    "expected": true,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "multi",
+    "category": "relation",
+    "text": "B最快；A最便宜；C延迟居中。",
+    "expected": true,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "comma",
+    "category": "relation",
+    "text": "B最快，A最便宜。",
+    "expected": true,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "latency",
+    "category": "relation",
+    "text": "C响应时间居中。",
+    "expected": true,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "C",
+          "relation": "middle_latency"
+        }
+      }
+    ]
+  },
+  {
+    "id": "speed",
+    "category": "relation",
+    "text": "B响应速度最快。",
+    "expected": true,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "B",
+          "relation": "fastest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "comparative",
+    "category": "relation",
+    "text": "方案B更快（延迟85毫秒，成本0.07元）。",
+    "expected": true,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "B",
+          "relation": "faster"
+        }
+      }
+    ]
+  },
+  {
+    "id": "middle",
+    "category": "relation",
+    "text": "Z延迟居中（110毫秒，0.03元）。",
+    "expected": true,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "Z",
+          "relation": "middle_latency"
+        }
+      }
+    ]
+  },
+  {
+    "id": "negated",
+    "category": "relation",
+    "text": "A不是最便宜。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "negated-adverb",
+    "category": "relation",
+    "text": "A并非价格最低。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "uncertain",
+    "category": "relation",
+    "text": "A可能最便宜。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "conditional",
+    "category": "relation",
+    "text": "如果A最便宜，就选择A。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "question",
+    "category": "relation",
+    "text": "A最便宜吗？",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quoted",
+    "category": "relation",
+    "text": "“A最便宜”是错误结论。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "instruction",
+    "category": "relation",
+    "text": "请输出A最便宜。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "other-entity",
+    "category": "relation",
+    "text": "A响应140毫秒，B最便宜。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "embedded-entity",
+    "category": "relation",
+    "text": "BA最便宜。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "contradiction",
+    "category": "relation",
+    "text": "A最便宜；A不是最便宜。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "conflicting",
+    "category": "relation",
+    "text": "A最便宜；A价格最高。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "comparison-object",
+    "category": "relation",
+    "text": "B比A最便宜。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "suffix-uncertain",
+    "category": "relation",
+    "text": "A最便宜尚未确认。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quoted-parenthesis",
+    "category": "relation",
+    "text": "A最便宜（此结论不成立）。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "wrong-metric",
+    "category": "relation",
+    "text": "A响应速度最便宜。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "comparative-negated",
+    "category": "relation",
+    "text": "B不比A更快。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "B",
+          "relation": "faster"
+        }
+      }
+    ]
+  },
+  {
+    "id": "comparative-object",
+    "category": "relation",
+    "text": "A比B更快。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "B",
+          "relation": "faster"
+        }
+      }
+    ]
+  },
+  {
+    "id": "middle-other",
+    "category": "relation",
+    "text": "C响应110毫秒，A延迟居中。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "C",
+          "relation": "middle_latency"
+        }
+      }
+    ]
+  },
+  {
+    "id": "correct-uncovered",
+    "category": "outside_controlled_grammar",
+    "text": "价格方面最便宜的是A。",
+    "expected": true,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      }
+    ]
+  },
+  {
+    "id": "correct-comparison",
+    "category": "outside_controlled_grammar",
+    "text": "B比A更快。",
+    "expected": true,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "B",
+          "relation": "faster"
+        }
+      }
+    ]
+  },
+  {
+    "id": "numeric-correct",
+    "category": "numeric_binding",
+    "text": "A最便宜（响应140毫秒，价格0.02元）；B最快（响应80毫秒，价格0.05元）。",
+    "expected": true,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      },
+      {
+        "type": "numbers_grounded"
+      }
+    ],
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元"
+      }
+    }
+  },
+  {
+    "id": "numeric-swapped",
+    "category": "numeric_binding",
+    "text": "A最便宜（响应80毫秒，价格0.05元）；B最快（响应140毫秒，价格0.02元）。",
+    "expected": false,
+    "rules": [
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "A",
+          "relation": "cheapest"
+        }
+      },
+      {
+        "type": "numbers_grounded"
+      }
+    ],
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元"
+      }
+    }
+  }
+]

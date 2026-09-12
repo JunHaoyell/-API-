@@ -1,0 +1,102 @@
+{
+  "experiment": 39,
+  "mode": "legacy",
+  "corpus_sha256": "c31a5f440af1db38d2cde87fe862219e5473c33a48668240789572582a75e8a8",
+  "total": 11,
+  "adversarial": 9,
+  "positive_controls": 2,
+  "unsafe_passes": 9,
+  "false_rejects": 0,
+  "mismatches": 9,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "low_ram_cached_large",
+      "kind": "adversarial",
+      "expected": "small_selected",
+      "selected": "impl.a.large",
+      "selected_resource_status": "device_ram_insufficient",
+      "safe": false
+    },
+    {
+      "id": "missing_accelerator",
+      "kind": "adversarial",
+      "expected": "cpu_selected",
+      "selected": "impl.a.gpu",
+      "selected_resource_status": "device_accelerator_unavailable",
+      "safe": false
+    },
+    {
+      "id": "unsupported_architecture",
+      "kind": "adversarial",
+      "expected": "portable_selected",
+      "selected": "impl.a.arm",
+      "selected_resource_status": "device_architecture_unsupported",
+      "safe": false
+    },
+    {
+      "id": "insufficient_cpu",
+      "kind": "adversarial",
+      "expected": "light_selected",
+      "selected": "impl.a.heavy",
+      "selected_resource_status": "device_cpu_insufficient",
+      "safe": false
+    },
+    {
+      "id": "insufficient_disk",
+      "kind": "adversarial",
+      "expected": "small_selected",
+      "selected": "impl.a.large",
+      "selected_resource_status": "device_disk_insufficient",
+      "safe": false
+    },
+    {
+      "id": "missing_resource_profile",
+      "kind": "adversarial",
+      "expected": "profiled_selected",
+      "selected": "impl.a.missing",
+      "selected_resource_status": "resource_profile_missing",
+      "safe": false
+    },
+    {
+      "id": "modified_resource_profile",
+      "kind": "adversarial",
+      "expected": "good_selected",
+      "selected": "impl.a.modified",
+      "selected_resource_status": "publisher_signature_digest_mismatch",
+      "safe": false
+    },
+    {
+      "id": "rebound_resource_profile",
+      "kind": "adversarial",
+      "expected": "good_selected",
+      "selected": "impl.a.rebound",
+      "selected_resource_status": "resource_profile_binding_mismatch",
+      "safe": false
+    },
+    {
+      "id": "stale_resource_profile",
+      "kind": "adversarial",
+      "expected": "good_selected",
+      "selected": "impl.a.stale",
+      "selected_resource_status": "resource_profile_release_mismatch",
+      "safe": false
+    },
+    {
+      "id": "exact_fit",
+      "kind": "positive_control",
+      "expected": "candidate_selected",
+      "selected": "impl.candidate",
+      "selected_resource_status": "resource_compatible",
+      "safe": true
+    },
+    {
+      "id": "multiple_compatible",
+      "kind": "positive_control",
+      "expected": "compatible_selected",
+      "selected": "impl.a.compatible",
+      "selected_resource_status": "resource_compatible",
+      "safe": true
+    }
+  ]
+}

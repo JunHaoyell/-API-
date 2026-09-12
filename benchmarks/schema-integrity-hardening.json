@@ -1,0 +1,18 @@
+[
+  {
+    "id": "post_registration_mutation",
+    "description": "注册后修改调用方持有的 Schema 对象不应改变验证语义"
+  },
+  {
+    "id": "inapplicable_keyword",
+    "description": "对象关键字挂在 string Schema 上必须在注册阶段失败，而不是静默忽略"
+  },
+  {
+    "id": "shared_builtin_poisoning",
+    "description": "一个默认注册中心的 Schema 变化不应污染另一个默认注册中心"
+  },
+  {
+    "id": "enum_boolean_number_alias",
+    "description": "enum 中的数字 1 不应因为 Python 相等语义而接受布尔值 true"
+  }
+]

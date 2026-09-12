@@ -1,0 +1,13 @@
+[
+  {"id":"full_vm_zero_copy","expected":"zero_copy"},
+  {"id":"host_read_denied","expected":"io_denied"},
+  {"id":"host_write_denied","expected":"io_denied"},
+  {"id":"host_delete_denied","expected":"io_denied"},
+  {"id":"host_mkdir_denied","expected":"io_denied"},
+  {"id":"artifact_mutation_denied","expected":"io_denied"},
+  {"id":"network_denied","expected":"io_denied"},
+  {"id":"subprocess_denied","expected":"io_denied"},
+  {"id":"private_scratch_allowed","expected":"completed"},
+  {"id":"handoff_swap_denied","expected":"identity_denied"},
+  {"id":"host_survives_denial","expected":"host_survived"}
+]

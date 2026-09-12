@@ -1,0 +1,11 @@
+[
+  {"id":"valid_same_publisher_executes","expected":"completed","expected_loader_calls":1},
+  {"id":"missing_chain_stops_preloader","expected":"failed","expected_loader_calls":0},
+  {"id":"untrusted_key_stops_preloader","expected":"failed","expected_loader_calls":0},
+  {"id":"forged_signature_stops_preloader","expected":"failed","expected_loader_calls":0},
+  {"id":"type_confusion_stops_preloader","expected":"failed","expected_loader_calls":0},
+  {"id":"cross_publisher_stops_preloader","expected":"failed","expected_loader_calls":0},
+  {"id":"rotated_key_executes","expected":"completed","expected_loader_calls":1},
+  {"id":"revocation_after_active_cache_stops_preloader","expected":"failed","expected_loader_calls":0},
+  {"id":"untrusted_primary_fallbacks_to_trusted","expected":"fallback_completed","expected_loader_calls":1}
+]

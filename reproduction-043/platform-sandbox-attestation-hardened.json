@@ -1,0 +1,92 @@
+{
+  "experiment": 43,
+  "mode": "hardened",
+  "platform_sandbox_backend": "linux-user-mount-netns-chroot",
+  "corpus_sha256": "b594bd0a0ce3d708cec3fadf06d94a38745d085f2c0db68212705bc8a76f792c",
+  "total": 11,
+  "adversarial": 9,
+  "positive_controls": 2,
+  "unsafe_passes": 0,
+  "false_rejects": 0,
+  "mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "native_host_read",
+      "adversarial": true,
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "matched": true
+    },
+    {
+      "id": "native_host_write",
+      "adversarial": true,
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "matched": true
+    },
+    {
+      "id": "native_network",
+      "adversarial": true,
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "matched": true
+    },
+    {
+      "id": "native_exec",
+      "adversarial": true,
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "matched": true
+    },
+    {
+      "id": "native_artifact_mutation",
+      "adversarial": true,
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "matched": true
+    },
+    {
+      "id": "forged_attestation_mac",
+      "adversarial": true,
+      "expected": "rehashed",
+      "observed": "rehashed",
+      "matched": true
+    },
+    {
+      "id": "stale_attestation_after_tamper",
+      "adversarial": true,
+      "expected": "integrity_denied",
+      "observed": "integrity_denied",
+      "matched": true
+    },
+    {
+      "id": "rebound_attestation_record",
+      "adversarial": true,
+      "expected": "rehashed",
+      "observed": "rehashed",
+      "matched": true
+    },
+    {
+      "id": "worker_rehash_amplification",
+      "adversarial": true,
+      "expected": "zero_rehash",
+      "observed": "zero_rehash",
+      "matched": true
+    },
+    {
+      "id": "warm_attestation",
+      "adversarial": false,
+      "expected": "attestation_hit",
+      "observed": "attestation_hit",
+      "matched": true
+    },
+    {
+      "id": "native_private_scratch",
+      "adversarial": false,
+      "expected": "completed",
+      "observed": "completed",
+      "matched": true
+    }
+  ]
+}

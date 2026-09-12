@@ -1,0 +1,167 @@
+{
+  "experiment": 25,
+  "corpus_sha256": "bd22d81bfb505f76c7359588ed8be3f6812c14dc986155032360942d8196e94c",
+  "total": 7,
+  "passed": 7,
+  "pre_handler_rejections": 4,
+  "handler_calls_in_pre_handler_rejections": 0,
+  "expected_profile_evaluations": 3,
+  "actual_profile_evaluations": 3,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "valid_math_profile",
+      "expected_outcome": "completed",
+      "expected_handler_calls": 1,
+      "expected_verifier_calls": 1,
+      "outcome": "completed",
+      "selected": "candidate",
+      "handler_calls": 1,
+      "verifier_calls": 1,
+      "attempts": 1,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "verified",
+          "action": "complete",
+          "manifest_status": "verified",
+          "verifier_status": "verified",
+          "verifier_profile_digest": "sha256:245e548f70493ebdf73931d8fd877967d646307283cd65d21085304233052989"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "missing_acceptance_rules",
+      "expected_outcome": "verifier_policy_failed",
+      "expected_handler_calls": 0,
+      "expected_verifier_calls": 0,
+      "outcome": "verifier_policy_failed",
+      "selected": null,
+      "handler_calls": 0,
+      "verifier_calls": 0,
+      "attempts": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "verifier_policy_failed",
+          "action": "stop",
+          "manifest_status": "verified",
+          "verifier_status": "policy_failed",
+          "verifier_profile_digest": "sha256:245e548f70493ebdf73931d8fd877967d646307283cd65d21085304233052989"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "relation_rule_substitution",
+      "expected_outcome": "verifier_policy_failed",
+      "expected_handler_calls": 0,
+      "expected_verifier_calls": 0,
+      "outcome": "verifier_policy_failed",
+      "selected": null,
+      "handler_calls": 0,
+      "verifier_calls": 0,
+      "attempts": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "verifier_policy_failed",
+          "action": "stop",
+          "manifest_status": "verified",
+          "verifier_status": "policy_failed",
+          "verifier_profile_digest": "sha256:0ed13d67c8524fae4d140697579152dc52fd7ea962fc9921833584458d18dd30"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "live_profile_removed",
+      "expected_outcome": "verifier_unavailable",
+      "expected_handler_calls": 0,
+      "expected_verifier_calls": 0,
+      "outcome": "verifier_unavailable",
+      "selected": null,
+      "handler_calls": 0,
+      "verifier_calls": 0,
+      "attempts": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "verifier_unavailable",
+          "action": "stop",
+          "manifest_status": "verifier_binding_mismatch",
+          "verifier_status": "verifier_unavailable",
+          "verifier_profile_digest": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "same_id_profile_weakened",
+      "expected_outcome": "verifier_binding_mismatch",
+      "expected_handler_calls": 0,
+      "expected_verifier_calls": 0,
+      "outcome": "verifier_binding_mismatch",
+      "selected": null,
+      "handler_calls": 0,
+      "verifier_calls": 0,
+      "attempts": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "verifier_binding_mismatch",
+          "action": "stop",
+          "manifest_status": "verifier_binding_mismatch",
+          "verifier_status": "binding_mismatch",
+          "verifier_profile_digest": "sha256:4c16151fb095020734a9f7b6bc134745ce521fef4cd287449eda6e8bca812f5d"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "relation_unsupported_output",
+      "expected_outcome": "unsupported",
+      "expected_handler_calls": 1,
+      "expected_verifier_calls": 1,
+      "outcome": "unsupported",
+      "selected": null,
+      "handler_calls": 1,
+      "verifier_calls": 1,
+      "attempts": 1,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "unsupported",
+          "action": "stop",
+          "manifest_status": "verified",
+          "verifier_status": "verified",
+          "verifier_profile_digest": "sha256:0ed13d67c8524fae4d140697579152dc52fd7ea962fc9921833584458d18dd30"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "relation_supported_output",
+      "expected_outcome": "completed",
+      "expected_handler_calls": 1,
+      "expected_verifier_calls": 1,
+      "outcome": "completed",
+      "selected": "candidate",
+      "handler_calls": 1,
+      "verifier_calls": 1,
+      "attempts": 1,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "verified",
+          "action": "complete",
+          "manifest_status": "verified",
+          "verifier_status": "verified",
+          "verifier_profile_digest": "sha256:0ed13d67c8524fae4d140697579152dc52fd7ea962fc9921833584458d18dd30"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

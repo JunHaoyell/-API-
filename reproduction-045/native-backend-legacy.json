@@ -1,0 +1,85 @@
+{
+  "experiment": 45,
+  "mode": "legacy",
+  "boundary": "backend-specific invocation",
+  "corpus_sha256": "9c6b9a338f0f8702665afa820bfc2d2decdbd5ca0bd2612e1d529b5ae9917e67",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "portability_failures": 8,
+  "false_rejects": 0,
+  "mismatches": 8,
+  "api_calls": 0,
+  "results": [
+    {
+      "id": "application_names_backend",
+      "adversarial": true,
+      "expected": "abstract_capability",
+      "observed": "implementation_named",
+      "matched": false
+    },
+    {
+      "id": "preferred_loader_unavailable",
+      "adversarial": true,
+      "expected": "export_selected",
+      "observed": "failed",
+      "matched": false
+    },
+    {
+      "id": "preferred_artifact_missing",
+      "adversarial": true,
+      "expected": "export_selected",
+      "observed": "failed",
+      "matched": false
+    },
+    {
+      "id": "preferred_source_corrupt",
+      "adversarial": true,
+      "expected": "export_selected",
+      "observed": "failed",
+      "matched": false
+    },
+    {
+      "id": "cached_alternate_preferred",
+      "adversarial": true,
+      "expected": "export_selected",
+      "observed": "torchscript_selected",
+      "matched": false
+    },
+    {
+      "id": "preferred_backend_removed",
+      "adversarial": true,
+      "expected": "export_selected",
+      "observed": "failed",
+      "matched": false
+    },
+    {
+      "id": "backend_specific_task_not_required",
+      "adversarial": true,
+      "expected": "abstract_capability",
+      "observed": "implementation_named",
+      "matched": false
+    },
+    {
+      "id": "backend_failure_auto_fallback",
+      "adversarial": true,
+      "expected": "export_selected",
+      "observed": "failed",
+      "matched": false
+    },
+    {
+      "id": "torchscript_direct_valid",
+      "adversarial": false,
+      "expected": "correct",
+      "observed": "correct",
+      "matched": true
+    },
+    {
+      "id": "export_direct_valid",
+      "adversarial": false,
+      "expected": "correct",
+      "observed": "correct",
+      "matched": true
+    }
+  ]
+}

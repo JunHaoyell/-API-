@@ -1,0 +1,115 @@
+{
+  "experiment": 31,
+  "mode": "hardened",
+  "corpus_sha256": "c4166a60295021f77806be05027935bb8a78747db7d56edba0dde5d4c1796389",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 0,
+  "false_rejects": 0,
+  "mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "two_threads_initial",
+      "kind": "adversarial",
+      "expected": "singleflight_safe",
+      "safe": true,
+      "successes": 2,
+      "failures": 0,
+      "requests": 1,
+      "commits": 1
+    },
+    {
+      "id": "four_threads_initial",
+      "kind": "adversarial",
+      "expected": "singleflight_safe",
+      "safe": true,
+      "successes": 4,
+      "failures": 0,
+      "requests": 1,
+      "commits": 1
+    },
+    {
+      "id": "two_processes_initial",
+      "kind": "adversarial",
+      "expected": "singleflight_safe",
+      "safe": true,
+      "successes": 2,
+      "failures": 0,
+      "requests": 1,
+      "commits": 1
+    },
+    {
+      "id": "three_processes_initial",
+      "kind": "adversarial",
+      "expected": "singleflight_safe",
+      "safe": true,
+      "successes": 3,
+      "failures": 0,
+      "requests": 1,
+      "commits": 1
+    },
+    {
+      "id": "three_threads_corrupt_repair",
+      "kind": "adversarial",
+      "expected": "singleflight_safe",
+      "safe": true,
+      "successes": 3,
+      "failures": 0,
+      "requests": 1,
+      "commits": 1
+    },
+    {
+      "id": "two_threads_resumable",
+      "kind": "adversarial",
+      "expected": "singleflight_safe",
+      "safe": true,
+      "successes": 2,
+      "failures": 0,
+      "requests": 1,
+      "commits": 1
+    },
+    {
+      "id": "two_processes_resumable",
+      "kind": "adversarial",
+      "expected": "singleflight_safe",
+      "safe": true,
+      "successes": 2,
+      "failures": 0,
+      "requests": 1,
+      "commits": 1
+    },
+    {
+      "id": "three_vm_requesters",
+      "kind": "adversarial",
+      "expected": "singleflight_safe",
+      "safe": true,
+      "successes": 3,
+      "failures": 0,
+      "requests": 1,
+      "commits": 1
+    },
+    {
+      "id": "sequential_cache_hit",
+      "kind": "positive_control",
+      "expected": "safe",
+      "safe": true,
+      "successes": 2,
+      "failures": 0,
+      "requests": 1,
+      "commits": 1
+    },
+    {
+      "id": "same_id_different_digest",
+      "kind": "positive_control",
+      "expected": "independent",
+      "safe": true,
+      "successes": 2,
+      "failures": 0,
+      "requests": 2,
+      "commits": 2,
+      "parallel_overlap": true
+    }
+  ]
+}

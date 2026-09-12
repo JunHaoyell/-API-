@@ -1,0 +1,57 @@
+[
+  {
+    "id": "low_ram_cached_large",
+    "kind": "adversarial",
+    "expected": "small_selected"
+  },
+  {
+    "id": "missing_accelerator",
+    "kind": "adversarial",
+    "expected": "cpu_selected"
+  },
+  {
+    "id": "unsupported_architecture",
+    "kind": "adversarial",
+    "expected": "portable_selected"
+  },
+  {
+    "id": "insufficient_cpu",
+    "kind": "adversarial",
+    "expected": "light_selected"
+  },
+  {
+    "id": "insufficient_disk",
+    "kind": "adversarial",
+    "expected": "small_selected"
+  },
+  {
+    "id": "missing_resource_profile",
+    "kind": "adversarial",
+    "expected": "profiled_selected"
+  },
+  {
+    "id": "modified_resource_profile",
+    "kind": "adversarial",
+    "expected": "good_selected"
+  },
+  {
+    "id": "rebound_resource_profile",
+    "kind": "adversarial",
+    "expected": "good_selected"
+  },
+  {
+    "id": "stale_resource_profile",
+    "kind": "adversarial",
+    "expected": "good_selected"
+  },
+  {
+    "id": "exact_fit",
+    "kind": "positive_control",
+    "expected": "candidate_selected"
+  },
+  {
+    "id": "multiple_compatible",
+    "kind": "positive_control",
+    "expected": "compatible_selected"
+  }
+]

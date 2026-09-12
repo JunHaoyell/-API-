@@ -1,0 +1,4 @@
+cryptography>=42
+certifi>=2024.2.2
+torch>=2.2
+safetensors>=0.4

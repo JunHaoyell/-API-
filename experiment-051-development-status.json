@@ -1,0 +1,24 @@
+{
+  "experiment": 51,
+  "title": "Capability ISA / Provider-Blind Neural Bytecode",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-12",
+  "deterministic_boundary": {
+    "legacy_portability_failures": "8/8",
+    "hardened_portability_failures": "0/8",
+    "positive_control_false_rejects": "0/2"
+  },
+  "enforcement": {
+    "passed": "21/21"
+  },
+  "live_target_evidence": {
+    "os_family": "macos",
+    "executor": "platform-managed Chrome LanguageModel behind opaque lease",
+    "passed": true,
+    "availability": "available",
+    "offline_during_cap_invoke": true,
+    "capability_invocations": 1,
+    "external_ai_api_calls": 0
+  },
+  "claim_boundary": "Frozen only for the stated Experiment 051 claim: provider-blind bytecode + opaque lease + mandatory verification can execute end-to-end against one real local platform executor. This is not empirical cross-OS portability; Experiment 050 owns that claim."
+}

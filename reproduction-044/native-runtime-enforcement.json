@@ -1,0 +1,106 @@
+{
+  "experiment": 44,
+  "runtime": "PyTorch TorchScript / LibTorch CPU",
+  "platform_sandbox_backend": "linux-user-mount-netns-chroot",
+  "kernel_enforced": true,
+  "corpus_sha256": "5b9bfbdcfbdb80977a32830fbabd6deeecc14ee81355917d278f94ea84e227e0",
+  "total": 12,
+  "passed": 12,
+  "native_inference_passed": 2,
+  "native_os_denial_cases": 5,
+  "native_os_denials_passed": 5,
+  "zero_copy_passed": 1,
+  "attested_warm_start_passed": 1,
+  "host_survival_passed": 1,
+  "tamper_preworker_passed": 1,
+  "api_calls": 0,
+  "results": [
+    {
+      "id": "sandboxed_native_inference",
+      "expected": "native_inference",
+      "observed": "native_inference",
+      "wall_millis": 508.74977100011165,
+      "cpu_millis": 500.0000000000002,
+      "peak_rss_delta_bytes": 7966720,
+      "exit_code": 0,
+      "artifact_rehash_bytes": 0,
+      "platform_sandbox_backend": "linux-user-mount-netns-chroot",
+      "native_inference_calls": 1,
+      "passed": true
+    },
+    {
+      "id": "distinct_inputs",
+      "expected": "distinct",
+      "observed": "distinct",
+      "output_a": "sha256:86b96334d6770a0aa42f4677c193c3d9937c07e15da2d1a032160056626afc9e",
+      "output_b": "sha256:5bfa486db2ba49991fd5540ee092b4b4799c7c3b1a0336227565d53f8700ce34",
+      "passed": true
+    },
+    {
+      "id": "zero_copy_handoff",
+      "expected": "zero_copy",
+      "observed": "zero_copy",
+      "copied_artifact_bytes": 0,
+      "passed": true
+    },
+    {
+      "id": "warm_attestation_zero_rehash",
+      "expected": "zero_rehash",
+      "observed": "zero_rehash",
+      "worker_rehash_bytes": 0,
+      "passed": true
+    },
+    {
+      "id": "native_host_read_denied",
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "passed": true
+    },
+    {
+      "id": "native_host_write_denied",
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "passed": true
+    },
+    {
+      "id": "native_model_mutation_denied",
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "artifact_intact": true,
+      "passed": true
+    },
+    {
+      "id": "native_network_denied",
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "host_connection_accepted": false,
+      "passed": true
+    },
+    {
+      "id": "native_exec_denied",
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "passed": true
+    },
+    {
+      "id": "native_scratch_allowed",
+      "expected": "completed",
+      "observed": "completed",
+      "passed": true
+    },
+    {
+      "id": "host_survives_denial",
+      "expected": "host_survived",
+      "observed": "host_survived",
+      "worker_starts": 2,
+      "passed": true
+    },
+    {
+      "id": "tampered_model_denied_before_worker",
+      "expected": "integrity_denied",
+      "observed": "integrity_denied",
+      "worker_start_delta": 0,
+      "passed": true
+    }
+  ]
+}

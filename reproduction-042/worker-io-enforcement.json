@@ -1,0 +1,112 @@
+{
+  "experiment": 42,
+  "corpus_sha256": "cac97db82b2bbc31f73b9696ef69d3b2d4937281fae2f5ec13dfee07c2df187e",
+  "total": 11,
+  "passed": 11,
+  "io_denial_cases": 7,
+  "io_denials_passed": 7,
+  "zero_copy_cases": 1,
+  "zero_copy_passed": 1,
+  "scratch_positive_passed": 1,
+  "handoff_identity_passed": 1,
+  "host_survival_passed": 1,
+  "copied_artifact_bytes_in_full_vm": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "full_vm_zero_copy",
+      "expected": "zero_copy",
+      "observed": "zero_copy",
+      "copied_artifact_bytes": 0,
+      "file_handoffs": 1,
+      "passed": true
+    },
+    {
+      "id": "host_read_denied",
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "status": "isolated_worker_io_denied",
+      "copied_artifact_bytes": 0,
+      "file_handoffs": 1,
+      "passed": true
+    },
+    {
+      "id": "host_write_denied",
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "status": "isolated_worker_io_denied",
+      "copied_artifact_bytes": 0,
+      "file_handoffs": 1,
+      "passed": true
+    },
+    {
+      "id": "host_delete_denied",
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "status": "isolated_worker_io_denied",
+      "copied_artifact_bytes": 0,
+      "file_handoffs": 1,
+      "passed": true
+    },
+    {
+      "id": "host_mkdir_denied",
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "status": "isolated_worker_io_denied",
+      "copied_artifact_bytes": 0,
+      "file_handoffs": 1,
+      "passed": true
+    },
+    {
+      "id": "artifact_mutation_denied",
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "status": "isolated_worker_io_denied",
+      "copied_artifact_bytes": 0,
+      "file_handoffs": 1,
+      "passed": true
+    },
+    {
+      "id": "network_denied",
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "status": "isolated_worker_io_denied",
+      "copied_artifact_bytes": 0,
+      "file_handoffs": 1,
+      "passed": true
+    },
+    {
+      "id": "subprocess_denied",
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "status": "isolated_worker_io_denied",
+      "copied_artifact_bytes": 0,
+      "file_handoffs": 1,
+      "passed": true
+    },
+    {
+      "id": "private_scratch_allowed",
+      "expected": "completed",
+      "observed": "completed",
+      "copied_artifact_bytes": 0,
+      "file_handoffs": 1,
+      "passed": true
+    },
+    {
+      "id": "handoff_swap_denied",
+      "expected": "identity_denied",
+      "observed": "identity_denied",
+      "status": "isolated_worker_artifact_identity_failed",
+      "passed": true
+    },
+    {
+      "id": "host_survives_denial",
+      "expected": "host_survived",
+      "observed": "host_survived",
+      "worker_starts": 2,
+      "file_handoffs": 2,
+      "copied_artifact_bytes": 0,
+      "passed": true
+    }
+  ]
+}

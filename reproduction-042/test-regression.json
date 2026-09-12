@@ -1,0 +1,10 @@
+{
+  "experiment": 42,
+  "total": 327,
+  "passed": 327,
+  "shards": [
+    {"tests": 111, "passed": 111},
+    {"tests": 216, "passed": 216}
+  ],
+  "note": "The regression suite was also observed to report OK under full verbose discovery; sharded execution is retained as an independent clean-process confirmation."
+}

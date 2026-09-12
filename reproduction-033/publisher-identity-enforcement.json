@@ -1,0 +1,107 @@
+{
+  "experiment": 33,
+  "corpus_sha256": "23bb260967f77847553f03b37842217f813e2136dfbe27541e7542870be9c8ea",
+  "total": 9,
+  "passed": 9,
+  "pre_loader_nonexecution_cases": 6,
+  "loader_calls_in_nonexecution_cases": 0,
+  "fallback_cases": 1,
+  "fallback_successes": 1,
+  "revocation_after_cache_cases": 1,
+  "revocation_after_cache_blocked": 1,
+  "verified_chains": 4,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "valid_same_publisher_executes",
+      "expected": "completed",
+      "expected_loader_calls": 1,
+      "observed": "completed",
+      "loader_calls": 1,
+      "output": "2",
+      "verified_chains": 1,
+      "passed": true
+    },
+    {
+      "id": "missing_chain_stops_preloader",
+      "expected": "failed",
+      "expected_loader_calls": 0,
+      "observed": "failed",
+      "loader_calls": 0,
+      "status": "publisher_chain_missing",
+      "verified_chains": 0,
+      "passed": true
+    },
+    {
+      "id": "untrusted_key_stops_preloader",
+      "expected": "failed",
+      "expected_loader_calls": 0,
+      "observed": "failed",
+      "loader_calls": 0,
+      "status": "publisher_key_untrusted",
+      "verified_chains": 0,
+      "passed": true
+    },
+    {
+      "id": "forged_signature_stops_preloader",
+      "expected": "failed",
+      "expected_loader_calls": 0,
+      "observed": "failed",
+      "loader_calls": 0,
+      "status": "publisher_signature_invalid",
+      "verified_chains": 0,
+      "passed": true
+    },
+    {
+      "id": "type_confusion_stops_preloader",
+      "expected": "failed",
+      "expected_loader_calls": 0,
+      "observed": "failed",
+      "loader_calls": 0,
+      "status": "publisher_signature_type_mismatch",
+      "verified_chains": 0,
+      "passed": true
+    },
+    {
+      "id": "cross_publisher_stops_preloader",
+      "expected": "failed",
+      "expected_loader_calls": 0,
+      "observed": "failed",
+      "loader_calls": 0,
+      "status": "publisher_chain_mismatch",
+      "verified_chains": 0,
+      "passed": true
+    },
+    {
+      "id": "rotated_key_executes",
+      "expected": "completed",
+      "expected_loader_calls": 1,
+      "observed": "completed",
+      "loader_calls": 1,
+      "output": "2",
+      "verified_chains": 1,
+      "passed": true
+    },
+    {
+      "id": "revocation_after_active_cache_stops_preloader",
+      "expected": "failed",
+      "expected_loader_calls": 0,
+      "observed": "failed",
+      "loader_calls": 0,
+      "status": "publisher_key_revoked",
+      "active_generation_preexisted": true,
+      "verified_chains": 1,
+      "passed": true
+    },
+    {
+      "id": "untrusted_primary_fallbacks_to_trusted",
+      "expected": "fallback_completed",
+      "expected_loader_calls": 1,
+      "observed": "fallback_completed",
+      "loader_calls": 1,
+      "selected": "alternate",
+      "verified_chains": 1,
+      "passed": true
+    }
+  ]
+}

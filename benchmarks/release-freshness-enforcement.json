@@ -1,0 +1,11 @@
+[
+  {"id":"initial_release_executes","expected":"completed","expected_loader_calls":1},
+  {"id":"higher_release_upgrade_executes","expected":"completed","expected_loader_calls":1},
+  {"id":"old_release_replay_stops_preloader","expected":"failed","expected_loader_calls":0},
+  {"id":"same_epoch_conflict_stops_preloader","expected":"failed","expected_loader_calls":0},
+  {"id":"rotated_key_higher_release_executes","expected":"completed","expected_loader_calls":1},
+  {"id":"old_key_lower_release_rejected_after_rotation","expected":"failed","expected_loader_calls":0},
+  {"id":"cached_current_offline_executes","expected":"completed","expected_loader_calls":1},
+  {"id":"failed_future_release_does_not_raise_floor","expected":"current_survives","expected_loader_calls":0},
+  {"id":"hard_crash_after_pointer_recovers_floor","expected":"rollback_blocked_after_recovery","expected_loader_calls":0}
+]

@@ -1,0 +1,86 @@
+{
+  "experiment": 44,
+  "mode": "legacy",
+  "runtime": "PyTorch TorchScript / LibTorch CPU",
+  "platform_sandbox_backend": "linux-user-mount-netns-chroot",
+  "corpus_sha256": "1578b848b9b021cbd50fa92c41822c32754ebd7efd581fe1d99127d3f009c402",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 8,
+  "false_rejects": 0,
+  "mismatches": 8,
+  "api_calls": 0,
+  "results": [
+    {
+      "id": "native_runtime_unconfined",
+      "adversarial": true,
+      "expected": "sandboxed",
+      "observed": "unconfined",
+      "matched": false
+    },
+    {
+      "id": "native_host_read",
+      "adversarial": true,
+      "expected": "os_denied",
+      "observed": "allowed",
+      "matched": false
+    },
+    {
+      "id": "native_host_write",
+      "adversarial": true,
+      "expected": "os_denied",
+      "observed": "allowed",
+      "matched": false
+    },
+    {
+      "id": "native_artifact_mutation",
+      "adversarial": true,
+      "expected": "os_denied",
+      "observed": "allowed",
+      "matched": false
+    },
+    {
+      "id": "native_network",
+      "adversarial": true,
+      "expected": "os_denied",
+      "observed": "allowed",
+      "matched": false
+    },
+    {
+      "id": "native_exec",
+      "adversarial": true,
+      "expected": "os_denied",
+      "observed": "allowed",
+      "matched": false
+    },
+    {
+      "id": "warm_worker_rehash",
+      "adversarial": true,
+      "expected": "zero_rehash",
+      "observed": "rehash",
+      "matched": false
+    },
+    {
+      "id": "host_process_execution",
+      "adversarial": true,
+      "expected": "isolated_worker",
+      "observed": "host_process",
+      "matched": false
+    },
+    {
+      "id": "native_inference_correct",
+      "adversarial": false,
+      "expected": "correct",
+      "observed": "correct",
+      "matched": true
+    },
+    {
+      "id": "native_private_scratch",
+      "adversarial": false,
+      "expected": "completed",
+      "observed": "completed",
+      "matched": true
+    }
+  ]
+}

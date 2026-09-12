@@ -1,0 +1,26 @@
+{
+  "version": "0.1",
+  "goal": "根据已验证的计算结果写出简短说明",
+  "final_step": "write",
+  "steps": [
+    {
+      "id": "calculate",
+      "capability": "tool.math",
+      "input": {"expression": "144 / 12"},
+      "acceptance": [{"type": "equals", "value": "12.0"}]
+    },
+    {
+      "id": "write",
+      "capability": "model.text",
+      "instruction": "只用一句中文说明原始算式及其计算结果，必须包含 144 和 12，不要添加其他结论。",
+      "depends_on": ["calculate"],
+      "max_attempts": 2,
+      "acceptance": [
+        {"type": "non_empty"},
+        {"type": "contains_all", "value": ["144", "12"]},
+        {"type": "max_sentences", "value": 1},
+        {"type": "numbers_grounded"}
+      ]
+    }
+  ]
+}

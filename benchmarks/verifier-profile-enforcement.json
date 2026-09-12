@@ -1,0 +1,9 @@
+[
+  {"id":"valid_math_profile","expected_outcome":"completed","expected_handler_calls":1,"expected_verifier_calls":1},
+  {"id":"missing_acceptance_rules","expected_outcome":"verifier_policy_failed","expected_handler_calls":0,"expected_verifier_calls":0},
+  {"id":"relation_rule_substitution","expected_outcome":"verifier_policy_failed","expected_handler_calls":0,"expected_verifier_calls":0},
+  {"id":"live_profile_removed","expected_outcome":"verifier_unavailable","expected_handler_calls":0,"expected_verifier_calls":0},
+  {"id":"same_id_profile_weakened","expected_outcome":"verifier_binding_mismatch","expected_handler_calls":0,"expected_verifier_calls":0},
+  {"id":"relation_unsupported_output","expected_outcome":"unsupported","expected_handler_calls":1,"expected_verifier_calls":1},
+  {"id":"relation_supported_output","expected_outcome":"completed","expected_handler_calls":1,"expected_verifier_calls":1}
+]

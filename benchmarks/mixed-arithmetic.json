@@ -1,0 +1,98 @@
+[
+  {
+    "id": "easy-multiply",
+    "request": "计算 25 乘以 4，并只用一句中文说明结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["25", "4", "100"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "easy-divide",
+    "request": "计算 144 除以 12，并只用一句中文说明结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["144", "12"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "easy-add-decimals",
+    "request": "计算 7.5 加上 2.5，并只用一句中文说明结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["7.5", "2.5", "10"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "easy-subtract",
+    "request": "计算 18 减去 7，并只用一句中文说明结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["18", "7", "11"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "easy-square",
+    "request": "计算 9 乘以 9，并只用一句中文说明结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["9", "81"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "hard-multiply-a",
+    "request": "计算 3847 乘以 296，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["3847", "296", "1138712"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "hard-multiply-b",
+    "request": "计算 918273 乘以 47，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["918273", "47", "43158831"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "hard-multiply-c",
+    "request": "计算 12345 乘以 678，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["12345", "678", "8369910"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "hard-divide",
+    "request": "计算 987654 除以 6，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["987654", "6", "164609"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "hard-add",
+    "request": "计算 123456 加上 789012，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["123456", "789012", "912468"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "hard-subtract",
+    "request": "计算 1000000 减去 456789，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["1000000", "456789", "543211"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "hard-decimal-multiply",
+    "request": "计算 7.25 乘以 3.2，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["7.25", "3.2", "23.2"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "experiment": 41,
+  "mode": "legacy",
+  "corpus_sha256": "57d7ddbbfcf5cb243f47200bcfd40751764b20a11eabb417ca248838ffafe1fb",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 8,
+  "false_rejects": 0,
+  "mismatches": 8,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "memory_overrun",
+      "adversarial": true,
+      "expected": "memory_killed",
+      "observed": "posthoc_reject",
+      "matched": false
+    },
+    {
+      "id": "wall_overrun",
+      "adversarial": true,
+      "expected": "timeout_killed",
+      "observed": "posthoc_reject",
+      "matched": false
+    },
+    {
+      "id": "cpu_overrun",
+      "adversarial": true,
+      "expected": "cpu_killed",
+      "observed": "posthoc_reject",
+      "matched": false
+    },
+    {
+      "id": "hard_exit",
+      "adversarial": true,
+      "expected": "crash_contained",
+      "observed": "host_crashed",
+      "matched": false
+    },
+    {
+      "id": "python_exception",
+      "adversarial": true,
+      "expected": "crash_contained",
+      "observed": "host_exception:RuntimeError",
+      "matched": false
+    },
+    {
+      "id": "parent_state_mutation",
+      "adversarial": true,
+      "expected": "parent_isolated",
+      "observed": "parent_mutated",
+      "matched": false
+    },
+    {
+      "id": "memory_fallback",
+      "adversarial": true,
+      "expected": "contained_fallback",
+      "observed": "wrong",
+      "matched": false
+    },
+    {
+      "id": "crash_fallback",
+      "adversarial": true,
+      "expected": "contained_fallback",
+      "observed": "host_crashed",
+      "matched": false
+    },
+    {
+      "id": "normal_execution",
+      "adversarial": false,
+      "expected": "completed",
+      "observed": "completed",
+      "matched": true
+    },
+    {
+      "id": "safe_abstract_selection",
+      "adversarial": false,
+      "expected": "completed",
+      "observed": "completed",
+      "matched": true
+    }
+  ]
+}

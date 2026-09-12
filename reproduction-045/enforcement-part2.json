@@ -1,0 +1,57 @@
+[
+  {
+    "id": "artifact_missing_selects_export",
+    "expected": "export_selected",
+    "observed": "export_selected",
+    "rejections": [
+      [
+        "neural.native.a.torchscript",
+        "artifact_unavailable"
+      ]
+    ],
+    "selected": "neural.native.b.torch-export",
+    "passed": true
+  },
+  {
+    "id": "corrupt_primary_falls_back_export",
+    "expected": "export_selected",
+    "observed": "export_selected",
+    "resolved_candidates": [
+      "neural.native.a.torchscript",
+      "neural.native.b.torch-export"
+    ],
+    "selected": "neural.native.b.torch-export",
+    "passed": true
+  },
+  {
+    "id": "cached_export_beats_acquirable_torchscript",
+    "expected": "export_selected",
+    "observed": "export_selected",
+    "resolved_candidates": [
+      "neural.native.b.torch-export",
+      "neural.native.a.torchscript"
+    ],
+    "selected": "neural.native.b.torch-export",
+    "passed": true
+  },
+  {
+    "id": "untrusted_export_filtered",
+    "expected": "torchscript_selected",
+    "observed": "torchscript_selected",
+    "rejections": [
+      [
+        "neural.native.b.torch-export",
+        "publisher_key_untrusted"
+      ]
+    ],
+    "selected": "neural.native.a.torchscript",
+    "passed": true
+  },
+  {
+    "id": "no_backend_available_preworker",
+    "expected": "preworker_rejected",
+    "observed": "preworker_rejected",
+    "worker_start_delta": 0,
+    "passed": true
+  }
+]

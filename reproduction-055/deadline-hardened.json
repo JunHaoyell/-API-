@@ -1,0 +1,73 @@
+{
+  "experiment": 55,
+  "mode": "hardened",
+  "boundary": "unbounded/stale-result parallelism vs deadline-fenced atomic group",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "boundary_failures": 0,
+  "false_rejects": 0,
+  "external_ai_api_calls": 0,
+  "results": [
+    {
+      "case": "old_version_deadline",
+      "expected_accept": false,
+      "observed_accept": false,
+      "passed": true
+    },
+    {
+      "case": "missing_deadline",
+      "expected_accept": false,
+      "observed_accept": false,
+      "passed": true
+    },
+    {
+      "case": "zero_deadline",
+      "expected_accept": false,
+      "observed_accept": false,
+      "passed": true
+    },
+    {
+      "case": "boolean_deadline",
+      "expected_accept": false,
+      "observed_accept": false,
+      "passed": true
+    },
+    {
+      "case": "oversized_deadline",
+      "expected_accept": false,
+      "observed_accept": false,
+      "passed": true
+    },
+    {
+      "case": "duplicate_destination",
+      "expected_accept": false,
+      "observed_accept": false,
+      "passed": true
+    },
+    {
+      "case": "sibling_raw_dependency",
+      "expected_accept": false,
+      "observed_accept": false,
+      "passed": true
+    },
+    {
+      "case": "provider_metadata",
+      "expected_accept": false,
+      "observed_accept": false,
+      "passed": true
+    },
+    {
+      "case": "valid_deadline_group",
+      "expected_accept": true,
+      "observed_accept": true,
+      "passed": true
+    },
+    {
+      "case": "v04_backward_compatibility",
+      "expected_accept": true,
+      "observed_accept": true,
+      "passed": true
+    }
+  ]
+}

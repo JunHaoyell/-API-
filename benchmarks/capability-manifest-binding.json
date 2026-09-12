@@ -1,0 +1,62 @@
+[
+  {
+    "id": "input_schema_content_substitution",
+    "mutation": "mutate_input_schema_content",
+    "expected": "reject",
+    "reason": "same schema id but different executable input constraints"
+  },
+  {
+    "id": "output_schema_content_substitution",
+    "mutation": "mutate_output_schema_content",
+    "expected": "reject",
+    "reason": "same schema id but different executable output constraints"
+  },
+  {
+    "id": "capability_identity_substitution",
+    "mutation": "change_capability_id",
+    "expected": "reject",
+    "reason": "same interface descriptor rebound to a different abstract capability"
+  },
+  {
+    "id": "forged_input_schema_digest",
+    "mutation": "forge_input_digest",
+    "expected": "reject",
+    "reason": "manifest claims an input schema digest that does not match installed content"
+  },
+  {
+    "id": "forged_output_schema_digest",
+    "mutation": "forge_output_digest",
+    "expected": "reject",
+    "reason": "manifest claims an output schema digest that does not match installed content"
+  },
+  {
+    "id": "missing_schema_binding_field",
+    "mutation": "delete_input_digest",
+    "expected": "reject",
+    "reason": "security-critical schema binding is omitted"
+  },
+  {
+    "id": "unknown_security_field",
+    "mutation": "add_unknown_field",
+    "expected": "reject",
+    "reason": "unknown manifest semantics must not be silently ignored"
+  },
+  {
+    "id": "manifest_version_downgrade",
+    "mutation": "downgrade_manifest_version",
+    "expected": "reject",
+    "reason": "unsupported manifest format version"
+  },
+  {
+    "id": "canonical_key_reordering",
+    "mutation": "reorder_keys",
+    "expected": "accept",
+    "reason": "JSON object key order must not change identity"
+  },
+  {
+    "id": "alternate_implementation_same_capability",
+    "mutation": "alternate_implementation_name",
+    "expected": "accept",
+    "reason": "implementation registry key is intentionally outside the abstract capability identity"
+  }
+]

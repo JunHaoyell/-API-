@@ -1,0 +1,12 @@
+[
+  {"id":"application_names_engine","adversarial":true,"expected":"abstract_capability"},
+  {"id":"pytorch_loader_unavailable","adversarial":true,"expected":"c_selected"},
+  {"id":"pytorch_artifact_missing","adversarial":true,"expected":"c_selected"},
+  {"id":"pytorch_source_corrupt","adversarial":true,"expected":"c_selected"},
+  {"id":"cached_c_preferred","adversarial":true,"expected":"c_selected"},
+  {"id":"pytorch_engine_removed","adversarial":true,"expected":"c_selected"},
+  {"id":"engine_specific_task_not_required","adversarial":true,"expected":"abstract_capability"},
+  {"id":"pytorch_failure_auto_fallback","adversarial":true,"expected":"c_selected"},
+  {"id":"torch_direct_valid","adversarial":false,"expected":"correct"},
+  {"id":"c_direct_valid","adversarial":false,"expected":"correct"}
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "large-multiplication-a",
+    "request": "计算 3847 乘以 296，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["3847", "296", "1138712"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "large-multiplication-b",
+    "request": "计算 918273 乘以 47，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["918273", "47", "43158831"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "large-multiplication-c",
+    "request": "计算 12345 乘以 678，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["12345", "678", "8369910"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "large-division",
+    "request": "计算 987654 除以 6，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["987654", "6", "164609"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "large-addition",
+    "request": "计算 123456 加上 789012，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["123456", "789012", "912468"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "large-subtraction",
+    "request": "计算 1000000 减去 456789，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["1000000", "456789", "543211"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "decimal-multiplication",
+    "request": "计算 7.25 乘以 3.2，并只用一句中文说明完整算式和结果",
+    "acceptance": [
+      {"type": "contains_all", "value": ["7.25", "3.2", "23.2"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  }
+]

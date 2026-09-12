@@ -1,0 +1,73 @@
+{
+  "experiment": 53,
+  "mode": "legacy",
+  "boundary": "register-presence fan-in vs verification-gated branch join",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "boundary_failures": 8,
+  "false_rejects": 0,
+  "external_ai_api_calls": 0,
+  "results": [
+    {
+      "case": "raw_branch_into_join",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "unknown_forward_branch",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "duplicate_branch_alias",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "empty_join",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "nested_join_ref",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "provider_metadata",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "vendor_join_opcode",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "raw_return",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "valid_two_branch_join",
+      "expected_accept": true,
+      "observed_accept": true,
+      "passed": true
+    },
+    {
+      "case": "v02_backward_compatibility",
+      "expected_accept": true,
+      "observed_accept": true,
+      "passed": true
+    }
+  ]
+}

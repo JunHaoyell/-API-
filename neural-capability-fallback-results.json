@@ -1,0 +1,189 @@
+{
+  "summary": [
+    {
+      "model": "gemma3:4b",
+      "mode": "vdnc",
+      "passed": 3,
+      "total": 3,
+      "pass_rate": 1.0,
+      "elapsed_seconds": 2.8393,
+      "average_seconds": 0.9464,
+      "model_calls": 3,
+      "prompt_tokens": 261,
+      "output_tokens": 15,
+      "retries": 0,
+      "fallbacks": 0,
+      "zero_model_tasks": 0,
+      "normalizations": 0,
+      "capability_switches": 3,
+      "outcomes": {
+        "completed": 3
+      }
+    }
+  ],
+  "startup": [
+    {
+      "model": "gemma3:4b",
+      "elapsed_seconds": 0.0,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "skipped": true
+    }
+  ],
+  "results": [
+    {
+      "case_id": "missing-deterministic-to-local-model",
+      "model": "gemma3:4b",
+      "mode": "vdnc",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 2.4642,
+      "model_calls": 1,
+      "prompt_tokens": 87,
+      "output_tokens": 5,
+      "retries": 0,
+      "fallbacks": 0,
+      "output": "能力切换成功",
+      "error": null,
+      "compiled_program": null,
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "respond": [
+          {
+            "attempt": 1,
+            "capability": "model.text",
+            "output": "能力切换成功",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "respond": [
+          {
+            "capability": "tool.not_installed",
+            "outcome": "capability_error",
+            "action": "fallback",
+            "next_capability": "model.text",
+            "reason": "当前能力不能完成同一契约"
+          },
+          {
+            "capability": "model.text",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 1
+    },
+    {
+      "case_id": "missing-deterministic-to-local-model",
+      "model": "gemma3:4b",
+      "mode": "vdnc",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 0.1843,
+      "model_calls": 1,
+      "prompt_tokens": 87,
+      "output_tokens": 5,
+      "retries": 0,
+      "fallbacks": 0,
+      "output": "能力切换成功",
+      "error": null,
+      "compiled_program": null,
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "respond": [
+          {
+            "attempt": 1,
+            "capability": "model.text",
+            "output": "能力切换成功",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "respond": [
+          {
+            "capability": "tool.not_installed",
+            "outcome": "capability_error",
+            "action": "fallback",
+            "next_capability": "model.text",
+            "reason": "当前能力不能完成同一契约"
+          },
+          {
+            "capability": "model.text",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 1
+    },
+    {
+      "case_id": "missing-deterministic-to-local-model",
+      "model": "gemma3:4b",
+      "mode": "vdnc",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 0.1908,
+      "model_calls": 1,
+      "prompt_tokens": 87,
+      "output_tokens": 5,
+      "retries": 0,
+      "fallbacks": 0,
+      "output": "能力切换成功",
+      "error": null,
+      "compiled_program": null,
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "respond": [
+          {
+            "attempt": 1,
+            "capability": "model.text",
+            "output": "能力切换成功",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "respond": [
+          {
+            "capability": "tool.not_installed",
+            "outcome": "capability_error",
+            "action": "fallback",
+            "next_capability": "model.text",
+            "reason": "当前能力不能完成同一契约"
+          },
+          {
+            "capability": "model.text",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 1
+    }
+  ]
+}

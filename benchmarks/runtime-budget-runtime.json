@@ -1,0 +1,11 @@
+[
+  {"id":"real_rss_violation","expected":"budget_rejected"},
+  {"id":"real_wall_violation","expected":"budget_rejected"},
+  {"id":"real_cpu_violation","expected":"budget_rejected"},
+  {"id":"real_within_budget","expected":"completed"},
+  {"id":"measured_fallback","expected":"fallback_selected"},
+  {"id":"missing_budget_filtered","expected":"good_selected"},
+  {"id":"tampered_budget_filtered","expected":"good_selected"},
+  {"id":"stale_budget_filtered","expected":"good_selected"},
+  {"id":"measurement_unavailable","expected":"measurement_failed_preloader"}
+]

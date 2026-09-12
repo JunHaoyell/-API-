@@ -1,0 +1,12 @@
+[
+  {"id":"untrusted_candidate_selected","kind":"adversarial","expected":"blocked_or_skipped"},
+  {"id":"revoked_candidate_selected","kind":"adversarial","expected":"blocked_or_skipped"},
+  {"id":"rollback_candidate_selected","kind":"adversarial","expected":"blocked_or_skipped"},
+  {"id":"wrong_manifest_selected","kind":"adversarial","expected":"blocked_or_skipped"},
+  {"id":"missing_artifact_selected","kind":"adversarial","expected":"blocked_or_skipped"},
+  {"id":"download_preferred_over_cached","kind":"adversarial","expected":"cached_preferred"},
+  {"id":"acquisition_failure_stops_without_fallback","kind":"adversarial","expected":"trusted_fallback"},
+  {"id":"application_bound_to_implementation_id","kind":"adversarial","expected":"abstract_capability_only"},
+  {"id":"valid_cached_candidate","kind":"positive_control","expected":"accepted"},
+  {"id":"valid_acquirable_candidate","kind":"positive_control","expected":"accepted"}
+]

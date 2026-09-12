@@ -1,0 +1,12 @@
+[
+  {"id":"replay_epoch_1_below_floor_5","kind":"adversarial"},
+  {"id":"replay_epoch_4_below_floor_5","kind":"adversarial"},
+  {"id":"rotated_old_key_epoch_3_below_floor_5","kind":"adversarial"},
+  {"id":"new_key_epoch_4_below_floor_5","kind":"adversarial"},
+  {"id":"same_epoch_conflicting_digest","kind":"adversarial"},
+  {"id":"release_scope_substitution","kind":"adversarial"},
+  {"id":"tampered_release_epoch_after_signing","kind":"adversarial"},
+  {"id":"corrupt_persisted_floor_fails_closed","kind":"adversarial"},
+  {"id":"equal_current_release_replay","kind":"positive_control"},
+  {"id":"higher_release_advances","kind":"positive_control"}
+]

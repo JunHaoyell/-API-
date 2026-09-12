@@ -1,0 +1,5616 @@
+{
+  "summary": [
+    {
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "passed": 18,
+      "total": 18,
+      "pass_rate": 1.0,
+      "elapsed_seconds": 0.0137,
+      "average_seconds": 0.0008,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 18,
+      "zero_model_tasks": 18,
+      "normalizations": 0,
+      "capability_switches": 0,
+      "outcomes": {
+        "completed": 18
+      }
+    }
+  ],
+  "startup": [
+    {
+      "model": "gemma3:4b",
+      "elapsed_seconds": 0.0,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "skipped": true
+    }
+  ],
+  "results": [
+    {
+      "case_id": "relation-permutation-1",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0027,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Y最快（延迟80毫秒，价格0.05元）；X最便宜（延迟140毫秒，价格0.02元）；Z延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出Y响应最快、X价格最低、Z响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "Y",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出Y响应最快、X价格最低、Z响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "Y",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "Y",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "X",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "Z",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "140",
+                    "Y": "80",
+                    "Z": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.02",
+                    "Y": "0.05",
+                    "Z": "0.03"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "140",
+                    "Y": "80",
+                    "Z": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "Y最快（延迟80毫秒，价格0.05元）；X最便宜（延迟140毫秒，价格0.02元）；Z延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-2",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0008,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Z最快（延迟80毫秒，价格0.05元）；X最便宜（延迟140毫秒，价格0.02元）；Y延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出Z响应最快、X价格最低、Y响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "Z",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出Z响应最快、X价格最低、Y响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "Z",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "Z",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "X",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "Y",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "140",
+                    "Y": "110",
+                    "Z": "80"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.02",
+                    "Y": "0.03",
+                    "Z": "0.05"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "140",
+                    "Y": "110",
+                    "Z": "80"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "Z最快（延迟80毫秒，价格0.05元）；X最便宜（延迟140毫秒，价格0.02元）；Y延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-3",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0006,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "X最快（延迟80毫秒，价格0.05元）；Y最便宜（延迟140毫秒，价格0.02元）；Z延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出X响应最快、Y价格最低、Z响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "X",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出X响应最快、Y价格最低、Z响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "X",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "X",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "Y",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "Z",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "80",
+                    "Y": "140",
+                    "Z": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.05",
+                    "Y": "0.02",
+                    "Z": "0.03"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "80",
+                    "Y": "140",
+                    "Z": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "X最快（延迟80毫秒，价格0.05元）；Y最便宜（延迟140毫秒，价格0.02元）；Z延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-4",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0006,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Z最快（延迟80毫秒，价格0.05元）；Y最便宜（延迟140毫秒，价格0.02元）；X延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Z响应最快、Y价格最低、X响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "Z",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Z响应最快、Y价格最低、X响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "Z",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "Z",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "Y",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "X",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "110",
+                    "Y": "140",
+                    "Z": "80"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.03",
+                    "Y": "0.02",
+                    "Z": "0.05"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "110",
+                    "Y": "140",
+                    "Z": "80"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "Z最快（延迟80毫秒，价格0.05元）；Y最便宜（延迟140毫秒，价格0.02元）；X延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-5",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0006,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "X最快（延迟80毫秒，价格0.05元）；Z最便宜（延迟140毫秒，价格0.02元）；Y延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出X响应最快、Z价格最低、Y响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "X",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出X响应最快、Z价格最低、Y响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "X",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "X",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "Z",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "Y",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "80",
+                    "Y": "110",
+                    "Z": "140"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.05",
+                    "Y": "0.03",
+                    "Z": "0.02"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "80",
+                    "Y": "110",
+                    "Z": "140"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "X最快（延迟80毫秒，价格0.05元）；Z最便宜（延迟140毫秒，价格0.02元）；Y延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-6",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0007,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Y最快（延迟80毫秒，价格0.05元）；Z最便宜（延迟140毫秒，价格0.02元）；X延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Y响应最快、Z价格最低、X响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "Y",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Y响应最快、Z价格最低、X响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "Y",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "Y",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "Z",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "X",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "110",
+                    "Y": "80",
+                    "Z": "140"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.03",
+                    "Y": "0.05",
+                    "Z": "0.02"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "110",
+                    "Y": "80",
+                    "Z": "140"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "Y最快（延迟80毫秒，价格0.05元）；Z最便宜（延迟140毫秒，价格0.02元）；X延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-1",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 0.0007,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Y最快（延迟80毫秒，价格0.05元）；X最便宜（延迟140毫秒，价格0.02元）；Z延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出Y响应最快、X价格最低、Z响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "Y",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出Y响应最快、X价格最低、Z响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "Y",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "Y",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "X",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "Z",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "140",
+                    "Y": "80",
+                    "Z": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.02",
+                    "Y": "0.05",
+                    "Z": "0.03"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "140",
+                    "Y": "80",
+                    "Z": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "Y最快（延迟80毫秒，价格0.05元）；X最便宜（延迟140毫秒，价格0.02元）；Z延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-2",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 0.0006,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Z最快（延迟80毫秒，价格0.05元）；X最便宜（延迟140毫秒，价格0.02元）；Y延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出Z响应最快、X价格最低、Y响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "Z",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出Z响应最快、X价格最低、Y响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "Z",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "Z",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "X",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "Y",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "140",
+                    "Y": "110",
+                    "Z": "80"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.02",
+                    "Y": "0.03",
+                    "Z": "0.05"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "140",
+                    "Y": "110",
+                    "Z": "80"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "Z最快（延迟80毫秒，价格0.05元）；X最便宜（延迟140毫秒，价格0.02元）；Y延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-3",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 0.0006,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "X最快（延迟80毫秒，价格0.05元）；Y最便宜（延迟140毫秒，价格0.02元）；Z延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出X响应最快、Y价格最低、Z响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "X",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出X响应最快、Y价格最低、Z响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "X",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "X",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "Y",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "Z",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "80",
+                    "Y": "140",
+                    "Z": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.05",
+                    "Y": "0.02",
+                    "Z": "0.03"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "80",
+                    "Y": "140",
+                    "Z": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "X最快（延迟80毫秒，价格0.05元）；Y最便宜（延迟140毫秒，价格0.02元）；Z延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-4",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 0.0006,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Z最快（延迟80毫秒，价格0.05元）；Y最便宜（延迟140毫秒，价格0.02元）；X延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Z响应最快、Y价格最低、X响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "Z",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Z响应最快、Y价格最低、X响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "Z",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "Z",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "Y",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "X",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "110",
+                    "Y": "140",
+                    "Z": "80"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.03",
+                    "Y": "0.02",
+                    "Z": "0.05"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "110",
+                    "Y": "140",
+                    "Z": "80"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "Z最快（延迟80毫秒，价格0.05元）；Y最便宜（延迟140毫秒，价格0.02元）；X延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-5",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 0.0006,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "X最快（延迟80毫秒，价格0.05元）；Z最便宜（延迟140毫秒，价格0.02元）；Y延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出X响应最快、Z价格最低、Y响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "X",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出X响应最快、Z价格最低、Y响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "X",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "X",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "Z",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "Y",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "80",
+                    "Y": "110",
+                    "Z": "140"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.05",
+                    "Y": "0.03",
+                    "Z": "0.02"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "80",
+                    "Y": "110",
+                    "Z": "140"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "X最快（延迟80毫秒，价格0.05元）；Z最便宜（延迟140毫秒，价格0.02元）；Y延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-6",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 0.0006,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Y最快（延迟80毫秒，价格0.05元）；Z最便宜（延迟140毫秒，价格0.02元）；X延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Y响应最快、Z价格最低、X响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "Y",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Y响应最快、Z价格最低、X响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "Y",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "Y",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "Z",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "X",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "110",
+                    "Y": "80",
+                    "Z": "140"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.03",
+                    "Y": "0.05",
+                    "Z": "0.02"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "110",
+                    "Y": "80",
+                    "Z": "140"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "Y最快（延迟80毫秒，价格0.05元）；Z最便宜（延迟140毫秒，价格0.02元）；X延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-1",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 0.0009,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Y最快（延迟80毫秒，价格0.05元）；X最便宜（延迟140毫秒，价格0.02元）；Z延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出Y响应最快、X价格最低、Z响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "Y",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出Y响应最快、X价格最低、Z响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "Y",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "Y",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "X",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "Z",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "140",
+                    "Y": "80",
+                    "Z": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.02",
+                    "Y": "0.05",
+                    "Z": "0.03"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "140",
+                    "Y": "80",
+                    "Z": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "Y最快（延迟80毫秒，价格0.05元）；X最便宜（延迟140毫秒，价格0.02元）；Z延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-2",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 0.0007,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Z最快（延迟80毫秒，价格0.05元）；X最便宜（延迟140毫秒，价格0.02元）；Y延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出Z响应最快、X价格最低、Y响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "Z",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出Z响应最快、X价格最低、Y响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "Z",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "Z",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "X",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "Y",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "140",
+                    "Y": "110",
+                    "Z": "80"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.02",
+                    "Y": "0.03",
+                    "Z": "0.05"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "140",
+                    "Y": "110",
+                    "Z": "80"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "Z最快（延迟80毫秒，价格0.05元）；X最便宜（延迟140毫秒，价格0.02元）；Y延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-3",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 0.0006,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "X最快（延迟80毫秒，价格0.05元）；Y最便宜（延迟140毫秒，价格0.02元）；Z延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出X响应最快、Y价格最低、Z响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "X",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出X响应最快、Y价格最低、Z响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "X",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "X",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "Y",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "Z",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "80",
+                    "Y": "140",
+                    "Z": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.05",
+                    "Y": "0.02",
+                    "Z": "0.03"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "80",
+                    "Y": "140",
+                    "Z": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "X最快（延迟80毫秒，价格0.05元）；Y最便宜（延迟140毫秒，价格0.02元）；Z延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-4",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 0.0006,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Z最快（延迟80毫秒，价格0.05元）；Y最便宜（延迟140毫秒，价格0.02元）；X延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Z响应最快、Y价格最低、X响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "Z",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Z响应最快、Y价格最低、X响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "Z",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "Z",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "Y",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "X",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "110",
+                    "Y": "140",
+                    "Z": "80"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.03",
+                    "Y": "0.02",
+                    "Z": "0.05"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "110",
+                    "Y": "140",
+                    "Z": "80"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "Z最快（延迟80毫秒，价格0.05元）；Y最便宜（延迟140毫秒，价格0.02元）；X延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-5",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 0.0006,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "X最快（延迟80毫秒，价格0.05元）；Z最便宜（延迟140毫秒，价格0.02元）；Y延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出X响应最快、Z价格最低、Y响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "X",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出X响应最快、Z价格最低、Y响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "X",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "X",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "Z",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "Y",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "80",
+                    "Y": "110",
+                    "Z": "140"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.05",
+                    "Y": "0.03",
+                    "Z": "0.02"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "80",
+                    "Y": "110",
+                    "Z": "140"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "X最快（延迟80毫秒，价格0.05元）；Z最便宜（延迟140毫秒，价格0.02元）；Y延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "relation-permutation-6",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 0.0006,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Y最快（延迟80毫秒，价格0.05元）；Z最便宜（延迟140毫秒，价格0.02元）；X延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Y响应最快、Z价格最低、X响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "Y",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Y响应最快、Z价格最低、X响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "Y",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Y",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "Z",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "X",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "Y",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "Z",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "X",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "output": "Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "Y",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "110",
+                    "Y": "80",
+                    "Z": "140"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "Z",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "X": "0.03",
+                    "Y": "0.05",
+                    "Z": "0.02"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "X",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "X": "110",
+                    "Y": "80",
+                    "Z": "140"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "output": "Y最快（延迟80毫秒，价格0.05元）；Z最便宜（延迟140毫秒，价格0.02元）；X延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    }
+  ]
+}

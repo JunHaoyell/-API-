@@ -1,0 +1,99 @@
+{
+  "experiment": 55,
+  "boundary": "deadline-fenced parallel group with late-result isolation",
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "program_digest": "018151fc5cf1c4333d25301648a066ff92f355a70e8ec1b32f8d09e74808556b",
+  "external_ai_api_calls": 0,
+  "results": [
+    {
+      "name": "deadline_group_success",
+      "passed": true
+    },
+    {
+      "name": "successful_branches_overlap",
+      "passed": true
+    },
+    {
+      "name": "v04_backward_compatible",
+      "passed": true
+    },
+    {
+      "name": "old_version_rejected",
+      "passed": true
+    },
+    {
+      "name": "missing_deadline_rejected",
+      "passed": true
+    },
+    {
+      "name": "zero_deadline_rejected",
+      "passed": true
+    },
+    {
+      "name": "boolean_deadline_rejected",
+      "passed": true
+    },
+    {
+      "name": "oversized_deadline_rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate_destination_rejected",
+      "passed": true
+    },
+    {
+      "name": "sibling_dependency_rejected",
+      "passed": true
+    },
+    {
+      "name": "provider_metadata_rejected",
+      "passed": true
+    },
+    {
+      "name": "static_rejection_zero_invocations",
+      "passed": true
+    },
+    {
+      "name": "deadline_returns_before_late_branch",
+      "passed": true
+    },
+    {
+      "name": "completed_sibling_not_committed",
+      "passed": true
+    },
+    {
+      "name": "timeout_blocks_consumer",
+      "passed": true
+    },
+    {
+      "name": "timeout_records_all_started_invocations",
+      "passed": true
+    },
+    {
+      "name": "late_branch_event_observed",
+      "passed": true
+    },
+    {
+      "name": "late_result_cannot_mutate_failure_evidence",
+      "passed": true
+    },
+    {
+      "name": "late_result_cannot_trigger_consumer",
+      "passed": true
+    },
+    {
+      "name": "timeout_evidence_repeatable",
+      "passed": true
+    },
+    {
+      "name": "stale_fence_token_rejected",
+      "passed": true
+    },
+    {
+      "name": "output_timeout_contradiction_rejected",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ram_downgrade",
+    "expected": "small_selected"
+  },
+  {
+    "id": "gpu_to_cpu",
+    "expected": "cpu_selected"
+  },
+  {
+    "id": "architecture_fallback",
+    "expected": "portable_selected"
+  },
+  {
+    "id": "cpu_fallback",
+    "expected": "light_selected"
+  },
+  {
+    "id": "disk_fallback",
+    "expected": "small_selected"
+  },
+  {
+    "id": "missing_profile_filtered",
+    "expected": "good_selected"
+  },
+  {
+    "id": "tampered_profile_filtered",
+    "expected": "good_selected"
+  },
+  {
+    "id": "lower_resource_equal_state",
+    "expected": "light_selected"
+  },
+  {
+    "id": "stale_resource_profile_filtered",
+    "expected": "good_selected"
+  },
+  {
+    "id": "runtime_resource_recheck",
+    "expected": "failed_preloader"
+  },
+  {
+    "id": "no_eligible_candidate",
+    "expected": "failed_preloader"
+  }
+]

@@ -1,0 +1,530 @@
+{
+  "mode": "binding",
+  "corpus_sha256": "3a4204002f901a82769a57b78b561cfd29455b1f6ba449c80bb3dfd312e99530",
+  "total": 24,
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "correct",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": true,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "units-only",
+      "text": "B最快（80毫秒，0.05元）；A最便宜（140毫秒，0.02元）；C延迟居中（110毫秒，0.03元）。",
+      "expected": true,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "decimal-equivalence",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.020元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": true,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "metric-aliases",
+      "text": "B最快（延迟80毫秒，成本0.05元）；A最便宜（延迟140毫秒，成本0.02元）；C延迟居中（延迟110毫秒，成本0.03元）。",
+      "expected": true,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "converted-unit",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应0.14秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": true,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "subset-allowed",
+      "text": "A最便宜（价格0.02元）。",
+      "expected": true,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": false,
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "swap-entities",
+      "text": "B最快（响应140毫秒，价格0.05元）；A最便宜（响应80毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值绑定不符：B/latency 应为 80毫秒，实际为 140毫秒",
+        "实体数值绑定不符：A/latency 应为 140毫秒，实际为 80毫秒"
+      ]
+    },
+    {
+      "id": "swap-prices",
+      "text": "B最快（响应80毫秒，价格0.02元）；A最便宜（响应140毫秒，价格0.05元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值绑定不符：B/price 应为 0.05元，实际为 0.02元",
+        "实体数值绑定不符：A/price 应为 0.02元，实际为 0.05元"
+      ]
+    },
+    {
+      "id": "wrong-metric-unit",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（价格140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值未验证：指标与单位不一致：价格140毫秒"
+      ]
+    },
+    {
+      "id": "wrong-time-unit",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值绑定不符：A/latency 应为 140毫秒，实际为 1.40E+5毫秒"
+      ]
+    },
+    {
+      "id": "missing-unit",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值未验证：无法解析带单位的指标：'响应140'"
+      ]
+    },
+    {
+      "id": "missing-price",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "成稿缺少实体指标：[('A', 'price')]"
+      ]
+    },
+    {
+      "id": "missing-entity",
+      "text": "A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "成稿缺少实体指标：[('B', 'latency'), ('B', 'price')]"
+      ]
+    },
+    {
+      "id": "missing-all-numbers",
+      "text": "B最快；A最便宜；C延迟居中。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "成稿缺少实体指标：[('A', 'latency'), ('A', 'price'), ('B', 'latency'), ('B', 'price'), ('C', 'latency'), ('C', 'price')]"
+      ]
+    },
+    {
+      "id": "invented-number",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应141毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值绑定不符：A/latency 应为 140毫秒，实际为 141毫秒"
+      ]
+    },
+    {
+      "id": "unknown-entity",
+      "text": "B最快（响应80毫秒，价格0.05元）；X最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值未验证：证据中没有实体：X"
+      ]
+    },
+    {
+      "id": "duplicate-conflict",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元，价格0.05元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值未验证：同一实体重复声明指标：price"
+      ]
+    },
+    {
+      "id": "unitless-numbers",
+      "text": "B最快（响应80，价格0.05）；A最便宜（响应140，价格0.02）；C延迟居中（响应110，价格0.03）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值未验证：无法解析带单位的指标：'响应80'"
+      ]
+    },
+    {
+      "id": "uncertain-source",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应可能140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值未验证：无法解析带单位的指标：'响应可能140毫秒'"
+      ]
+    },
+    {
+      "id": "duplicate-source",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元；A响应140毫秒、价格0.02元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值未验证：证据重复声明实体：A"
+      ]
+    },
+    {
+      "id": "negative-source",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应不是140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值未验证：无法解析带单位的指标：'响应不是140毫秒'"
+      ]
+    },
+    {
+      "id": "metadata-is-not-evidence",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应999毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元",
+          "input": {
+            "value": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+          }
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值绑定不符：A/latency 应为 999毫秒，实际为 140毫秒"
+      ]
+    },
+    {
+      "id": "other-dependency-not-source",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": "A响应999毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        },
+        "other": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值绑定不符：A/latency 应为 999毫秒，实际为 140毫秒"
+      ]
+    },
+    {
+      "id": "empty-source",
+      "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+      "expected": false,
+      "evidence": {
+        "source": {
+          "output": ""
+        }
+      },
+      "require_all": true,
+      "accepted": false,
+      "failures": [
+        "实体数值未验证：比较证据为空"
+      ]
+    }
+  ],
+  "replay": {
+    "recompiled_comparisons": 22,
+    "rejected": 1,
+    "results": [
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-three-way-relation",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-three-way-relation",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-three-way-relation",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-1",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-2",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-3",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-4",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-5",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-6",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-2",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-3",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-4",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-5",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-6",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-1",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-2",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-3",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-4",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-5",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-6",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "grounded-writing-slots-regression.json",
+        "case_id": "two-option-comparison",
+        "seed": 11,
+        "accepted": false,
+        "failures": [
+          "实体数值绑定不符：B/price 应为 未提供该指标，实际为 0.07元",
+          "实体数值绑定不符：A/price 应为 未提供该指标，实际为 0.04元",
+          "成稿缺少实体指标：[('A', 'price_per_call'), ('B', 'price_per_call')]"
+        ]
+      },
+      {
+        "report": "grounded-writing-slots-regression.json",
+        "case_id": "three-option-relations",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      }
+    ]
+  }
+}

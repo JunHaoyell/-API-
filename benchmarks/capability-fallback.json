@@ -1,0 +1,82 @@
+[
+  {
+    "id": "missing-primary-to-literal",
+    "request": "验证缺失能力切换",
+    "acceptance": [{"type": "equals", "value": "ok"}],
+    "program": {
+      "version": "0.1",
+      "goal": "缺失能力切换到兼容的确定性能力",
+      "final_step": "probe",
+      "steps": [{
+        "id": "probe",
+        "capability": "tool.not_installed",
+        "fallback_capabilities": ["tool.literal"],
+        "capability_contract": {
+          "input_schema": "vdnc.literal-value/v1",
+          "output_schema": "vdnc.text-candidate/v1",
+          "verifier_profile": "vdnc.acceptance/v1",
+          "version": "1"
+        },
+        "input": {"value": "ok"},
+        "max_attempts": 2,
+        "acceptance": [{"type": "equals", "value": "ok"}]
+      }]
+    }
+  },
+  {
+    "id": "verification-budget-to-template",
+    "request": "验证预算耗尽后切换",
+    "acceptance": [{"type": "equals", "value": "ok"}],
+    "program": {
+      "version": "0.1",
+      "goal": "原能力重试后切换到兼容能力",
+      "final_step": "probe",
+      "steps": [{
+        "id": "probe",
+        "capability": "tool.literal",
+        "fallback_capabilities": ["tool.template"],
+        "input": {"value": "bad", "template": "ok"},
+        "max_attempts": 2,
+        "acceptance": [{"type": "equals", "value": "ok"}]
+      }]
+    }
+  },
+  {
+    "id": "contract-conflict-never-falls-back",
+    "request": "验证契约矛盾不会切换能力",
+    "acceptance": [{"type": "non_empty"}],
+    "program": {
+      "version": "0.1",
+      "goal": "证据矛盾必须停止",
+      "final_step": "guard",
+      "steps": [
+        {
+          "id": "evidence",
+          "capability": "tool.literal",
+          "input": {"value": "A延迟140毫秒；B延迟80毫秒"},
+          "max_attempts": 1,
+          "acceptance": [{"type": "non_empty"}]
+        },
+        {
+          "id": "guard",
+          "capability": "tool.relations",
+          "fallback_capabilities": ["tool.literal"],
+          "capability_contract": {
+            "input_schema": "vdnc.relation-claims/v1",
+            "output_schema": "vdnc.relation-assessment/v1",
+            "verifier_profile": "vdnc.relations-valid/v1",
+            "version": "1"
+          },
+          "input": {
+            "source": "evidence",
+            "claims": [{"entity": "A", "relation": "fastest"}],
+            "value": "fallback must not run"
+          },
+          "depends_on": ["evidence"],
+          "max_attempts": 3,
+          "acceptance": [{"type": "relations_valid"}]
+        }
+      ]
+    }
+  }
+]

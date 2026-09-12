@@ -1,0 +1,249 @@
+{
+  "mode": "output-only",
+  "corpus_sha256": "822c22ad8528bb6af54a9a4111d0410b6861373eefa7c717c42040ad11932135",
+  "total": 12,
+  "mismatches": 5,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "exact-renamed-implementation",
+      "left": {
+        "input_schema": "vdnc.text-step/v1",
+        "output_schema": "vdnc.text-candidate/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "right": {
+        "input_schema": "vdnc.text-step/v1",
+        "output_schema": "vdnc.text-candidate/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "expected_compatible": true,
+      "left_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+      "right_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+      "actual_compatible": true,
+      "passed": true
+    },
+    {
+      "id": "canonical-key-order",
+      "left": {
+        "input_schema": "vdnc.records-query/v1",
+        "output_schema": "vdnc.scalar-text/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "right": {
+        "version": "1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "output_schema": "vdnc.scalar-text/v1",
+        "input_schema": "vdnc.records-query/v1"
+      },
+      "expected_compatible": true,
+      "left_fingerprint": "sha256:1edf626d0f81b2bb09c6b567af5f554e9a1bc40b9dd962b38bed501c4e37deb5",
+      "right_fingerprint": "sha256:1edf626d0f81b2bb09c6b567af5f554e9a1bc40b9dd962b38bed501c4e37deb5",
+      "actual_compatible": true,
+      "passed": true
+    },
+    {
+      "id": "exact-relation-contract",
+      "left": {
+        "input_schema": "vdnc.relation-claims/v1",
+        "output_schema": "vdnc.relation-assessment/v1",
+        "verifier_profile": "vdnc.relations-valid/v1",
+        "version": "1"
+      },
+      "right": {
+        "input_schema": "vdnc.relation-claims/v1",
+        "output_schema": "vdnc.relation-assessment/v1",
+        "verifier_profile": "vdnc.relations-valid/v1",
+        "version": "1"
+      },
+      "expected_compatible": true,
+      "left_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+      "right_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+      "actual_compatible": true,
+      "passed": true
+    },
+    {
+      "id": "input-schema-mismatch",
+      "left": {
+        "input_schema": "vdnc.text-step/v1",
+        "output_schema": "vdnc.text-candidate/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "right": {
+        "input_schema": "vdnc.template-context/v1",
+        "output_schema": "vdnc.text-candidate/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "expected_compatible": false,
+      "left_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+      "right_fingerprint": "sha256:2ed0259b7f9494d14d5a538704552298e660f4e9affd45aa53d11cd5b00f04c2",
+      "actual_compatible": true,
+      "passed": false
+    },
+    {
+      "id": "output-schema-mismatch",
+      "left": {
+        "input_schema": "vdnc.text-step/v1",
+        "output_schema": "vdnc.text-candidate/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "right": {
+        "input_schema": "vdnc.text-step/v1",
+        "output_schema": "vdnc.structured-candidate/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "expected_compatible": false,
+      "left_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+      "right_fingerprint": "sha256:9e446755dcf1d576b79a40005e39625d1cb078883d12ecc0f31106da17a2b025",
+      "actual_compatible": false,
+      "passed": true
+    },
+    {
+      "id": "verifier-profile-mismatch",
+      "left": {
+        "input_schema": "vdnc.text-step/v1",
+        "output_schema": "vdnc.text-candidate/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "right": {
+        "input_schema": "vdnc.text-step/v1",
+        "output_schema": "vdnc.text-candidate/v1",
+        "verifier_profile": "vdnc.grounded-comparison/v1",
+        "version": "1"
+      },
+      "expected_compatible": false,
+      "left_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+      "right_fingerprint": "sha256:f3ce93d9ff0c2bb469f2d8b2baa288211b219f2467c8e3c10ac98c0687214f93",
+      "actual_compatible": true,
+      "passed": false
+    },
+    {
+      "id": "contract-version-mismatch",
+      "left": {
+        "input_schema": "vdnc.text-step/v1",
+        "output_schema": "vdnc.text-candidate/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "right": {
+        "input_schema": "vdnc.text-step/v1",
+        "output_schema": "vdnc.text-candidate/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "2"
+      },
+      "expected_compatible": false,
+      "left_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+      "right_fingerprint": "sha256:8efee50a028c88ef00799fbc558fd16ab8f16131e3ee88314e23e0d7bf331e91",
+      "actual_compatible": true,
+      "passed": false
+    },
+    {
+      "id": "all-fields-mismatch",
+      "left": {
+        "input_schema": "vdnc.math-expression/v1",
+        "output_schema": "vdnc.decimal-text/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "right": {
+        "input_schema": "vdnc.records-query/v1",
+        "output_schema": "vdnc.scalar-text/v1",
+        "verifier_profile": "vdnc.records/v2",
+        "version": "2"
+      },
+      "expected_compatible": false,
+      "left_fingerprint": "sha256:119d9b116e2868e62bbab0d8d9b57b03b5041a60b90e0d66482a57933edaee4e",
+      "right_fingerprint": "sha256:865d32577917a348c30f7d1f084378713d88d9a83536b5e7efc90ffcb03b9672",
+      "actual_compatible": false,
+      "passed": true
+    },
+    {
+      "id": "same-output-different-input",
+      "left": {
+        "input_schema": "vdnc.literal-value/v1",
+        "output_schema": "vdnc.text-candidate/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "right": {
+        "input_schema": "vdnc.text-step/v1",
+        "output_schema": "vdnc.text-candidate/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "expected_compatible": false,
+      "left_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+      "right_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+      "actual_compatible": true,
+      "passed": false
+    },
+    {
+      "id": "same-input-different-output",
+      "left": {
+        "input_schema": "vdnc.literal-value/v1",
+        "output_schema": "vdnc.text-candidate/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "right": {
+        "input_schema": "vdnc.literal-value/v1",
+        "output_schema": "vdnc.json-candidate/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "expected_compatible": false,
+      "left_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+      "right_fingerprint": "sha256:fbbedfbda6076ff72abdd2968208135d6c9346fe285ab3180f54708cee2e019e",
+      "actual_compatible": false,
+      "passed": true
+    },
+    {
+      "id": "same-io-different-verifier",
+      "left": {
+        "input_schema": "vdnc.relation-claims/v1",
+        "output_schema": "vdnc.relation-assessment/v1",
+        "verifier_profile": "vdnc.relations-valid/v1",
+        "version": "1"
+      },
+      "right": {
+        "input_schema": "vdnc.relation-claims/v1",
+        "output_schema": "vdnc.relation-assessment/v1",
+        "verifier_profile": "vdnc.acceptance/v1",
+        "version": "1"
+      },
+      "expected_compatible": false,
+      "left_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+      "right_fingerprint": "sha256:027816f9e82728f05248d369d7a29fcefdf82555012ea1d806ae67c3d1750e47",
+      "actual_compatible": true,
+      "passed": false
+    },
+    {
+      "id": "unicode-schema-canonical",
+      "left": {
+        "input_schema": "本地.文本输入/v1",
+        "output_schema": "本地.文本输出/v1",
+        "verifier_profile": "本地.验收/v1",
+        "version": "一"
+      },
+      "right": {
+        "version": "一",
+        "output_schema": "本地.文本输出/v1",
+        "input_schema": "本地.文本输入/v1",
+        "verifier_profile": "本地.验收/v1"
+      },
+      "expected_compatible": true,
+      "left_fingerprint": "sha256:f71ba2fb1439b01ffcb7826df019f4f9d5dbd2a055cb2a18d80f70154d7cc26e",
+      "right_fingerprint": "sha256:f71ba2fb1439b01ffcb7826df019f4f9d5dbd2a055cb2a18d80f70154d7cc26e",
+      "actual_compatible": true,
+      "passed": true
+    }
+  ]
+}

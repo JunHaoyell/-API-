@@ -1,0 +1,11 @@
+[
+  {"id":"initial_bundle_acquisition_executes","expected":"completed","expected_loader_calls":1},
+  {"id":"late_artifact_failure_stops_before_loader","expected":"failed","expected_loader_calls":0},
+  {"id":"old_generation_survives_failed_update","expected":"failed","expected_loader_calls":0},
+  {"id":"retry_reuses_partial_cache_and_publishes","expected":"completed","expected_loader_calls":1},
+  {"id":"tampered_active_pointer_self_heals","expected":"completed","expected_loader_calls":1},
+  {"id":"tampered_generation_receipt_self_heals","expected":"completed","expected_loader_calls":1},
+  {"id":"hard_crash_before_pointer_preserves_old","expected":"old_active","expected_loader_calls":0},
+  {"id":"hard_crash_after_pointer_exposes_new","expected":"new_active","expected_loader_calls":0},
+  {"id":"two_requesters_publish_once","expected":"completed_twice","expected_loader_calls":2}
+]

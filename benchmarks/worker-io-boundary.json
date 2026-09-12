@@ -1,0 +1,12 @@
+[
+  {"id":"artifact_copy","adversarial":true,"expected":"zero_copy"},
+  {"id":"host_read","adversarial":true,"expected":"io_denied"},
+  {"id":"host_write","adversarial":true,"expected":"io_denied"},
+  {"id":"host_delete","adversarial":true,"expected":"io_denied"},
+  {"id":"host_mkdir","adversarial":true,"expected":"io_denied"},
+  {"id":"artifact_mutation","adversarial":true,"expected":"io_denied"},
+  {"id":"network_access","adversarial":true,"expected":"io_denied"},
+  {"id":"subprocess_spawn","adversarial":true,"expected":"io_denied"},
+  {"id":"mmap_digest","adversarial":false,"expected":"completed"},
+  {"id":"private_scratch","adversarial":false,"expected":"completed"}
+]

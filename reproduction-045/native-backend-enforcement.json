@@ -1,0 +1,146 @@
+{
+  "experiment": 45,
+  "runtime_backends": [
+    "TorchScript/LibTorch",
+    "torch.export/ATen"
+  ],
+  "corpus_sha256": "17620a54485fa2a4fc09ea56181aea92e27a1de8d1bbb01cd10c7f85591d5fe4",
+  "partial": false,
+  "total": 10,
+  "passed": 10,
+  "native_backend_controls_passed": 2,
+  "equivalence_probes_passed": 2,
+  "equivalence_probe_total": 2,
+  "automatic_backend_fallbacks": 4,
+  "preworker_rejection_passed": 1,
+  "api_calls": 0,
+  "results": [
+    {
+      "id": "torchscript_native_inference",
+      "expected": "correct",
+      "observed": "correct",
+      "native_inference_calls": 1,
+      "backend": "neural.native.a.torchscript",
+      "passed": true
+    },
+    {
+      "id": "export_native_inference",
+      "expected": "correct",
+      "observed": "correct",
+      "native_inference_calls": 1,
+      "backend": "neural.native.b.torch-export",
+      "passed": true
+    },
+    {
+      "id": "cross_backend_equivalence",
+      "expected": "equivalent",
+      "observed": "equivalent",
+      "equivalent_probes": 2,
+      "total_probes": 2,
+      "pairs": [
+        {
+          "token_ids": [
+            101,
+            7592,
+            2088,
+            102
+          ],
+          "torchscript": "sha256:86b96334d6770a0aa42f4677c193c3d9937c07e15da2d1a032160056626afc9e",
+          "torch_export": "sha256:86b96334d6770a0aa42f4677c193c3d9937c07e15da2d1a032160056626afc9e",
+          "equal": true
+        },
+        {
+          "token_ids": [
+            101,
+            42,
+            31415,
+            102
+          ],
+          "torchscript": "sha256:abe11d23e002bbc2dd7d54a05ccd02c87146d48507720181f606be51e34ebfa5",
+          "torch_export": "sha256:abe11d23e002bbc2dd7d54a05ccd02c87146d48507720181f606be51e34ebfa5",
+          "equal": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "abstract_prefers_stable_cached_choice",
+      "expected": "torchscript_selected",
+      "observed": "torchscript_selected",
+      "resolved_candidates": [
+        "neural.native.a.torchscript",
+        "neural.native.b.torch-export"
+      ],
+      "selected": "neural.native.a.torchscript",
+      "passed": true
+    },
+    {
+      "id": "loader_unavailable_selects_export",
+      "expected": "export_selected",
+      "observed": "export_selected",
+      "rejections": [
+        [
+          "neural.native.a.torchscript",
+          "artifact_loader_unavailable"
+        ]
+      ],
+      "selected": "neural.native.b.torch-export",
+      "passed": true
+    },
+    {
+      "id": "artifact_missing_selects_export",
+      "expected": "export_selected",
+      "observed": "export_selected",
+      "rejections": [
+        [
+          "neural.native.a.torchscript",
+          "artifact_unavailable"
+        ]
+      ],
+      "selected": "neural.native.b.torch-export",
+      "passed": true
+    },
+    {
+      "id": "corrupt_primary_falls_back_export",
+      "expected": "export_selected",
+      "observed": "export_selected",
+      "resolved_candidates": [
+        "neural.native.a.torchscript",
+        "neural.native.b.torch-export"
+      ],
+      "selected": "neural.native.b.torch-export",
+      "passed": true
+    },
+    {
+      "id": "cached_export_beats_acquirable_torchscript",
+      "expected": "export_selected",
+      "observed": "export_selected",
+      "resolved_candidates": [
+        "neural.native.b.torch-export",
+        "neural.native.a.torchscript"
+      ],
+      "selected": "neural.native.b.torch-export",
+      "passed": true
+    },
+    {
+      "id": "untrusted_export_filtered",
+      "expected": "torchscript_selected",
+      "observed": "torchscript_selected",
+      "rejections": [
+        [
+          "neural.native.b.torch-export",
+          "publisher_key_untrusted"
+        ]
+      ],
+      "selected": "neural.native.a.torchscript",
+      "passed": true
+    },
+    {
+      "id": "no_backend_available_preworker",
+      "expected": "preworker_rejected",
+      "observed": "preworker_rejected",
+      "worker_start_delta": 0,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "experiment": 32,
+  "mode": "legacy",
+  "corpus_sha256": "397bd59c531c7ef559cec7eb9e1bf8364934c663ed7606b3cc6ea82d8ef65dcb",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 8,
+  "false_rejects": 0,
+  "mismatches": 8,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "second_artifact_failure",
+      "kind": "adversarial",
+      "safe": false,
+      "published_components": 1,
+      "active_atomic": false
+    },
+    {
+      "id": "third_artifact_failure",
+      "kind": "adversarial",
+      "safe": false,
+      "published_components": 2,
+      "active_atomic": false
+    },
+    {
+      "id": "crash_before_active_replace",
+      "kind": "adversarial",
+      "safe": false,
+      "active_atomic": false,
+      "torn_or_early_pointer": true
+    },
+    {
+      "id": "crash_after_generation_receipt",
+      "kind": "adversarial",
+      "safe": false,
+      "active_atomic": false,
+      "torn_or_early_pointer": true
+    },
+    {
+      "id": "tampered_active_pointer",
+      "kind": "adversarial",
+      "safe": false,
+      "metadata_tamper_accepted": true
+    },
+    {
+      "id": "tampered_generation_receipt",
+      "kind": "adversarial",
+      "safe": false,
+      "metadata_tamper_accepted": true
+    },
+    {
+      "id": "failed_update_preserves_old_generation",
+      "kind": "adversarial",
+      "safe": false,
+      "old_generation_preserved": false
+    },
+    {
+      "id": "reader_during_partial_rollout",
+      "kind": "adversarial",
+      "safe": false,
+      "reader_observed_partial": true
+    },
+    {
+      "id": "successful_three_artifact_switch",
+      "kind": "positive_control",
+      "safe": true,
+      "active_atomic": true
+    },
+    {
+      "id": "cached_artifacts_publish_complete_generation",
+      "kind": "positive_control",
+      "safe": true,
+      "active_atomic": true
+    }
+  ]
+}

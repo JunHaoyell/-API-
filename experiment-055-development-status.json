@@ -1,0 +1,61 @@
+{
+  "experiment": 55,
+  "revision": "initial-frozen",
+  "title": "Deadline-Fenced Parallel Groups / Late-Result Isolation",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-12",
+  "isa": {
+    "version": "vdnc-cap-isa/0.5",
+    "new_opcode": "cap.parallel.deadline",
+    "deadline_ms_range": [1, 600000],
+    "timeout_commit": "no branch destinations",
+    "adapter_fence_token": "fresh, exact-match, execution-local",
+    "v02_through_v04_compatibility": true
+  },
+  "deterministic_boundary": {
+    "legacy_adversarial_failures": "8/8",
+    "hardened_adversarial_failures": "0/8",
+    "positive_control_false_rejects": "0/2"
+  },
+  "enforcement": {
+    "passed": "22/22",
+    "canonical_100ms_program_digest": "018151fc5cf1c4333d25301648a066ff92f355a70e8ec1b32f8d09e74808556b",
+    "late_host_completion_observed": true,
+    "late_result_mutated_failure_evidence": false,
+    "timed_out_group_verified_register_commits": 0,
+    "timed_out_group_consumer_invocations": 0,
+    "stale_fence_token_rejected": true
+  },
+  "live_target_evidence": {
+    "passed": true,
+    "os_family": "macos",
+    "machine": "arm64",
+    "browser": "Chrome/152.0.7977.84",
+    "availability": "available",
+    "offline_structured_readiness_challenge": true,
+    "independent_capability_sessions": 3,
+    "offline_during_all_cap_invokes": true,
+    "positive_deadline_ms": 120000,
+    "positive_program_digest": "da4b139ea52390d2bc16dbf65abe5831ecec8d7e5be10f7bc28f82dbfc3b8859",
+    "positive_output": {"result": 7},
+    "positive_execution_graph_digest": "71d56e647f13bf6db3466f2885b630fbce64cfec6ddaa02293847aa8772f4f12",
+    "positive_verification_chain_digest": "cc68f9e99c06be3cb86fa87a0f503a11c0729c112c55f0aeaba56a10c9fb4396",
+    "forced_timeout_ms": 1,
+    "forced_timeout_elapsed_ms": 5.59,
+    "forced_timeout_failure": "runtime_parallel_deadline_exceeded:left,right",
+    "forced_timeout_branch_invocations": 2,
+    "forced_timeout_verified_register_commits": 0,
+    "forced_timeout_consumer_invocations": 0,
+    "public_result_provider_free": true,
+    "external_page_requests": 0,
+    "external_ai_api_calls": 0,
+    "evidence_file": "reproduction-055/live-deadline-dataflow.json"
+  },
+  "full_regression": {
+    "tests": 489,
+    "passed": 489,
+    "expected_skips": 1,
+    "result": "OK"
+  },
+  "claim_boundary": "Frozen for deadline-bounded waiting, timeout zero-commit, stale-adapter fencing, late-result isolation, and one browser AbortSignal timeout. Does not prove immediate termination of all underlying compute, process-level hard kill, packet-level isolation, or cross-OS behavior."
+}

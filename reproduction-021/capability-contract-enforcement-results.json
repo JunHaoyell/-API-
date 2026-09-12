@@ -1,0 +1,199 @@
+{
+  "mode": "runtime-fingerprint-enforcement",
+  "corpus_sha256": "013635b0004cc1446e88006fa6d74af146e8bcaa29e9293486cbc79fb20273db",
+  "total": 5,
+  "mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "matching-primary",
+      "scenario": "matching_primary",
+      "expected_outcome": "completed",
+      "expected_selected": "primary",
+      "expected_contract_statuses": [
+        "verified"
+      ],
+      "actual_outcome": "completed",
+      "actual_selected": "primary",
+      "actual_contract_statuses": [
+        "verified"
+      ],
+      "handler_calls": {
+        "primary": 1,
+        "wrong": 0,
+        "opaque": 0,
+        "compatible": 0
+      },
+      "attempts": 1,
+      "routes": [
+        {
+          "capability": "primary",
+          "contract_status": "verified",
+          "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+          "outcome": "verified",
+          "action": "complete",
+          "next_capability": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "missing-primary-matching-fallback",
+      "scenario": "missing_primary",
+      "expected_outcome": "completed",
+      "expected_selected": "compatible",
+      "expected_contract_statuses": [
+        "unavailable",
+        "verified"
+      ],
+      "actual_outcome": "completed",
+      "actual_selected": "compatible",
+      "actual_contract_statuses": [
+        "unavailable",
+        "verified"
+      ],
+      "handler_calls": {
+        "primary": 0,
+        "wrong": 0,
+        "opaque": 0,
+        "compatible": 1
+      },
+      "attempts": 1,
+      "routes": [
+        {
+          "capability": "missing",
+          "contract_status": "unavailable",
+          "contract_fingerprint": null,
+          "outcome": "capability_error",
+          "action": "fallback",
+          "next_capability": "compatible"
+        },
+        {
+          "capability": "compatible",
+          "contract_status": "verified",
+          "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+          "outcome": "verified",
+          "action": "complete",
+          "next_capability": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "mismatched-primary-blocked",
+      "scenario": "mismatched_primary",
+      "expected_outcome": "capability_error",
+      "expected_selected": null,
+      "expected_contract_statuses": [
+        "mismatch"
+      ],
+      "actual_outcome": "capability_error",
+      "actual_selected": null,
+      "actual_contract_statuses": [
+        "mismatch"
+      ],
+      "handler_calls": {
+        "primary": 0,
+        "wrong": 0,
+        "opaque": 0,
+        "compatible": 0
+      },
+      "attempts": 0,
+      "routes": [
+        {
+          "capability": "wrong",
+          "contract_status": "mismatch",
+          "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+          "outcome": "capability_error",
+          "action": "stop",
+          "next_capability": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "missing-descriptor-blocked",
+      "scenario": "missing_descriptor",
+      "expected_outcome": "capability_error",
+      "expected_selected": null,
+      "expected_contract_statuses": [
+        "descriptor_missing"
+      ],
+      "actual_outcome": "capability_error",
+      "actual_selected": null,
+      "actual_contract_statuses": [
+        "descriptor_missing"
+      ],
+      "handler_calls": {
+        "primary": 0,
+        "wrong": 0,
+        "opaque": 0,
+        "compatible": 0
+      },
+      "attempts": 0,
+      "routes": [
+        {
+          "capability": "opaque",
+          "contract_status": "descriptor_missing",
+          "contract_fingerprint": null,
+          "outcome": "capability_error",
+          "action": "stop",
+          "next_capability": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "mismatched-fallback-skipped",
+      "scenario": "skip_mismatch",
+      "expected_outcome": "completed",
+      "expected_selected": "compatible",
+      "expected_contract_statuses": [
+        "verified",
+        "mismatch",
+        "verified"
+      ],
+      "actual_outcome": "completed",
+      "actual_selected": "compatible",
+      "actual_contract_statuses": [
+        "verified",
+        "mismatch",
+        "verified"
+      ],
+      "handler_calls": {
+        "primary": 1,
+        "wrong": 0,
+        "opaque": 0,
+        "compatible": 1
+      },
+      "attempts": 1,
+      "routes": [
+        {
+          "capability": "primary",
+          "contract_status": "verified",
+          "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+          "outcome": "capability_error",
+          "action": "fallback",
+          "next_capability": "wrong"
+        },
+        {
+          "capability": "wrong",
+          "contract_status": "mismatch",
+          "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+          "outcome": "capability_error",
+          "action": "fallback",
+          "next_capability": "compatible"
+        },
+        {
+          "capability": "compatible",
+          "contract_status": "verified",
+          "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+          "outcome": "verified",
+          "action": "complete",
+          "next_capability": null
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "experiment": 54,
+  "revision": "initial-frozen",
+  "title": "Atomic Parallel Neural Branch Groups",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-12",
+  "isa": {
+    "version": "vdnc-cap-isa/0.4",
+    "new_opcode": "cap.parallel",
+    "branch_count": "2..8",
+    "input_snapshot": "VERIFIED state before group start",
+    "commit": "all branch destinations atomically or none",
+    "v02_v03_compatibility": true
+  },
+  "deterministic_boundary": {
+    "legacy_adversarial_failures": "8/8",
+    "hardened_adversarial_failures": "0/8",
+    "positive_control_false_rejects": "0/2"
+  },
+  "enforcement": {
+    "passed": "23/23",
+    "canonical_program_digest": "5bbc5a87dc44dbd458699e76509b74f443e7e9a762506d954b342a3c36b9a2f8",
+    "opposite_completion_order_success_evidence_equal": true,
+    "opposite_completion_order_failure_evidence_equal": true,
+    "failed_group_verified_register_commits": 0,
+    "failed_group_consumer_invocations": 0
+  },
+  "live_target_evidence": {
+    "passed": true,
+    "os_family": "macos",
+    "machine": "arm64",
+    "browser": "Chrome/152.0.7977.84",
+    "availability": "available",
+    "offline_structured_readiness_challenge": true,
+    "independent_capability_sessions": 3,
+    "offline_during_all_cap_invokes": true,
+    "capability_invocations": 3,
+    "invoke_stages": ["left", "right", "consumer"],
+    "max_concurrent_inflight_invocations": 2,
+    "verified_output": {"result": 7},
+    "public_result_provider_free": true,
+    "external_page_requests": 0,
+    "external_ai_api_calls": 0,
+    "execution_graph_digest": "1421256c2766ce0db2b23dd0b17900589aa0f59ce6766f8c9d7b020514fef546",
+    "verification_chain_digest": "cc68f9e99c06be3cb86fa87a0f503a11c0729c112c55f0aeaba56a10c9fb4396",
+    "evidence_file": "reproduction-054/live-parallel-dataflow.json"
+  },
+  "full_regression": {
+    "tests": 477,
+    "passed": 477,
+    "expected_skips": 1,
+    "result": "OK"
+  },
+  "claim_boundary": "Frozen for atomic verified parallel-group commit, completion-order-independent evidence, and one browser run with two overlapping in-flight local model prompts. Does not prove simultaneous hardware execution, hard cancellation, packet-level isolation, dynamic DAG scheduling, or cross-OS behavior."
+}

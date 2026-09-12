@@ -1,0 +1,114 @@
+{
+  "experiment": 34,
+  "corpus_sha256": "b92648669b3ddf2ff9cb02375d3b8b0f28cd9dbe4756ab8021cf728a33960d91",
+  "total": 9,
+  "passed": 9,
+  "pre_loader_nonexecution_cases": 5,
+  "loader_calls_in_nonexecution_cases": 0,
+  "hard_crash_cases": 1,
+  "expected_crash_exit": 95,
+  "actual_crash_exit": 95,
+  "rollback_rejections": 3,
+  "equivocation_rejections": 1,
+  "failed_future_floor_preserved": 1,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "initial_release_executes",
+      "expected": "completed",
+      "expected_loader_calls": 1,
+      "observed": "completed",
+      "loader_calls": 1,
+      "status": null,
+      "output": "2",
+      "floor_epoch": 1,
+      "passed": true
+    },
+    {
+      "id": "higher_release_upgrade_executes",
+      "expected": "completed",
+      "expected_loader_calls": 1,
+      "observed": "completed",
+      "loader_calls": 1,
+      "status": null,
+      "output": "2",
+      "floor_epoch": 5,
+      "passed": true
+    },
+    {
+      "id": "old_release_replay_stops_preloader",
+      "expected": "failed",
+      "expected_loader_calls": 0,
+      "observed": "failed",
+      "loader_calls": 0,
+      "status": "publisher_release_rollback",
+      "floor_epoch": 5,
+      "passed": true
+    },
+    {
+      "id": "same_epoch_conflict_stops_preloader",
+      "expected": "failed",
+      "expected_loader_calls": 0,
+      "observed": "failed",
+      "loader_calls": 0,
+      "status": "publisher_release_equivocation",
+      "floor_epoch": 5,
+      "passed": true
+    },
+    {
+      "id": "rotated_key_higher_release_executes",
+      "expected": "completed",
+      "expected_loader_calls": 1,
+      "observed": "completed",
+      "loader_calls": 1,
+      "status": null,
+      "output": "2",
+      "floor_epoch": 6,
+      "passed": true
+    },
+    {
+      "id": "old_key_lower_release_rejected_after_rotation",
+      "expected": "failed",
+      "expected_loader_calls": 0,
+      "observed": "failed",
+      "loader_calls": 0,
+      "status": "publisher_release_rollback",
+      "floor_epoch": 6,
+      "passed": true
+    },
+    {
+      "id": "cached_current_offline_executes",
+      "expected": "completed",
+      "expected_loader_calls": 1,
+      "observed": "completed",
+      "loader_calls": 1,
+      "status": null,
+      "output": "2",
+      "floor_epoch": 5,
+      "new_acquisitions": 0,
+      "passed": true
+    },
+    {
+      "id": "failed_future_release_does_not_raise_floor",
+      "expected": "current_survives",
+      "expected_loader_calls": 0,
+      "observed": "current_survives",
+      "loader_calls": 0,
+      "floor_epoch": 5,
+      "current_release_still_executable": true,
+      "passed": true
+    },
+    {
+      "id": "hard_crash_after_pointer_recovers_floor",
+      "expected": "rollback_blocked_after_recovery",
+      "expected_loader_calls": 0,
+      "observed": "rollback_blocked_after_recovery",
+      "loader_calls": 0,
+      "status": "publisher_release_rollback",
+      "crash_exit": 95,
+      "floor_before_recovery": 1,
+      "floor_after_recovery": 5,
+      "passed": true
+    }
+  ]
+}

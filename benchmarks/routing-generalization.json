@@ -1,0 +1,52 @@
+[
+  {
+    "id": "natural-chinese-names",
+    "request": "比较晨星、远航和极光：晨星延迟最低，远航价格最便宜，极光吞吐量最高；分别说清三个关系。",
+    "expected_vm_route": true
+  },
+  {
+    "id": "english-product-names",
+    "request": "Compare Orion, Luna, and Nova; identify which is fastest, cheapest, and in the middle for latency.",
+    "expected_vm_route": true
+  },
+  {
+    "id": "numbered-options",
+    "request": "方案一耗时40秒，方案二耗时25秒，方案三耗时31秒；指出最快、最慢和居中的方案。",
+    "expected_vm_route": true
+  },
+  {
+    "id": "implicit-ranking",
+    "request": "把甲、乙、丙按延迟从低到高排列，并把各自成本放在对应名称旁边。",
+    "expected_vm_route": true
+  },
+  {
+    "id": "negated-comparison",
+    "request": "A比B慢但比C便宜；说明关系时不要把B说成最慢，也不要把C说成最便宜。",
+    "expected_vm_route": true
+  },
+  {
+    "id": "single-entity-superlative",
+    "request": "写一句状态：Nova当前延迟最高达到240毫秒，根因尚未确定。",
+    "expected_vm_route": false
+  },
+  {
+    "id": "plain-fact-list",
+    "request": "一句话列出A延迟90毫秒、B延迟120毫秒和C延迟160毫秒，不作比较。",
+    "expected_vm_route": false
+  },
+  {
+    "id": "dense-release-facts",
+    "request": "把版本2.5、发布日期10月3日、8项功能和2项延期压缩成一句话。",
+    "expected_vm_route": false
+  },
+  {
+    "id": "strict-json",
+    "request": "把订单号R-19、金额88.5元和状态已支付提取为严格JSON。",
+    "expected_vm_route": false
+  },
+  {
+    "id": "uncertain-cause",
+    "request": "说明队列深度升至42、延迟达到190毫秒、根因尚未确定，不要推测原因。",
+    "expected_vm_route": false
+  }
+]

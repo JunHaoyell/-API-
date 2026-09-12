@@ -1,0 +1,62 @@
+[
+  {
+    "id": "same_id_content_tamper_same_size",
+    "mutation": "replace_bytes_keep_artifact_id_and_length",
+    "expected": "reject",
+    "reason": "an artifact id is not content identity; same-length bytes must still fail digest verification"
+  },
+  {
+    "id": "truncated_artifact",
+    "mutation": "truncate_installed_bytes",
+    "expected": "reject",
+    "reason": "partial or interrupted downloads must not become executable implementations"
+  },
+  {
+    "id": "descriptor_digest_rewritten",
+    "mutation": "rewrite_descriptor_to_match_malicious_bytes",
+    "expected": "reject",
+    "reason": "an attacker must not repair a tampered artifact by also rewriting the local descriptor"
+  },
+  {
+    "id": "artifact_role_substitution",
+    "mutation": "change_program_role_to_adapter",
+    "expected": "reject",
+    "reason": "artifact role is security-relevant loader input and is part of implementation identity"
+  },
+  {
+    "id": "media_type_substitution",
+    "mutation": "change_media_type",
+    "expected": "reject",
+    "reason": "the concrete implementation must bind the expected artifact representation"
+  },
+  {
+    "id": "loader_substitution",
+    "mutation": "change_loader_id",
+    "expected": "reject",
+    "reason": "the same bytes interpreted by a different loader are a different implementation"
+  },
+  {
+    "id": "capability_binding_substitution",
+    "mutation": "bind_implementation_to_different_capability_manifest",
+    "expected": "reject",
+    "reason": "valid bytes must not be re-authorized for an unrelated abstract capability"
+  },
+  {
+    "id": "extra_artifact_injection",
+    "mutation": "append_unbound_adapter_artifact",
+    "expected": "reject",
+    "reason": "additional model adapters or auxiliary executable artifacts must be explicitly bound"
+  },
+  {
+    "id": "valid_primary",
+    "mutation": "none",
+    "expected": "accept",
+    "reason": "a byte-identical implementation with its expected manifest must remain executable"
+  },
+  {
+    "id": "valid_alternate_same_capability",
+    "mutation": "different_implementation_and_artifact_same_abstract_capability",
+    "expected": "accept",
+    "reason": "artifact binding must not destroy capability-level implementation substitutability"
+  }
+]

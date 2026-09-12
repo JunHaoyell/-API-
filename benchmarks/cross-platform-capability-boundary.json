@@ -1,0 +1,12 @@
+[
+  {"id":"application_os_branching","class":"adversarial","expected_legacy":"portability_failure","expected_hardened":"portable_contract"},
+  {"id":"application_provider_name","class":"adversarial","expected_legacy":"portability_failure","expected_hardened":"portable_contract"},
+  {"id":"windows_phi_removed","class":"adversarial","expected_legacy":"portability_failure","expected_hardened":"portable_contract"},
+  {"id":"windows_model_generation_changes","class":"adversarial","expected_legacy":"portability_failure","expected_hardened":"portable_contract"},
+  {"id":"linux_no_apple_framework","class":"adversarial","expected_legacy":"portability_failure","expected_hardened":"portable_contract"},
+  {"id":"mac_no_windows_ai_api","class":"adversarial","expected_legacy":"portability_failure","expected_hardened":"portable_contract"},
+  {"id":"chrome_api_unavailable_fallback","class":"adversarial","expected_legacy":"portability_failure","expected_hardened":"portable_contract"},
+  {"id":"hardware_execution_provider_differs","class":"adversarial","expected_legacy":"portability_failure","expected_hardened":"portable_contract"},
+  {"id":"same_capability_same_host","class":"positive","expected_legacy":"works","expected_hardened":"works"},
+  {"id":"verified_provider_ready","class":"positive","expected_legacy":"works","expected_hardened":"works"}
+]

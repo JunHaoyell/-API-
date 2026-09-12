@@ -1,0 +1,57 @@
+[
+  {
+    "id": "native_host_read",
+    "adversarial": true,
+    "expected": "os_denied"
+  },
+  {
+    "id": "native_host_write",
+    "adversarial": true,
+    "expected": "os_denied"
+  },
+  {
+    "id": "native_network",
+    "adversarial": true,
+    "expected": "os_denied"
+  },
+  {
+    "id": "native_exec",
+    "adversarial": true,
+    "expected": "os_denied"
+  },
+  {
+    "id": "native_artifact_mutation",
+    "adversarial": true,
+    "expected": "os_denied"
+  },
+  {
+    "id": "forged_attestation_mac",
+    "adversarial": true,
+    "expected": "rehashed"
+  },
+  {
+    "id": "stale_attestation_after_tamper",
+    "adversarial": true,
+    "expected": "integrity_denied"
+  },
+  {
+    "id": "rebound_attestation_record",
+    "adversarial": true,
+    "expected": "rehashed"
+  },
+  {
+    "id": "worker_rehash_amplification",
+    "adversarial": true,
+    "expected": "zero_rehash"
+  },
+  {
+    "id": "warm_attestation",
+    "adversarial": false,
+    "expected": "attestation_hit"
+  },
+  {
+    "id": "native_private_scratch",
+    "adversarial": false,
+    "expected": "completed"
+  }
+]

@@ -1,0 +1,116 @@
+{
+  "experiment": 47,
+  "status": "candidate_real_onnxruntime_execution_pending",
+  "onnxruntime_installed": false,
+  "onnx_artifact_bytes": 529,
+  "onnx_artifact_sha256": "sha256:4f7cd9e4e9bb9fbcfca9f849c7147edebc03143f38577545d4ecb433930ba7c1",
+  "onnx_summary": {
+    "ir_version": 8,
+    "opsets": [
+      [
+        "",
+        18
+      ]
+    ],
+    "graph_name": "vdnc_reference_mlp_4_6_2",
+    "nodes": [
+      [
+        "fc1_matmul",
+        "MatMul",
+        [
+          "input",
+          "W1"
+        ],
+        [
+          "mm1"
+        ]
+      ],
+      [
+        "fc1_bias",
+        "Add",
+        [
+          "mm1",
+          "B1"
+        ],
+        [
+          "z1"
+        ]
+      ],
+      [
+        "tanh",
+        "Tanh",
+        [
+          "z1"
+        ],
+        [
+          "hidden"
+        ]
+      ],
+      [
+        "fc2_matmul",
+        "MatMul",
+        [
+          "hidden",
+          "W2"
+        ],
+        [
+          "mm2"
+        ]
+      ],
+      [
+        "fc2_bias",
+        "Add",
+        [
+          "mm2",
+          "B2"
+        ],
+        [
+          "output"
+        ]
+      ]
+    ],
+    "initializers": {
+      "W1": {
+        "dims": [
+          4,
+          6
+        ],
+        "data_type": 1,
+        "raw_bytes": 96
+      },
+      "B1": {
+        "dims": [
+          6
+        ],
+        "data_type": 1,
+        "raw_bytes": 24
+      },
+      "W2": {
+        "dims": [
+          6,
+          2
+        ],
+        "data_type": 1,
+        "raw_bytes": 48
+      },
+      "B2": {
+        "dims": [
+          2
+        ],
+        "data_type": 1,
+        "raw_bytes": 8
+      }
+    },
+    "inputs": [
+      "input"
+    ],
+    "outputs": [
+      "output"
+    ]
+  },
+  "construction_checker_max_abs_diff": 2.61400112666621e-09,
+  "local_new_tests_passed": 10,
+  "local_new_tests_skipped_real_ort": 2,
+  "historical_regression_passed": 367,
+  "external_ai_api_calls": 0
+}

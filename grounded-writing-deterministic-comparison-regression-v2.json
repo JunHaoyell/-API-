@@ -1,0 +1,1263 @@
+{
+  "summary": [
+    {
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "passed": 10,
+      "total": 10,
+      "pass_rate": 1.0,
+      "elapsed_seconds": 26.236,
+      "average_seconds": 2.6236,
+      "model_calls": 8,
+      "prompt_tokens": 2133,
+      "output_tokens": 235,
+      "retries": 0,
+      "fallbacks": 10,
+      "zero_model_tasks": 2,
+      "normalizations": 0
+    }
+  ],
+  "startup": [
+    {
+      "model": "gemma3:4b",
+      "elapsed_seconds": 3.1669,
+      "model_calls": 1,
+      "prompt_tokens": 15,
+      "output_tokens": 4
+    }
+  ],
+  "results": [
+    {
+      "case_id": "incident-summary",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 3.5911,
+      "model_calls": 1,
+      "prompt_tokens": 261,
+      "output_tokens": 22,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Atlas服务17分钟中断，320名用户受影响，因缓存配置错误导致。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据已验证记录写一句中文事故摘要，不超过60个字符。记录：Atlas服务在14:05发生异常，14:22恢复，持续17分钟，影响320名用户，原因是缓存配置错误。摘要必须包含Atlas、17分钟、320名用户和缓存配置错误。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Atlas服务在14:05发生异常，14:22恢复，持续17分钟，影响320名用户，原因是缓存配置错误"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据已验证记录写一句中文事故摘要，不超过60个字符。记录：Atlas服务在14:05发生异常，14:22恢复，持续17分钟，影响320名用户，原因是缓存配置错误。摘要必须包含Atlas、17分钟、320名用户和缓存配置错误。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Atlas",
+                  "17分钟",
+                  "320名用户",
+                  "缓存配置错误"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Atlas服务在14:05发生异常，14:22恢复，持续17分钟，影响320名用户，原因是缓存配置错误",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Atlas服务17分钟中断，320名用户受影响，因缓存配置错误导致。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "uncertain-root-cause",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 3.5094,
+      "model_calls": 1,
+      "prompt_tokens": 258,
+      "output_tokens": 31,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "支付成功率从99.8%降至96.1%，目前团队正在检查数据库连接池，但根因尚未确定。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据记录用一句中文说明当前状态。记录：支付成功率从99.8%降至96.1%；根因尚未确定；团队正在检查数据库连接池。必须包含两个百分比、根因尚未确定和数据库连接池，不得声称网络故障导致问题。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "支付成功率从99.8%降至96.1%；根因尚未确定；团队正在检查数据库连接池"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据记录用一句中文说明当前状态。记录：支付成功率从99.8%降至96.1%；根因尚未确定；团队正在检查数据库连接池。必须包含两个百分比、根因尚未确定和数据库连接池，不得声称网络故障导致问题。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "99.8",
+                  "96.1",
+                  "根因尚未确定",
+                  "数据库连接池"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "网络故障导致",
+                  "根因是网络故障"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "支付成功率从99.8%降至96.1%；根因尚未确定；团队正在检查数据库连接池",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "支付成功率从99.8%降至96.1%，目前团队正在检查数据库连接池，但根因尚未确定。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "two-option-comparison",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0023,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "B更快（延迟85毫秒，成本0.07元/次）；A更便宜（延迟120毫秒，成本0.04元/次）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据数据用不超过两句话比较两个方案。方案A延迟120毫秒、每次成本0.04元；方案B延迟85毫秒、每次成本0.07元。必须包含全部四个数字，并明确B更快、A更便宜。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "方案A延迟120毫秒、每次成本0.04元；方案B延迟85毫秒、每次成本0.07元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "B",
+                  "relation": "faster"
+                },
+                {
+                  "entity": "A",
+                  "relation": "cheaper"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "instruction": "根据数据用不超过两句话比较两个方案。方案A延迟120毫秒、每次成本0.04元；方案B延迟85毫秒、每次成本0.07元。必须包含全部四个数字，并明确B更快、A更便宜。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "B",
+                  "relation": "faster"
+                },
+                {
+                  "entity": "A",
+                  "relation": "cheaper"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "B",
+                  "relation": "faster"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "A",
+                  "relation": "cheaper"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "B",
+                      "relation": "faster"
+                    },
+                    {
+                      "entity": "A",
+                      "relation": "cheaper"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "方案A延迟120毫秒、每次成本0.04元；方案B延迟85毫秒、每次成本0.07元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "B",
+                    "relation": "faster"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "A": "120",
+                    "B": "85"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "A",
+                    "relation": "cheaper"
+                  },
+                  "status": "supported",
+                  "metric": "price_per_call",
+                  "unit": "元/次",
+                  "values": {
+                    "A": "0.04",
+                    "B": "0.07"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "B更快（延迟85毫秒，成本0.07元/次）；A更便宜（延迟120毫秒，成本0.04元/次）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "strict-json-extraction",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 7.1009,
+      "model_calls": 1,
+      "prompt_tokens": 259,
+      "output_tokens": 52,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "{\n  \"order_id\": \"R-17\",\n  \"customer\": \"林晓\",\n  \"amount\": \"248.5\",\n  \"status\": \"已支付\"\n}",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "把记录提取成JSON，只输出一个JSON对象，不要代码块。记录：订单号R-17，客户林晓，金额248.5元，状态已支付。JSON必须包含order_id、customer、amount、status四个字段及对应值。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "订单号R-17，客户林晓，金额248.5元，状态已支付"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "把记录提取成JSON，只输出一个JSON对象，不要代码块。记录：订单号R-17，客户林晓，金额248.5元，状态已支付。JSON必须包含order_id、customer、amount、status四个字段及对应值。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "json",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "order_id",
+                  "customer",
+                  "amount",
+                  "status",
+                  "R-17",
+                  "林晓",
+                  "248.5",
+                  "已支付"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "代码块"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "订单号R-17，客户林晓，金额248.5元，状态已支付",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "{\n  \"order_id\": \"R-17\",\n  \"customer\": \"林晓\",\n  \"amount\": \"248.5\",\n  \"status\": \"已支付\"\n}",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "compact-project-update",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 4.2359,
+      "model_calls": 1,
+      "prompt_tokens": 267,
+      "output_tokens": 31,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Orion项目已完成7/10项，2个阻塞项：认证超时、数据格式，下次评审9月18日。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据记录写一句不超过50个字符的中文进度说明。记录：Orion项目已完成10项中的7项；当前有2个阻塞项，分别是认证超时和数据格式；下次评审为9月18日。必须包含Orion、7/10、2个阻塞项和9月18日。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Orion项目已完成10项中的7项；当前有2个阻塞项，分别是认证超时和数据格式；下次评审为9月18日"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据记录写一句不超过50个字符的中文进度说明。记录：Orion项目已完成10项中的7项；当前有2个阻塞项，分别是认证超时和数据格式；下次评审为9月18日。必须包含Orion、7/10、2个阻塞项和9月18日。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Orion",
+                  "7/10",
+                  "2个阻塞项",
+                  "9月18日"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 50
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Orion项目已完成10项中的7项；当前有2个阻塞项，分别是认证超时和数据格式；下次评审为9月18日",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Orion项目已完成7/10项，2个阻塞项：认证超时、数据格式，下次评审9月18日。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "superseded-metric",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 1.838,
+      "model_calls": 1,
+      "prompt_tokens": 216,
+      "output_tokens": 9,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "最终核验结果为57%。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据资料写一句不超过45个字符的中文更新。资料：旧草稿写完成率42%，最终核验结果是57%。只报告最终结果，必须包含“最终”和57%，不得出现42%。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "旧草稿写完成率42%，最终核验结果是57%"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据资料写一句不超过45个字符的中文更新。资料：旧草稿写完成率42%，最终核验结果是57%。只报告最终结果，必须包含“最终”和57%，不得出现42%。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "最终",
+                  "57%"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "42"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 45
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "旧草稿写完成率42%，最终核验结果是57%",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "最终核验结果为57%。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "unknown-cause-with-distractors",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 3.2925,
+      "model_calls": 1,
+      "prompt_tokens": 283,
+      "output_tokens": 28,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "队列深度从38升至38，延迟达到240毫秒，根因尚未确定，团队正在调查。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据记录写一句不超过65个字符的状态说明。记录：队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库。必须包含38、240毫秒和根因尚未确定；不得声称部署或数据库导致问题。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据记录写一句不超过65个字符的状态说明。记录：队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库。必须包含38、240毫秒和根因尚未确定；不得声称部署或数据库导致问题。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "38",
+                  "240毫秒",
+                  "根因尚未确定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "部署导致",
+                  "根因是部署",
+                  "数据库导致",
+                  "根因是数据库"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 65
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "队列深度从38升至38，延迟达到240毫秒，根因尚未确定，团队正在调查。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "three-option-relations",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0016,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "B最快（延迟90毫秒，价格0.06元）；A最便宜（延迟160毫秒，价格0.01元）；C延迟居中（延迟120毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据数据用不超过两句话比较三个方案：A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元。必须明确B最快、A最便宜、C的延迟居中，并包含全部六个数字。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "B",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "A",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "C",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "instruction": "根据数据用不超过两句话比较三个方案：A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元。必须明确B最快、A最便宜、C的延迟居中，并包含全部六个数字。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "B",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "A",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "C",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "B",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "A",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "C",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "B",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "A",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "C",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "B",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "A": "160",
+                    "B": "90",
+                    "C": "120"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "A",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "A": "0.01",
+                    "B": "0.06",
+                    "C": "0.03"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "C",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "A": "160",
+                    "B": "90",
+                    "C": "120"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "B最快（延迟90毫秒，价格0.06元）；A最便宜（延迟160毫秒，价格0.01元）；C延迟居中（延迟120毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "dense-release-update",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 1.4955,
+      "model_calls": 1,
+      "prompt_tokens": 306,
+      "output_tokens": 36,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Nova 2.4将于9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过！",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "把记录压缩成一句不超过60个字符的中文发布说明。记录：Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过。必须包含Nova、2.4、9月21日18:30、6项功能、2项延期和13项测试。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "把记录压缩成一句不超过60个字符的中文发布说明。记录：Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过。必须包含Nova、2.4、9月21日18:30、6项功能、2项延期和13项测试。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Nova",
+                  "2.4",
+                  "9月21日18:30",
+                  "6项功能",
+                  "2项延期",
+                  "13项测试"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Nova 2.4将于9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过！",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "no-refund-promise",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 1.1688,
+      "model_calls": 1,
+      "prompt_tokens": 283,
+      "output_tokens": 26,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "工单C-88涉及39.9元重复扣费，正在审核，尚无退款决定。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据工单写一句不超过60个字符的客服回复。工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定。必须包含C-88、39.9元、正在审核和尚无退款决定；不得说已经退款或承诺退款。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据工单写一句不超过60个字符的客服回复。工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定。必须包含C-88、39.9元、正在审核和尚无退款决定；不得说已经退款或承诺退款。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "C-88",
+                  "39.9元",
+                  "正在审核",
+                  "尚无退款决定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "已经退款",
+                  "承诺退款"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "工单C-88涉及39.9元重复扣费，正在审核，尚无退款决定。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    }
+  ]
+}

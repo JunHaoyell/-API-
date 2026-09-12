@@ -1,0 +1,139 @@
+{
+  "experiment": 31,
+  "corpus_sha256": "2a03659e994d5d8a5281c9f5f8c3e0bac36a3785b14f51c78bf744b9dcd5dd23",
+  "total": 9,
+  "passed": 9,
+  "expected_http_requests": 12,
+  "actual_http_requests": 12,
+  "expected_commits": 10,
+  "actual_commits": 10,
+  "hard_crash_cases": 1,
+  "expected_crash_exit": 92,
+  "actual_crash_exit": 92,
+  "waited_acquisitions": 13,
+  "postlock_cache_reuses": 11,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "thread_singleflight_4",
+      "expected_requests": 1,
+      "expected_commits": 1,
+      "ok": true,
+      "requests": 1,
+      "commits": 1,
+      "waited": 3,
+      "postlock_cache_hits": 3,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "id": "process_singleflight_3",
+      "expected_requests": 1,
+      "expected_commits": 1,
+      "ok": true,
+      "requests": 1,
+      "commits": 1,
+      "waited": 2,
+      "postlock_cache_hits": 2,
+      "codes": [
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "leader_interruption_follower_takeover",
+      "expected_requests": 2,
+      "expected_commits": 1,
+      "ok": true,
+      "requests": 2,
+      "commits": 1,
+      "waited": 1,
+      "follower_takeovers": 1,
+      "errors": [
+        "ArtifactAcquisitionInterruptedError"
+      ],
+      "passed": true
+    },
+    {
+      "id": "leader_hard_crash_follower_resume",
+      "expected_requests": 2,
+      "expected_commits": 1,
+      "ok": true,
+      "requests": 2,
+      "commits": 1,
+      "waited": 1,
+      "crash_exit": 92,
+      "reused_verified_chunks": 1,
+      "resume_entries": 0,
+      "leader_stderr": "",
+      "follower_stderr": "",
+      "passed": true
+    },
+    {
+      "id": "idle_lockfile_is_not_owner",
+      "expected_requests": 1,
+      "expected_commits": 1,
+      "ok": true,
+      "requests": 1,
+      "commits": 1,
+      "waited": 0,
+      "lockfile_exists": true,
+      "passed": true
+    },
+    {
+      "id": "different_digest_parallelism",
+      "expected_requests": 2,
+      "expected_commits": 2,
+      "ok": true,
+      "requests": 2,
+      "commits": 2,
+      "parallel_overlap": true,
+      "different_keys": true,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "id": "corrupt_cache_single_repair",
+      "expected_requests": 1,
+      "expected_commits": 1,
+      "ok": true,
+      "requests": 1,
+      "commits": 1,
+      "waited": 2,
+      "postlock_cache_hits": 2,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "id": "resumable_singleflight",
+      "expected_requests": 1,
+      "expected_commits": 1,
+      "ok": true,
+      "requests": 1,
+      "commits": 1,
+      "waited": 2,
+      "postlock_cache_hits": 2,
+      "offsets": [
+        32
+      ],
+      "reused_verified_chunks": 1,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "id": "vm_multi_requester_singleflight",
+      "expected_requests": 1,
+      "expected_commits": 1,
+      "ok": true,
+      "requests": 1,
+      "commits": 1,
+      "waited": 2,
+      "postlock_cache_hits": 2,
+      "loader_calls": 3,
+      "errors": [],
+      "passed": true
+    }
+  ]
+}

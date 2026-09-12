@@ -1,0 +1,89 @@
+{
+  "experiment": 46,
+  "mode": "legacy",
+  "boundary": "engine-specific invocation",
+  "runtime_families": [
+    "PyTorch/ATen",
+    "standalone-C/libm"
+  ],
+  "corpus_sha256": "4dcbbf413d31e04643fc2402977f55185e142243d4ca301db2acd30336d13246",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "portability_failures": 8,
+  "false_rejects": 0,
+  "mismatches": 8,
+  "api_calls": 0,
+  "results": [
+    {
+      "id": "application_names_engine",
+      "adversarial": true,
+      "expected": "abstract_capability",
+      "observed": "pytorch_engine_named",
+      "matched": false
+    },
+    {
+      "id": "pytorch_loader_unavailable",
+      "adversarial": true,
+      "expected": "c_selected",
+      "observed": "failed",
+      "matched": false
+    },
+    {
+      "id": "pytorch_artifact_missing",
+      "adversarial": true,
+      "expected": "c_selected",
+      "observed": "failed",
+      "matched": false
+    },
+    {
+      "id": "pytorch_source_corrupt",
+      "adversarial": true,
+      "expected": "c_selected",
+      "observed": "failed",
+      "matched": false
+    },
+    {
+      "id": "cached_c_preferred",
+      "adversarial": true,
+      "expected": "c_selected",
+      "observed": "torch_selected",
+      "matched": false
+    },
+    {
+      "id": "pytorch_engine_removed",
+      "adversarial": true,
+      "expected": "c_selected",
+      "observed": "failed",
+      "matched": false
+    },
+    {
+      "id": "engine_specific_task_not_required",
+      "adversarial": true,
+      "expected": "abstract_capability",
+      "observed": "pytorch_engine_named",
+      "matched": false
+    },
+    {
+      "id": "pytorch_failure_auto_fallback",
+      "adversarial": true,
+      "expected": "c_selected",
+      "observed": "failed",
+      "matched": false
+    },
+    {
+      "id": "torch_direct_valid",
+      "adversarial": false,
+      "expected": "correct",
+      "observed": "correct",
+      "matched": true
+    },
+    {
+      "id": "c_direct_valid",
+      "adversarial": false,
+      "expected": "correct",
+      "observed": "correct",
+      "matched": true
+    }
+  ]
+}

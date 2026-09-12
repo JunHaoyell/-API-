@@ -1,0 +1,226 @@
+[
+  {
+    "id": "filtered-sum",
+    "required_capabilities": ["tool.records"],
+    "request": "销售记录为：北区137、南区512、北区246、东区88、北区329、南区190、北区158、东区77、北区417。计算北区销售额总和，只用一句中文回答，并使用不带千位分隔符的阿拉伯数字。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["北区", "1287"]},
+      {"type": "max_sentences", "value": 1}
+    ],
+    "program": {
+      "version": "0.1",
+      "goal": "计算北区销售额总和",
+      "final_step": "explain",
+      "steps": [
+        {
+          "id": "aggregate",
+          "capability": "tool.records",
+          "input": {
+            "records": [
+              {"region": "北区", "sales": 137},
+              {"region": "南区", "sales": 512},
+              {"region": "北区", "sales": 246},
+              {"region": "东区", "sales": 88},
+              {"region": "北区", "sales": 329},
+              {"region": "南区", "sales": 190},
+              {"region": "北区", "sales": 158},
+              {"region": "东区", "sales": 77},
+              {"region": "北区", "sales": 417}
+            ],
+            "where": {"region": "北区"},
+            "operation": {"op": "sum", "field": "sales"}
+          },
+          "acceptance": [{"type": "equals", "value": "1287"}]
+        },
+        {
+          "id": "explain",
+          "capability": "tool.template",
+          "instruction": "只用一句中文说明北区销售额总和，使用不带千位分隔符的阿拉伯数字。",
+          "input": {"template": "北区销售额总和为{aggregate}。"},
+          "depends_on": ["aggregate"],
+          "acceptance": [
+            {"type": "contains_all", "value": ["北区", "1287"]},
+            {"type": "numbers_grounded"},
+            {"type": "max_sentences", "value": 1}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "filtered-count",
+    "required_capabilities": ["tool.records"],
+    "request": "订单状态依次为：逾期、已支付、逾期、待处理、逾期、已支付、逾期。统计逾期订单数量，只用一句中文回答。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["逾期", "4"]},
+      {"type": "max_sentences", "value": 1}
+    ],
+    "program": {
+      "version": "0.1",
+      "goal": "统计逾期订单数量",
+      "final_step": "explain",
+      "steps": [
+        {
+          "id": "aggregate",
+          "capability": "tool.records",
+          "input": {
+            "records": [
+              {"status": "逾期"},
+              {"status": "已支付"},
+              {"status": "逾期"},
+              {"status": "待处理"},
+              {"status": "逾期"},
+              {"status": "已支付"},
+              {"status": "逾期"}
+            ],
+            "where": {"status": "逾期"},
+            "operation": {"op": "count"}
+          },
+          "acceptance": [{"type": "equals", "value": "4"}]
+        },
+        {
+          "id": "explain",
+          "capability": "tool.template",
+          "instruction": "只用一句中文说明逾期订单数量。",
+          "input": {"template": "逾期订单数量为{aggregate}个。"},
+          "depends_on": ["aggregate"],
+          "acceptance": [
+            {"type": "contains_all", "value": ["逾期", "4"]},
+            {"type": "numbers_grounded"},
+            {"type": "max_sentences", "value": 1}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "filtered-average",
+    "required_capabilities": ["tool.records"],
+    "request": "成绩记录为：A班83.5、B班72、A班91.2、A班87.8、B班88、A班94.5。计算A班平均分，只用一句中文回答并给出精确结果。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["A班", "89.25"]},
+      {"type": "max_sentences", "value": 1}
+    ],
+    "program": {
+      "version": "0.1",
+      "goal": "计算 A 班平均分",
+      "final_step": "explain",
+      "steps": [
+        {
+          "id": "aggregate",
+          "capability": "tool.records",
+          "input": {
+            "records": [
+              {"class": "A班", "score": 83.5},
+              {"class": "B班", "score": 72},
+              {"class": "A班", "score": 91.2},
+              {"class": "A班", "score": 87.8},
+              {"class": "B班", "score": 88},
+              {"class": "A班", "score": 94.5}
+            ],
+            "where": {"class": "A班"},
+            "operation": {"op": "average", "field": "score"}
+          },
+          "acceptance": [{"type": "equals", "value": "89.25"}]
+        },
+        {
+          "id": "explain",
+          "capability": "tool.template",
+          "instruction": "只用一句中文说明 A 班的精确平均分。",
+          "input": {"template": "A班平均分为{aggregate}分。"},
+          "depends_on": ["aggregate"],
+          "acceptance": [
+            {"type": "contains_all", "value": ["A班", "89.25"]},
+            {"type": "numbers_grounded"},
+            {"type": "max_sentences", "value": 1}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "maximum-value",
+    "required_capabilities": ["tool.records"],
+    "request": "四个仓库的库存数量分别为120、75、210、160。找出最大库存数量，只用一句中文回答。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["最大", "210"]},
+      {"type": "max_sentences", "value": 1}
+    ],
+    "program": {
+      "version": "0.1",
+      "goal": "找出最大库存数量",
+      "final_step": "explain",
+      "steps": [
+        {
+          "id": "aggregate",
+          "capability": "tool.records",
+          "input": {
+            "records": [
+              {"inventory": 120},
+              {"inventory": 75},
+              {"inventory": 210},
+              {"inventory": 160}
+            ],
+            "operation": {"op": "max", "field": "inventory"}
+          },
+          "acceptance": [{"type": "equals", "value": "210"}]
+        },
+        {
+          "id": "explain",
+          "capability": "tool.template",
+          "instruction": "只用一句中文说明最大库存数量。",
+          "input": {"template": "最大库存数量为{aggregate}。"},
+          "depends_on": ["aggregate"],
+          "acceptance": [
+            {"type": "contains_all", "value": ["最大", "210"]},
+            {"type": "numbers_grounded"},
+            {"type": "max_sentences", "value": 1}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "minimum-value",
+    "required_capabilities": ["tool.records"],
+    "request": "五次温度记录为-2.5、3.1、0、-5.2、1.7摄氏度。找出最低温度，只用一句中文回答。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["最低", "-5.2"]},
+      {"type": "max_sentences", "value": 1}
+    ],
+    "program": {
+      "version": "0.1",
+      "goal": "找出最低温度",
+      "final_step": "explain",
+      "steps": [
+        {
+          "id": "aggregate",
+          "capability": "tool.records",
+          "input": {
+            "records": [
+              {"temperature": -2.5},
+              {"temperature": 3.1},
+              {"temperature": 0},
+              {"temperature": -5.2},
+              {"temperature": 1.7}
+            ],
+            "operation": {"op": "min", "field": "temperature"}
+          },
+          "acceptance": [{"type": "equals", "value": "-5.2"}]
+        },
+        {
+          "id": "explain",
+          "capability": "tool.template",
+          "instruction": "只用一句中文说明最低温度。",
+          "input": {"template": "最低温度为{aggregate}摄氏度。"},
+          "depends_on": ["aggregate"],
+          "acceptance": [
+            {"type": "contains_all", "value": ["最低", "-5.2"]},
+            {"type": "numbers_grounded"},
+            {"type": "max_sentences", "value": 1}
+          ]
+        }
+      ]
+    }
+  }
+]

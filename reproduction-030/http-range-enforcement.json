@@ -1,0 +1,231 @@
+{
+  "experiment": 30,
+  "corpus_sha256": "fb07f5153d2d2e5e32c8d19ddcaabde2d4c146782cf342d4717d0d01cf706210",
+  "total": 8,
+  "passed": 8,
+  "pre_loader_nonexecution_cases": 4,
+  "loader_calls_in_nonexecution_cases": 0,
+  "expected_http_requests": 7,
+  "actual_http_requests": 7,
+  "expected_commits": 3,
+  "actual_commits": 3,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "initial_200_executes",
+      "expected_outcome": "completed",
+      "expected_loader_calls": 1,
+      "expected_requests": 1,
+      "expected_commits": 1,
+      "expected_offsets": [
+        0
+      ],
+      "expected_if_ranges": [
+        null
+      ],
+      "outcome": "completed",
+      "output": "2",
+      "loader_calls": 1,
+      "requests": 1,
+      "commits": 1,
+      "offsets": [
+        0
+      ],
+      "if_ranges": [
+        null
+      ],
+      "http_protocol_failures": 0,
+      "server_requests": 1,
+      "resume_entries": 0,
+      "passed": true
+    },
+    {
+      "id": "persistent_resume_206_executes",
+      "expected_outcome": "completed",
+      "expected_loader_calls": 1,
+      "expected_requests": 1,
+      "expected_commits": 1,
+      "expected_offsets": [
+        8
+      ],
+      "expected_if_ranges": [
+        "\"v1\""
+      ],
+      "outcome": "completed",
+      "output": "2",
+      "loader_calls": 1,
+      "requests": 1,
+      "commits": 1,
+      "offsets": [
+        8
+      ],
+      "if_ranges": [
+        "\"v1\""
+      ],
+      "http_protocol_failures": 0,
+      "server_requests": 1,
+      "resume_entries": 0,
+      "passed": true
+    },
+    {
+      "id": "range_ignored_blocks",
+      "expected_outcome": "artifact_acquisition_integrity_failed",
+      "expected_loader_calls": 0,
+      "expected_requests": 1,
+      "expected_commits": 0,
+      "expected_offsets": [
+        8
+      ],
+      "expected_if_ranges": [
+        "\"v1\""
+      ],
+      "outcome": "artifact_acquisition_integrity_failed",
+      "output": null,
+      "loader_calls": 0,
+      "requests": 1,
+      "commits": 0,
+      "offsets": [
+        8
+      ],
+      "if_ranges": [
+        "\"v1\""
+      ],
+      "http_protocol_failures": 1,
+      "server_requests": 1,
+      "resume_entries": 0,
+      "passed": true
+    },
+    {
+      "id": "etag_change_blocks",
+      "expected_outcome": "artifact_acquisition_integrity_failed",
+      "expected_loader_calls": 0,
+      "expected_requests": 1,
+      "expected_commits": 0,
+      "expected_offsets": [
+        8
+      ],
+      "expected_if_ranges": [
+        "\"v1\""
+      ],
+      "outcome": "artifact_acquisition_integrity_failed",
+      "output": null,
+      "loader_calls": 0,
+      "requests": 1,
+      "commits": 0,
+      "offsets": [
+        8
+      ],
+      "if_ranges": [
+        "\"v1\""
+      ],
+      "http_protocol_failures": 1,
+      "server_requests": 1,
+      "resume_entries": 0,
+      "passed": true
+    },
+    {
+      "id": "same_etag_wrong_bytes_blocks",
+      "expected_outcome": "artifact_acquisition_integrity_failed",
+      "expected_loader_calls": 0,
+      "expected_requests": 1,
+      "expected_commits": 0,
+      "expected_offsets": [
+        8
+      ],
+      "expected_if_ranges": [
+        "\"v1\""
+      ],
+      "outcome": "artifact_acquisition_integrity_failed",
+      "output": null,
+      "loader_calls": 0,
+      "requests": 1,
+      "commits": 0,
+      "offsets": [
+        8
+      ],
+      "if_ranges": [
+        "\"v1\""
+      ],
+      "http_protocol_failures": 0,
+      "server_requests": 1,
+      "resume_entries": 0,
+      "passed": true
+    },
+    {
+      "id": "content_encoding_blocks",
+      "expected_outcome": "artifact_acquisition_integrity_failed",
+      "expected_loader_calls": 0,
+      "expected_requests": 1,
+      "expected_commits": 0,
+      "expected_offsets": [
+        0
+      ],
+      "expected_if_ranges": [
+        null
+      ],
+      "outcome": "artifact_acquisition_integrity_failed",
+      "output": null,
+      "loader_calls": 0,
+      "requests": 1,
+      "commits": 0,
+      "offsets": [
+        0
+      ],
+      "if_ranges": [
+        null
+      ],
+      "http_protocol_failures": 1,
+      "server_requests": 1,
+      "resume_entries": 0,
+      "passed": true
+    },
+    {
+      "id": "redirect_correct_content_executes",
+      "expected_outcome": "completed",
+      "expected_loader_calls": 1,
+      "expected_requests": 1,
+      "expected_commits": 1,
+      "expected_offsets": [
+        0
+      ],
+      "expected_if_ranges": [
+        null
+      ],
+      "outcome": "completed",
+      "output": "2",
+      "loader_calls": 1,
+      "requests": 1,
+      "commits": 1,
+      "offsets": [
+        0
+      ],
+      "if_ranges": [
+        null
+      ],
+      "http_protocol_failures": 0,
+      "server_requests": 2,
+      "resume_entries": 0,
+      "passed": true
+    },
+    {
+      "id": "valid_cache_skips_http",
+      "expected_outcome": "completed",
+      "expected_loader_calls": 1,
+      "expected_requests": 0,
+      "expected_commits": 0,
+      "expected_offsets": [],
+      "expected_if_ranges": [],
+      "outcome": "completed",
+      "output": "2",
+      "loader_calls": 1,
+      "requests": 0,
+      "commits": 0,
+      "offsets": [],
+      "if_ranges": [],
+      "http_protocol_failures": 0,
+      "server_requests": 0,
+      "resume_entries": 0,
+      "passed": true
+    }
+  ]
+}

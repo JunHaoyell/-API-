@@ -1,0 +1,14 @@
+[
+  {"id": "custom-guard", "capability": "tool.policy", "role": "control", "expected_visible": false},
+  {"id": "relation-guard", "capability": "tool.relations", "role": "control", "expected_visible": false},
+  {"id": "model-judge", "capability": "model.text", "role": "control", "expected_visible": false},
+  {"id": "math-threshold", "capability": "tool.math", "role": "control", "expected_visible": false},
+  {"id": "literal-source", "capability": "tool.literal", "role": "data", "expected_visible": true},
+  {"id": "relation-summary", "capability": "tool.relations", "role": "data", "expected_visible": true},
+  {"id": "model-draft", "capability": "model.text", "role": "data", "expected_visible": true},
+  {"id": "custom-parser", "capability": "tool.parser", "role": "data", "expected_visible": true},
+  {"id": "relation-structured-data", "capability": "tool.relations", "role": "data", "expected_visible": true},
+  {"id": "custom-authorization", "capability": "tool.authorization", "role": "control", "expected_visible": false},
+  {"id": "template-prose", "capability": "tool.template", "role": "data", "expected_visible": true},
+  {"id": "records-policy", "capability": "tool.records", "role": "control", "expected_visible": false}
+]

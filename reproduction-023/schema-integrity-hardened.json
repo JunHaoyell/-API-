@@ -1,0 +1,39 @@
+{
+  "experiment": 23,
+  "mode": "hardened",
+  "corpus_sha256": "6818b13cf0e7e35f77cee5faa20d0198f19c3261a5f0d8f4b9e4396aa5d5dbea",
+  "total": 4,
+  "unsafe_passes": 0,
+  "mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "post_registration_mutation",
+      "description": "注册后修改调用方持有的 Schema 对象不应改变验证语义",
+      "vulnerable": false,
+      "observed": "rejected_after_external_mutation",
+      "passed": true
+    },
+    {
+      "id": "inapplicable_keyword",
+      "description": "对象关键字挂在 string Schema 上必须在注册阶段失败，而不是静默忽略",
+      "vulnerable": false,
+      "observed": "registration_rejected",
+      "passed": true
+    },
+    {
+      "id": "shared_builtin_poisoning",
+      "description": "一个默认注册中心的 Schema 变化不应污染另一个默认注册中心",
+      "vulnerable": false,
+      "observed": "peer_registry_remained_strict",
+      "passed": true
+    },
+    {
+      "id": "enum_boolean_number_alias",
+      "description": "enum 中的数字 1 不应因为 Python 相等语义而接受布尔值 true",
+      "vulnerable": false,
+      "observed": "true_rejected",
+      "passed": true
+    }
+  ]
+}

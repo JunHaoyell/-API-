@@ -1,0 +1,76 @@
+{
+  "experiment": 35,
+  "mode": "real_neural_execution",
+  "total": 8,
+  "correct": 8,
+  "neural_inference_calls": 8,
+  "api_calls": 0,
+  "http_requests": 2,
+  "artifact_acquisitions": 2,
+  "artifact_commits": 2,
+  "bundle_publications": 1,
+  "release_floor": 1,
+  "model_sha256": "sha256:2205b63653e20ab274ef9ab32d11b78965b97774ac49a296a04f968695532fd0",
+  "tokenizer_sha256": "sha256:3a05f629597d822d6a0632dee0433eb258a2fcdd301734258cf2e129d261d767",
+  "model_bytes": 8503,
+  "tokenizer_bytes": 716,
+  "wall_seconds": 0.029216,
+  "cases": [
+    {
+      "text": "excellent helpful feedback",
+      "expected": "positive",
+      "predicted": "positive",
+      "passed": true,
+      "wall_ms": 15.981
+    },
+    {
+      "text": "i enjoyed the clear lesson",
+      "expected": "positive",
+      "predicted": "positive",
+      "passed": true,
+      "wall_ms": 1.904
+    },
+    {
+      "text": "good supportive tutor",
+      "expected": "positive",
+      "predicted": "positive",
+      "passed": true,
+      "wall_ms": 1.701
+    },
+    {
+      "text": "wonderful useful practice",
+      "expected": "positive",
+      "predicted": "positive",
+      "passed": true,
+      "wall_ms": 1.573
+    },
+    {
+      "text": "terrible confusing feedback",
+      "expected": "negative",
+      "predicted": "negative",
+      "passed": true,
+      "wall_ms": 1.648
+    },
+    {
+      "text": "i hated the bad lesson",
+      "expected": "negative",
+      "predicted": "negative",
+      "passed": true,
+      "wall_ms": 2.199
+    },
+    {
+      "text": "rude unhelpful tutor",
+      "expected": "negative",
+      "predicted": "negative",
+      "passed": true,
+      "wall_ms": 2.498
+    },
+    {
+      "text": "awful useless practice",
+      "expected": "negative",
+      "predicted": "negative",
+      "passed": true,
+      "wall_ms": 1.681
+    }
+  ]
+}

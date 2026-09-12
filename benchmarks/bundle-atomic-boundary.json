@@ -1,0 +1,12 @@
+[
+  {"id":"second_artifact_failure","kind":"adversarial"},
+  {"id":"third_artifact_failure","kind":"adversarial"},
+  {"id":"crash_before_active_replace","kind":"adversarial"},
+  {"id":"crash_after_generation_receipt","kind":"adversarial"},
+  {"id":"tampered_active_pointer","kind":"adversarial"},
+  {"id":"tampered_generation_receipt","kind":"adversarial"},
+  {"id":"failed_update_preserves_old_generation","kind":"adversarial"},
+  {"id":"reader_during_partial_rollout","kind":"adversarial"},
+  {"id":"successful_three_artifact_switch","kind":"positive_control"},
+  {"id":"cached_artifacts_publish_complete_generation","kind":"positive_control"}
+]

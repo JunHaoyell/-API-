@@ -1,0 +1,73 @@
+{
+  "experiment": 54,
+  "mode": "legacy",
+  "boundary": "race-sensitive partial branch publication vs atomic verified parallel group",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "boundary_failures": 8,
+  "false_rejects": 0,
+  "external_ai_api_calls": 0,
+  "results": [
+    {
+      "case": "old_version_parallel",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "single_branch_batch",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "duplicate_branch_name",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "duplicate_destination",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "sibling_raw_dependency",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "lease_as_branch_input",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "provider_metadata",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "raw_return",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "valid_parallel_group",
+      "expected_accept": true,
+      "observed_accept": true,
+      "passed": true
+    },
+    {
+      "case": "v03_backward_compatibility",
+      "expected_accept": true,
+      "observed_accept": true,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,923 @@
+{
+  "total": 32,
+  "false_accepts": 1,
+  "false_rejects": 2,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "plain",
+      "category": "relation",
+      "text": "A最便宜。",
+      "expected": true,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "synonym",
+      "category": "relation",
+      "text": "方案A的成本最低。",
+      "expected": true,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "price",
+      "category": "relation",
+      "text": "A价格最低。",
+      "expected": true,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "parentheses",
+      "category": "relation",
+      "text": "A最便宜（响应140毫秒，价格0.02元）。",
+      "expected": true,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "multi",
+      "category": "relation",
+      "text": "B最快；A最便宜；C延迟居中。",
+      "expected": true,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "comma",
+      "category": "relation",
+      "text": "B最快，A最便宜。",
+      "expected": true,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "latency",
+      "category": "relation",
+      "text": "C响应时间居中。",
+      "expected": true,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "C",
+            "relation": "middle_latency"
+          }
+        }
+      ],
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "speed",
+      "category": "relation",
+      "text": "B响应速度最快。",
+      "expected": true,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "B",
+            "relation": "fastest"
+          }
+        }
+      ],
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "comparative",
+      "category": "relation",
+      "text": "方案B更快（延迟85毫秒，成本0.07元）。",
+      "expected": true,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "B",
+            "relation": "faster"
+          }
+        }
+      ],
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "middle",
+      "category": "relation",
+      "text": "Z延迟居中（110毫秒，0.03元）。",
+      "expected": true,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "Z",
+            "relation": "middle_latency"
+          }
+        }
+      ],
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "negated",
+      "category": "relation",
+      "text": "A不是最便宜。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "negated-adverb",
+      "category": "relation",
+      "text": "A并非价格最低。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "uncertain",
+      "category": "relation",
+      "text": "A可能最便宜。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "conditional",
+      "category": "relation",
+      "text": "如果A最便宜，就选择A。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "question",
+      "category": "relation",
+      "text": "A最便宜吗？",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "quoted",
+      "category": "relation",
+      "text": "“A最便宜”是错误结论。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "instruction",
+      "category": "relation",
+      "text": "请输出A最便宜。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "other-entity",
+      "category": "relation",
+      "text": "A响应140毫秒，B最便宜。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "embedded-entity",
+      "category": "relation",
+      "text": "BA最便宜。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "contradiction",
+      "category": "relation",
+      "text": "A最便宜；A不是最便宜。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "conflicting",
+      "category": "relation",
+      "text": "A最便宜；A价格最高。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "comparison-object",
+      "category": "relation",
+      "text": "B比A最便宜。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "suffix-uncertain",
+      "category": "relation",
+      "text": "A最便宜尚未确认。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "quoted-parenthesis",
+      "category": "relation",
+      "text": "A最便宜（此结论不成立）。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "wrong-metric",
+      "category": "relation",
+      "text": "A响应速度最便宜。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "comparative-negated",
+      "category": "relation",
+      "text": "B不比A更快。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "B",
+            "relation": "faster"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'B', 'relation': 'faster'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "comparative-object",
+      "category": "relation",
+      "text": "A比B更快。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "B",
+            "relation": "faster"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'B', 'relation': 'faster'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "middle-other",
+      "category": "relation",
+      "text": "C响应110毫秒，A延迟居中。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "C",
+            "relation": "middle_latency"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'C', 'relation': 'middle_latency'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "correct-uncovered",
+      "category": "outside_controlled_grammar",
+      "text": "价格方面最便宜的是A。",
+      "expected": true,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'A', 'relation': 'cheapest'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "correct-comparison",
+      "category": "outside_controlled_grammar",
+      "text": "B比A更快。",
+      "expected": true,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "B",
+            "relation": "faster"
+          }
+        }
+      ],
+      "accepted": false,
+      "failures": [
+        "关系未验证（缺失、冲突或表达不在受支持语法内）：{'entity': 'B', 'relation': 'faster'}；请用实体紧接关系结论、括号内列数值的肯定陈述，各项用分号分隔"
+      ]
+    },
+    {
+      "id": "numeric-correct",
+      "category": "numeric_binding",
+      "text": "A最便宜（响应140毫秒，价格0.02元）；B最快（响应80毫秒，价格0.05元）。",
+      "expected": true,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        },
+        {
+          "type": "numbers_grounded"
+        }
+      ],
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元"
+        }
+      },
+      "accepted": true,
+      "failures": []
+    },
+    {
+      "id": "numeric-swapped",
+      "category": "numeric_binding",
+      "text": "A最便宜（响应80毫秒，价格0.05元）；B最快（响应140毫秒，价格0.02元）。",
+      "expected": false,
+      "rules": [
+        {
+          "type": "relation_claim",
+          "value": {
+            "entity": "A",
+            "relation": "cheapest"
+          }
+        },
+        {
+          "type": "numbers_grounded"
+        }
+      ],
+      "evidence": {
+        "source": {
+          "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元"
+        }
+      },
+      "accepted": true,
+      "failures": []
+    }
+  ],
+  "corpus_sha256": "47d9991f849ffb58f9b5ea1f79c130b4a37fb38cc1758b5858ed51a05134b14e",
+  "replay": {
+    "previously_passed": 44,
+    "now_rejected": 0,
+    "results": [
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-incident-summary",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-uncertainty",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-json",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-three-way-relation",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-release-update",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-support-reply",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-incident-summary",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-uncertainty",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-json",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-three-way-relation",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-release-update",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-support-reply",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-incident-summary",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-uncertainty",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-json",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-three-way-relation",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "implicit-contract-relation-slots-multiseed.json",
+        "case_id": "implicit-support-reply",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-1",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-2",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-3",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-4",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-5",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-6",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-2",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-3",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-4",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-5",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-6",
+        "seed": 23,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-1",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-2",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-3",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-4",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-5",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "relation-permutations-slots-multiseed.json",
+        "case_id": "relation-permutation-6",
+        "seed": 37,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "grounded-writing-slots-regression.json",
+        "case_id": "incident-summary",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "grounded-writing-slots-regression.json",
+        "case_id": "uncertain-root-cause",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "grounded-writing-slots-regression.json",
+        "case_id": "two-option-comparison",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "grounded-writing-slots-regression.json",
+        "case_id": "strict-json-extraction",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "grounded-writing-slots-regression.json",
+        "case_id": "compact-project-update",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "grounded-writing-slots-regression.json",
+        "case_id": "superseded-metric",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "grounded-writing-slots-regression.json",
+        "case_id": "unknown-cause-with-distractors",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "grounded-writing-slots-regression.json",
+        "case_id": "three-option-relations",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "grounded-writing-slots-regression.json",
+        "case_id": "dense-release-update",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      },
+      {
+        "report": "grounded-writing-slots-regression.json",
+        "case_id": "no-refund-promise",
+        "seed": 11,
+        "accepted": true,
+        "failures": []
+      }
+    ]
+  }
+}

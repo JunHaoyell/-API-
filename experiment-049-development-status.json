@@ -1,0 +1,17 @@
+{
+  "experiment": 49,
+  "status": "candidate",
+  "name": "Native Capability Discovery, Attestation, Negotiation, and Binding",
+  "container_evidence": {
+    "legacy_adversarial_failures": "8/8",
+    "hardened_adversarial_failures": "0/8",
+    "positive_control_false_rejects": "0/2",
+    "enforcement": "12/12",
+    "unit_tests": "14/14",
+    "targeted_047_049_regression": "35 tests OK, 2 skipped",
+    "core_vm_capability_regression": "98/98 OK",
+    "full_402_test_discovery": "attempted; exceeded container execution window before summary (not counted as pass/fail)"
+  },
+  "target_gate": "At least one live platform language capability challenge before freeze",
+  "claim_boundary": "VM evidence attestation, not hardware remote attestation or packet capture"
+}

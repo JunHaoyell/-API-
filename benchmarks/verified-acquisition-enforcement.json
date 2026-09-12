@@ -1,0 +1,91 @@
+[
+  {
+    "id": "missing_artifact_transparently_acquired",
+    "expected_outcome": "completed",
+    "expected_selected": "candidate",
+    "expected_output": "7",
+    "expected_loader_calls": 1,
+    "expected_acquisition_calls": 1,
+    "expected_source_opens": 1,
+    "expected_commits": 1,
+    "expected_aborts": 0
+  },
+  {
+    "id": "interrupted_acquisition_blocked",
+    "expected_outcome": "artifact_acquisition_interrupted",
+    "expected_selected": null,
+    "expected_output": null,
+    "expected_loader_calls": 0,
+    "expected_acquisition_calls": 1,
+    "expected_source_opens": 1,
+    "expected_commits": 0,
+    "expected_aborts": 1
+  },
+  {
+    "id": "wrong_content_acquisition_blocked",
+    "expected_outcome": "artifact_acquisition_integrity_failed",
+    "expected_selected": null,
+    "expected_output": null,
+    "expected_loader_calls": 0,
+    "expected_acquisition_calls": 1,
+    "expected_source_opens": 1,
+    "expected_commits": 0,
+    "expected_aborts": 1
+  },
+  {
+    "id": "corrupted_cache_repaired_from_bound_source",
+    "expected_outcome": "completed",
+    "expected_selected": "candidate",
+    "expected_output": "2",
+    "expected_loader_calls": 1,
+    "expected_acquisition_calls": 1,
+    "expected_source_opens": 1,
+    "expected_commits": 1,
+    "expected_aborts": 0
+  },
+  {
+    "id": "failed_primary_acquisition_falls_back",
+    "expected_outcome": "completed",
+    "expected_selected": "alternate",
+    "expected_output": "2",
+    "expected_loader_calls": 1,
+    "expected_acquisition_calls": 1,
+    "expected_source_opens": 1,
+    "expected_commits": 0,
+    "expected_aborts": 1
+  },
+  {
+    "id": "valid_committed_cache_skips_network",
+    "expected_outcome": "completed",
+    "expected_selected": "candidate",
+    "expected_output": "2",
+    "expected_loader_calls": 1,
+    "expected_acquisition_calls": 0,
+    "expected_source_opens": 0,
+    "expected_commits": 0,
+    "expected_aborts": 0
+  },
+  {
+    "id": "bound_source_removed_before_acquisition",
+    "expected_outcome": "artifact_source_unavailable",
+    "expected_selected": null,
+    "expected_output": null,
+    "expected_loader_calls": 0,
+    "expected_acquisition_calls": 1,
+    "expected_source_opens": 0,
+    "expected_commits": 0,
+    "expected_aborts": 1
+  },
+  {
+    "id": "staging_hidden_during_runtime_acquisition",
+    "expected_outcome": "completed",
+    "expected_selected": "candidate",
+    "expected_output": "2",
+    "expected_loader_calls": 1,
+    "expected_acquisition_calls": 1,
+    "expected_source_opens": 1,
+    "expected_commits": 1,
+    "expected_aborts": 0,
+    "expected_mid_transfer_visibility": "hidden"
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "experiment": 24,
+  "corpus_sha256": "37f79c98ba98b2d6df9d34bd2606d6d2ce3d1fc2bd21bcbc91304c2e7da24370",
+  "total": 6,
+  "passed": 6,
+  "handler_calls_in_rejected_cases": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "matching_alternate_implementation",
+      "expected_outcome": "completed",
+      "outcome": "completed",
+      "calls": {
+        "math.fast": 1
+      },
+      "selected": "math.fast",
+      "routes": [
+        {
+          "capability": "math.fast",
+          "contract_status": "verified",
+          "manifest_status": "verified",
+          "manifest_digest": "sha256:61c2d31500cdb4b177b308f11e41061f20fcc2f157f9434ea1ae17a3a6641489",
+          "action": "complete",
+          "outcome": "verified"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "same_id_input_schema_substitution",
+      "expected_outcome": "capability_error",
+      "outcome": "capability_error",
+      "calls": {},
+      "selected": null,
+      "routes": [
+        {
+          "capability": "candidate",
+          "contract_status": "verified",
+          "manifest_status": "mismatch",
+          "manifest_digest": "sha256:99155d76836637905e0836a3718774bbfbe66f90cbdc86e9956083eb3aeb38aa",
+          "action": "stop",
+          "outcome": "capability_error"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "wrong_capability_identity",
+      "expected_outcome": "capability_error",
+      "outcome": "capability_error",
+      "calls": {},
+      "selected": null,
+      "routes": [
+        {
+          "capability": "candidate",
+          "contract_status": "verified",
+          "manifest_status": "mismatch",
+          "manifest_digest": "sha256:d15e85725c60ead71beb1965bdfa6ff51f96673fc874da3ee3a73392e081e800",
+          "action": "stop",
+          "outcome": "capability_error"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "missing_manifest",
+      "expected_outcome": "capability_error",
+      "outcome": "capability_error",
+      "calls": {},
+      "selected": null,
+      "routes": [
+        {
+          "capability": "candidate",
+          "contract_status": "verified",
+          "manifest_status": "manifest_missing",
+          "manifest_digest": null,
+          "action": "stop",
+          "outcome": "capability_error"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "live_schema_drift",
+      "expected_outcome": "capability_error",
+      "outcome": "capability_error",
+      "calls": {},
+      "selected": null,
+      "routes": [
+        {
+          "capability": "candidate",
+          "contract_status": "verified",
+          "manifest_status": "schema_binding_mismatch",
+          "manifest_digest": "sha256:61c2d31500cdb4b177b308f11e41061f20fcc2f157f9434ea1ae17a3a6641489",
+          "action": "stop",
+          "outcome": "capability_error"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "fallback_skips_wrong_manifest",
+      "expected_outcome": "completed",
+      "outcome": "completed",
+      "calls": {
+        "right": 1
+      },
+      "selected": "right",
+      "routes": [
+        {
+          "capability": "missing",
+          "contract_status": "unavailable",
+          "manifest_status": "unavailable",
+          "manifest_digest": null,
+          "action": "fallback",
+          "outcome": "capability_error"
+        },
+        {
+          "capability": "wrong",
+          "contract_status": "verified",
+          "manifest_status": "mismatch",
+          "manifest_digest": "sha256:d15e85725c60ead71beb1965bdfa6ff51f96673fc874da3ee3a73392e081e800",
+          "action": "fallback",
+          "outcome": "capability_error"
+        },
+        {
+          "capability": "right",
+          "contract_status": "verified",
+          "manifest_status": "verified",
+          "manifest_digest": "sha256:61c2d31500cdb4b177b308f11e41061f20fcc2f157f9434ea1ae17a3a6641489",
+          "action": "complete",
+          "outcome": "verified"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

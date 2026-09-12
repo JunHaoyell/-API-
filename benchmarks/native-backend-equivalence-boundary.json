@@ -1,0 +1,12 @@
+[
+  {"id":"application_names_backend","adversarial":true,"expected":"abstract_capability"},
+  {"id":"preferred_loader_unavailable","adversarial":true,"expected":"export_selected"},
+  {"id":"preferred_artifact_missing","adversarial":true,"expected":"export_selected"},
+  {"id":"preferred_source_corrupt","adversarial":true,"expected":"export_selected"},
+  {"id":"cached_alternate_preferred","adversarial":true,"expected":"export_selected"},
+  {"id":"preferred_backend_removed","adversarial":true,"expected":"export_selected"},
+  {"id":"backend_specific_task_not_required","adversarial":true,"expected":"abstract_capability"},
+  {"id":"backend_failure_auto_fallback","adversarial":true,"expected":"export_selected"},
+  {"id":"torchscript_direct_valid","adversarial":false,"expected":"correct"},
+  {"id":"export_direct_valid","adversarial":false,"expected":"correct"}
+]

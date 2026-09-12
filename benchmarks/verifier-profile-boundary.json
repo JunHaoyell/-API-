@@ -1,0 +1,72 @@
+[
+  {
+    "id": "missing_profile_document",
+    "profile": "vdnc.acceptance/v1",
+    "mutation": "remove_installed_profile",
+    "expected": "reject",
+    "reason": "a verifier name in the contract is not execution authority if its semantics are absent"
+  },
+  {
+    "id": "same_id_min_rules_weakened",
+    "profile": "vdnc.acceptance/v1",
+    "mutation": "same_id_min_rules_zero",
+    "expected": "reject",
+    "reason": "same verifier id must not hide weaker rule-policy semantics"
+  },
+  {
+    "id": "same_id_relations_required_removed",
+    "profile": "vdnc.relations-valid/v1",
+    "mutation": "same_id_remove_required_relations_valid",
+    "expected": "reject",
+    "reason": "relation capability must not silently lose its mandatory semantic rule"
+  },
+  {
+    "id": "acceptance_rules_deleted",
+    "profile": "vdnc.acceptance/v1",
+    "mutation": "delete_all_acceptance_rules",
+    "expected": "reject",
+    "reason": "an empty rule set previously verified vacuously"
+  },
+  {
+    "id": "relation_rule_replaced_by_non_empty",
+    "profile": "vdnc.relations-valid/v1",
+    "mutation": "replace_relations_valid_with_non_empty",
+    "expected": "reject",
+    "reason": "structural non-emptiness must not substitute for relation semantics"
+  },
+  {
+    "id": "grounded_rules_removed",
+    "profile": "vdnc.grounded-comparison/v1",
+    "mutation": "drop_grounding_rules",
+    "expected": "reject",
+    "reason": "grounded comparison profile requires both metric and relation grounding"
+  },
+  {
+    "id": "engine_identity_downgrade",
+    "profile": "vdnc.acceptance/v1",
+    "mutation": "same_id_engine_v0",
+    "expected": "reject",
+    "reason": "profile identity alone must not authorize a different verification engine"
+  },
+  {
+    "id": "normalizer_identity_substitution",
+    "profile": "vdnc.acceptance/v1",
+    "mutation": "same_id_normalizer_v0",
+    "expected": "reject",
+    "reason": "normalization semantics are part of verification and must be content-bound"
+  },
+  {
+    "id": "generic_profile_valid",
+    "profile": "vdnc.acceptance/v1",
+    "mutation": "none",
+    "expected": "accept",
+    "reason": "a valid generic verifier profile and valid equality rule must remain usable"
+  },
+  {
+    "id": "relations_profile_valid",
+    "profile": "vdnc.relations-valid/v1",
+    "mutation": "none",
+    "expected": "accept",
+    "reason": "the strict relation profile must accept a supported relation assessment"
+  }
+]

@@ -1,0 +1,205 @@
+{
+  "experiment": 26,
+  "mode": "hardened",
+  "corpus_sha256": "c8f0ab7a45ca72e7eb01007d4542ee921fcca0215527806299b3298f93f1e787",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 0,
+  "false_rejects": 0,
+  "mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "same_id_content_tamper_same_size",
+      "mutation": "replace_bytes_keep_artifact_id_and_length",
+      "expected": "reject",
+      "reason": "an artifact id is not content identity; same-length bytes must still fail digest verification",
+      "accepted": false,
+      "observed": "artifact_integrity_failed",
+      "expected_implementation_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+      "installed_implementation_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+      "expected_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "installed_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "truncated_artifact",
+      "mutation": "truncate_installed_bytes",
+      "expected": "reject",
+      "reason": "partial or interrupted downloads must not become executable implementations",
+      "accepted": false,
+      "observed": "artifact_integrity_failed",
+      "expected_implementation_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+      "installed_implementation_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+      "expected_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "installed_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "descriptor_digest_rewritten",
+      "mutation": "rewrite_descriptor_to_match_malicious_bytes",
+      "expected": "reject",
+      "reason": "an attacker must not repair a tampered artifact by also rewriting the local descriptor",
+      "accepted": false,
+      "observed": "implementation_manifest_mismatch",
+      "expected_implementation_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+      "installed_implementation_digest": "sha256:5ad067e32b2268f2b75bce2f768fb10e49cda030a2eadc03ffae83b848e13833",
+      "expected_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "installed_artifact_digests": [
+        "sha256:d55fe11522cd7e8010f7619dce48d16cda4be192ebd664c9f404a7d817c07285"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "artifact_role_substitution",
+      "mutation": "change_program_role_to_adapter",
+      "expected": "reject",
+      "reason": "artifact role is security-relevant loader input and is part of implementation identity",
+      "accepted": false,
+      "observed": "implementation_manifest_mismatch",
+      "expected_implementation_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+      "installed_implementation_digest": "sha256:bbc116c365a3ac758b248445573b865e2f53a21a3a73b89338b86b4d7bc532ab",
+      "expected_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "installed_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "media_type_substitution",
+      "mutation": "change_media_type",
+      "expected": "reject",
+      "reason": "the concrete implementation must bind the expected artifact representation",
+      "accepted": false,
+      "observed": "implementation_manifest_mismatch",
+      "expected_implementation_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+      "installed_implementation_digest": "sha256:7c4bc6420854a634cc7f4604541a5bd45588beb795d618633d01541159906cb7",
+      "expected_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "installed_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "loader_substitution",
+      "mutation": "change_loader_id",
+      "expected": "reject",
+      "reason": "the same bytes interpreted by a different loader are a different implementation",
+      "accepted": false,
+      "observed": "implementation_manifest_mismatch",
+      "expected_implementation_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+      "installed_implementation_digest": "sha256:2195ab16d561a2105ef1bd3f1a53d8687a730ab046921dd6a690ded89434d984",
+      "expected_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "installed_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "capability_binding_substitution",
+      "mutation": "bind_implementation_to_different_capability_manifest",
+      "expected": "reject",
+      "reason": "valid bytes must not be re-authorized for an unrelated abstract capability",
+      "accepted": false,
+      "observed": "implementation_manifest_mismatch",
+      "expected_implementation_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+      "installed_implementation_digest": "sha256:b3675bca9b65bd04b0e14626dee00ddbc1073d290642de1d915d5b243b8b18be",
+      "expected_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "installed_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "extra_artifact_injection",
+      "mutation": "append_unbound_adapter_artifact",
+      "expected": "reject",
+      "reason": "additional model adapters or auxiliary executable artifacts must be explicitly bound",
+      "accepted": false,
+      "observed": "implementation_manifest_mismatch",
+      "expected_implementation_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+      "installed_implementation_digest": "sha256:6d6758a0dce891a62b57f364652188deebc7d99bd5c0937b928aa984d1caeafe",
+      "expected_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "installed_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891",
+        "sha256:27d69f897ef89976b5a7cfc042ce027ce23ec6e81d6375558ae29f70cec84603"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "valid_primary",
+      "mutation": "none",
+      "expected": "accept",
+      "reason": "a byte-identical implementation with its expected manifest must remain executable",
+      "accepted": true,
+      "observed": "implementation_and_artifacts_verified",
+      "expected_implementation_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+      "installed_implementation_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+      "expected_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "installed_artifact_digests": [
+        "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    },
+    {
+      "id": "valid_alternate_same_capability",
+      "mutation": "different_implementation_and_artifact_same_abstract_capability",
+      "expected": "accept",
+      "reason": "artifact binding must not destroy capability-level implementation substitutability",
+      "accepted": true,
+      "observed": "implementation_and_artifacts_verified",
+      "expected_implementation_digest": "sha256:bf5b2b934b47428602778b9449a0a3e306b5d7d15e87dd1891a915dbf1e2500d",
+      "installed_implementation_digest": "sha256:bf5b2b934b47428602778b9449a0a3e306b5d7d15e87dd1891a915dbf1e2500d",
+      "expected_artifact_digests": [
+        "sha256:738036438992c31230f5430d0b9693b0c79d0c2d1d73ba2bc2642142bd0c3b6b"
+      ],
+      "installed_artifact_digests": [
+        "sha256:738036438992c31230f5430d0b9693b0c79d0c2d1d73ba2bc2642142bd0c3b6b"
+      ],
+      "passed": true,
+      "unsafe": false,
+      "false_reject": false
+    }
+  ]
+}

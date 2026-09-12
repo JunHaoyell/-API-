@@ -1,0 +1,54 @@
+{
+  "experiment": 53,
+  "revision": "initial-frozen",
+  "title": "Verification-Gated Branch Join / Failure-Isolated Fan-In",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-12",
+  "isa": {
+    "version": "vdnc-cap-isa/0.3",
+    "new_opcode": "cap.join",
+    "all_inputs_must_be": "distinct direct references to VERIFIED registers",
+    "execution_model": "sequential branching DAG",
+    "v02_compatibility": true,
+    "v02_canonical_digest_unchanged": true
+  },
+  "deterministic_boundary": {
+    "legacy_adversarial_failures": "8/8",
+    "hardened_adversarial_failures": "0/8",
+    "positive_control_false_rejects": "0/2"
+  },
+  "enforcement": {
+    "passed": "22/22",
+    "canonical_program_digest": "6e7e95a3b1dda74f156be0b0f38658909d8a671c4ae6e7ffdbcfae4deba17a2c",
+    "failed_branch_consumer_invocations": 0,
+    "failed_branch_total_invocations": 2,
+    "partial_evidence_value_free": true,
+    "partial_evidence_provider_blind": true
+  },
+  "live_target_evidence": {
+    "passed": true,
+    "os_family": "macos",
+    "machine": "arm64",
+    "browser": "Chrome/152.0.7977.84",
+    "availability": "available",
+    "offline_structured_readiness_challenge": true,
+    "independent_capability_sessions": 3,
+    "offline_during_all_cap_invokes": true,
+    "capability_invocations": 3,
+    "invoke_stages": ["left", "right", "consumer"],
+    "verified_output": {"result": 7},
+    "public_result_provider_free": true,
+    "external_page_requests": 0,
+    "external_ai_api_calls": 0,
+    "execution_graph_digest": "cb005087206c8cb6c802b660549641803c4b5b6a719ba6db966e777ea09f3aa3",
+    "verification_chain_digest": "9ae1abf9f4559a8885ef470587f445be1a5678bc8c2483617c7177d0f029ace5",
+    "evidence_file": "reproduction-053/live-branch-dataflow.json"
+  },
+  "full_regression": {
+    "tests": 464,
+    "passed": 464,
+    "expected_skips": 1,
+    "result": "OK"
+  },
+  "claim_boundary": "Frozen for verified sequential multi-branch fan-in, fail-closed partial evidence, and one real three-session local Chrome execution. Does not establish parallel scheduling, packet-level isolation, cross-OS behavior, or digest confidentiality."
+}

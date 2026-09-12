@@ -1,0 +1,12 @@
+[
+  {"id":"missing_signed_chain","kind":"adversarial"},
+  {"id":"untrusted_publisher_key","kind":"adversarial"},
+  {"id":"forged_implementation_signature","kind":"adversarial"},
+  {"id":"capability_digest_swapped_after_signing","kind":"adversarial"},
+  {"id":"implementation_digest_swapped_after_signing","kind":"adversarial"},
+  {"id":"signature_object_type_confusion","kind":"adversarial"},
+  {"id":"cross_publisher_chain","kind":"adversarial"},
+  {"id":"revoked_publisher_key","kind":"adversarial"},
+  {"id":"valid_same_publisher_chain","kind":"positive_control"},
+  {"id":"valid_same_publisher_rotated_key","kind":"positive_control"}
+]

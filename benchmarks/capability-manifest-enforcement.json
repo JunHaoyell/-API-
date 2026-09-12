@@ -1,0 +1,8 @@
+[
+  {"id":"matching_alternate_implementation","expected_outcome":"completed"},
+  {"id":"same_id_input_schema_substitution","expected_outcome":"capability_error"},
+  {"id":"wrong_capability_identity","expected_outcome":"capability_error"},
+  {"id":"missing_manifest","expected_outcome":"capability_error"},
+  {"id":"live_schema_drift","expected_outcome":"capability_error"},
+  {"id":"fallback_skips_wrong_manifest","expected_outcome":"completed"}
+]

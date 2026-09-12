@@ -1,0 +1,107 @@
+{
+  "experiment": 38,
+  "corpus_sha256": "9dcbd3d38fba766e162a66410b6fa81cae98f86c839f1552b93fbd9bf10e5318",
+  "total": 9,
+  "passed": 9,
+  "model_independent_tasks": 1,
+  "trusted_filter_cases": 4,
+  "trusted_filter_passed": 4,
+  "fallback_cases": 1,
+  "fallback_successes": 1,
+  "pre_loader_failure_cases": 1,
+  "loader_calls_in_pre_loader_failures": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "abstract_cached_executes",
+      "expected": "completed",
+      "observed": "completed",
+      "selected": "impl.cached",
+      "loader_calls": 1,
+      "declared_impls": 0,
+      "passed": true
+    },
+    {
+      "id": "cached_preferred_over_download",
+      "expected": "cached_selected",
+      "observed": "cached_selected",
+      "selected": "impl.z.cached",
+      "passed": true
+    },
+    {
+      "id": "untrusted_filtered_preloader",
+      "expected": "trusted_selected",
+      "observed": "trusted_selected",
+      "loader_calls": 1,
+      "rejections": [
+        [
+          "impl.a.untrusted",
+          "publisher_key_untrusted"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "wrong_manifest_filtered",
+      "expected": "trusted_selected",
+      "observed": "trusted_selected",
+      "rejections": [
+        [
+          "impl.a.wrong",
+          "capability_manifest_mismatch"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "rollback_filtered",
+      "expected": "trusted_selected",
+      "observed": "trusted_selected",
+      "rejections": [
+        [
+          "impl.a.old",
+          "publisher_release_rollback"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "bad_primary_auto_fallback",
+      "expected": "fallback_completed",
+      "observed": "fallback_completed",
+      "selected": "impl.b.good",
+      "fallback_routes": 1,
+      "passed": true
+    },
+    {
+      "id": "no_eligible_stops_preloader",
+      "expected": "failed",
+      "observed": "failed",
+      "status": "capability_resolution_failed",
+      "loader_calls": 0,
+      "passed": true
+    },
+    {
+      "id": "deterministic_equal_rank_order",
+      "expected": "impl.a",
+      "observed": "impl.a",
+      "order": [
+        "impl.a",
+        "impl.b"
+      ],
+      "passed": true
+    },
+    {
+      "id": "missing_artifact_filtered",
+      "expected": "trusted_selected",
+      "observed": "trusted_selected",
+      "rejections": [
+        [
+          "impl.a.missing",
+          "artifact_unavailable"
+        ]
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "summary": [
+    {
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "passed": 5,
+      "total": 5,
+      "pass_rate": 1.0,
+      "elapsed_seconds": 23.0921,
+      "average_seconds": 4.6184,
+      "model_calls": 5,
+      "prompt_tokens": 1093,
+      "output_tokens": 759,
+      "retries": 0,
+      "fallbacks": 5
+    }
+  ],
+  "results": [
+    {
+      "case_id": "filtered-sum",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 5.4231,
+      "model_calls": 1,
+      "prompt_tokens": 251,
+      "output_tokens": 177,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "北区销售额总和：1287分。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "销售记录为：北区137、南区512、北区246、东区88、北区329、南区190、北区158、东区77、北区417。计算北区销售额总和，只用一句中文回答，并使用不带千位分隔符的阿拉伯数字。",
+        "final_step": "explain",
+        "steps": [
+          {
+            "id": "aggregate",
+            "capability": "tool.records",
+            "instruction": "对已提取并筛选的记录执行确定性聚合",
+            "input": {
+              "records": [
+                {
+                  "category": "北区",
+                  "value": "137"
+                },
+                {
+                  "category": "南区",
+                  "value": "512"
+                },
+                {
+                  "category": "北区",
+                  "value": "246"
+                },
+                {
+                  "category": "东区",
+                  "value": "88"
+                },
+                {
+                  "category": "北区",
+                  "value": "329"
+                },
+                {
+                  "category": "南区",
+                  "value": "190"
+                },
+                {
+                  "category": "北区",
+                  "value": "158"
+                },
+                {
+                  "category": "东区",
+                  "value": "77"
+                },
+                {
+                  "category": "北区",
+                  "value": "417"
+                }
+              ],
+              "where": {
+                "category": "北区"
+              },
+              "operation": {
+                "op": "sum",
+                "field": "value"
+              }
+            },
+            "depends_on": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "capability": "tool.template",
+            "instruction": "把已验证的聚合结果填入答案",
+            "input": {
+              "template": "北区销售额总和：{aggregate}分。"
+            },
+            "depends_on": [
+              "aggregate"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "filtered-count",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 5.0519,
+      "model_calls": 1,
+      "prompt_tokens": 207,
+      "output_tokens": 169,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "逾期订单数量4。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "订单状态依次为：逾期、已支付、逾期、待处理、逾期、已支付、逾期。统计逾期订单数量，只用一句中文回答。",
+        "final_step": "explain",
+        "steps": [
+          {
+            "id": "aggregate",
+            "capability": "tool.records",
+            "instruction": "对已提取并筛选的记录执行确定性聚合",
+            "input": {
+              "records": [
+                {
+                  "status": "逾期"
+                },
+                {
+                  "status": "已支付"
+                },
+                {
+                  "status": "逾期"
+                },
+                {
+                  "status": "待处理"
+                },
+                {
+                  "status": "逾期"
+                },
+                {
+                  "status": "已支付"
+                },
+                {
+                  "status": "逾期"
+                }
+              ],
+              "where": {
+                "status": "逾期"
+              },
+              "operation": {
+                "op": "count"
+              }
+            },
+            "depends_on": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "capability": "tool.template",
+            "instruction": "把已验证的聚合结果填入答案",
+            "input": {
+              "template": "逾期订单数量{aggregate}。"
+            },
+            "depends_on": [
+              "aggregate"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "filtered-average",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 5.0996,
+      "model_calls": 1,
+      "prompt_tokens": 227,
+      "output_tokens": 168,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "A班平均分为89.25分。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "成绩记录为：A班83.5、B班72、A班91.2、A班87.8、B班88、A班94.5。计算A班平均分，只用一句中文回答并给出精确结果。",
+        "final_step": "explain",
+        "steps": [
+          {
+            "id": "aggregate",
+            "capability": "tool.records",
+            "instruction": "对已提取并筛选的记录执行确定性聚合",
+            "input": {
+              "records": [
+                {
+                  "class": "A班",
+                  "score": 83.5
+                },
+                {
+                  "class": "B班",
+                  "score": 72
+                },
+                {
+                  "class": "A班",
+                  "score": 91.2
+                },
+                {
+                  "class": "A班",
+                  "score": 87.8
+                },
+                {
+                  "class": "B班",
+                  "score": 88
+                },
+                {
+                  "class": "A班",
+                  "score": 94.5
+                }
+              ],
+              "where": {
+                "class": "A班"
+              },
+              "operation": {
+                "op": "average",
+                "field": "score"
+              }
+            },
+            "depends_on": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "capability": "tool.template",
+            "instruction": "把已验证的聚合结果填入答案",
+            "input": {
+              "template": "A班平均分为{aggregate}分。"
+            },
+            "depends_on": [
+              "aggregate"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "maximum-value",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 3.9873,
+      "model_calls": 1,
+      "prompt_tokens": 201,
+      "output_tokens": 131,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "最大库存数量为210。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "四个仓库的库存数量分别为120、75、210、160。找出最大库存数量，只用一句中文回答。",
+        "final_step": "explain",
+        "steps": [
+          {
+            "id": "aggregate",
+            "capability": "tool.records",
+            "instruction": "对已提取并筛选的记录执行确定性聚合",
+            "input": {
+              "records": [
+                {
+                  "value": "120"
+                },
+                {
+                  "value": "75"
+                },
+                {
+                  "value": "210"
+                },
+                {
+                  "value": "160"
+                }
+              ],
+              "where": {},
+              "operation": {
+                "op": "max",
+                "field": "value"
+              }
+            },
+            "depends_on": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "capability": "tool.template",
+            "instruction": "把已验证的聚合结果填入答案",
+            "input": {
+              "template": "最大库存数量为{aggregate}。"
+            },
+            "depends_on": [
+              "aggregate"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "minimum-value",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 3.5302,
+      "model_calls": 1,
+      "prompt_tokens": 207,
+      "output_tokens": 114,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "最低-5.2摄氏度。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "五次温度记录为-2.5、3.1、0、-5.2、1.7摄氏度。找出最低温度，只用一句中文回答。",
+        "final_step": "explain",
+        "steps": [
+          {
+            "id": "aggregate",
+            "capability": "tool.records",
+            "instruction": "对已提取并筛选的记录执行确定性聚合",
+            "input": {
+              "records": [
+                {
+                  "temperature": "-2.5"
+                },
+                {
+                  "temperature": "3.1"
+                },
+                {
+                  "temperature": "0"
+                },
+                {
+                  "temperature": "-5.2"
+                },
+                {
+                  "temperature": "1.7"
+                }
+              ],
+              "where": {},
+              "operation": {
+                "op": "min",
+                "field": "temperature"
+              }
+            },
+            "depends_on": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "capability": "tool.template",
+            "instruction": "把已验证的聚合结果填入答案",
+            "input": {
+              "template": "最低{aggregate}摄氏度。"
+            },
+            "depends_on": [
+              "aggregate"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

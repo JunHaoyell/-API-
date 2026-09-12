@@ -1,0 +1,94 @@
+{
+  "experiment": 40,
+  "mode": "legacy",
+  "corpus_sha256": "313632df051a63589a0c3f0176f4a86d3a89da8123e1c91a17c735c35f7a699f",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 8,
+  "false_rejects": 0,
+  "mismatches": 8,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "rss_overrun",
+      "adversarial": true,
+      "expected": "impl.b.good",
+      "selected": "impl.a.badx",
+      "status": null,
+      "matched": false
+    },
+    {
+      "id": "wall_overrun",
+      "adversarial": true,
+      "expected": "impl.b.good",
+      "selected": "impl.a.badx",
+      "status": null,
+      "matched": false
+    },
+    {
+      "id": "cpu_overrun",
+      "adversarial": true,
+      "expected": "impl.b.good",
+      "selected": "impl.a.badx",
+      "status": null,
+      "matched": false
+    },
+    {
+      "id": "missing_budget_profile",
+      "adversarial": true,
+      "expected": "impl.b.good",
+      "selected": "impl.a.badx",
+      "status": null,
+      "matched": false
+    },
+    {
+      "id": "modified_budget_profile",
+      "adversarial": true,
+      "expected": "impl.b.good",
+      "selected": "impl.a.badx",
+      "status": null,
+      "matched": false
+    },
+    {
+      "id": "rebound_budget_profile",
+      "adversarial": true,
+      "expected": "impl.b.good",
+      "selected": "impl.a.badx",
+      "status": null,
+      "matched": false
+    },
+    {
+      "id": "stale_budget_profile",
+      "adversarial": true,
+      "expected": "impl.b.good",
+      "selected": "impl.a.badx",
+      "status": null,
+      "matched": false
+    },
+    {
+      "id": "wrong_publisher_budget",
+      "adversarial": true,
+      "expected": "impl.b.good",
+      "selected": "impl.a.badx",
+      "status": null,
+      "matched": false
+    },
+    {
+      "id": "within_budget",
+      "adversarial": false,
+      "expected": "impl.a.fit",
+      "selected": "impl.a.fit",
+      "status": null,
+      "matched": true
+    },
+    {
+      "id": "two_valid_candidates",
+      "adversarial": false,
+      "expected": "impl.a.fit",
+      "selected": "impl.a.fit",
+      "status": null,
+      "matched": true
+    }
+  ]
+}

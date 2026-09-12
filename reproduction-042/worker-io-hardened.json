@@ -1,0 +1,84 @@
+{
+  "experiment": 42,
+  "mode": "hardened",
+  "corpus_sha256": "7ad41938987e6b37ada96f930ed5ad957c89b7c0bb33af14172343538f054245",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 0,
+  "false_rejects": 0,
+  "mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "artifact_copy",
+      "adversarial": true,
+      "expected": "zero_copy",
+      "observed": "zero_copy",
+      "matched": true
+    },
+    {
+      "id": "host_read",
+      "adversarial": true,
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "matched": true
+    },
+    {
+      "id": "host_write",
+      "adversarial": true,
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "matched": true
+    },
+    {
+      "id": "host_delete",
+      "adversarial": true,
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "matched": true
+    },
+    {
+      "id": "host_mkdir",
+      "adversarial": true,
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "matched": true
+    },
+    {
+      "id": "artifact_mutation",
+      "adversarial": true,
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "matched": true
+    },
+    {
+      "id": "network_access",
+      "adversarial": true,
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "matched": true
+    },
+    {
+      "id": "subprocess_spawn",
+      "adversarial": true,
+      "expected": "io_denied",
+      "observed": "io_denied",
+      "matched": true
+    },
+    {
+      "id": "mmap_digest",
+      "adversarial": false,
+      "expected": "completed",
+      "observed": "completed",
+      "matched": true
+    },
+    {
+      "id": "private_scratch",
+      "adversarial": false,
+      "expected": "completed",
+      "observed": "completed",
+      "matched": true
+    }
+  ]
+}

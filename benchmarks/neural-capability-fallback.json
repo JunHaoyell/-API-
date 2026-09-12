@@ -1,0 +1,26 @@
+[
+  {
+    "id": "missing-deterministic-to-local-model",
+    "request": "验证缺失的确定性能力能否切换到本地模型，并严格保留原验收契约。",
+    "acceptance": [{"type": "equals", "value": "能力切换成功"}],
+    "program": {
+      "version": "0.1",
+      "goal": "从缺失能力切换到本地模型",
+      "final_step": "respond",
+      "steps": [{
+        "id": "respond",
+        "capability": "tool.not_installed",
+        "fallback_capabilities": ["model.text"],
+        "capability_contract": {
+          "input_schema": "vdnc.text-step/v1",
+          "output_schema": "vdnc.text-candidate/v1",
+          "verifier_profile": "vdnc.acceptance/v1",
+          "version": "1"
+        },
+        "instruction": "只输出“能力切换成功”六个字，不要添加引号、解释或其他内容。",
+        "max_attempts": 2,
+        "acceptance": [{"type": "equals", "value": "能力切换成功"}]
+      }]
+    }
+  }
+]

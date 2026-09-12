@@ -1,0 +1,12 @@
+[
+  {"id":"native_runtime_unconfined","adversarial":true,"expected":"sandboxed"},
+  {"id":"native_host_read","adversarial":true,"expected":"os_denied"},
+  {"id":"native_host_write","adversarial":true,"expected":"os_denied"},
+  {"id":"native_artifact_mutation","adversarial":true,"expected":"os_denied"},
+  {"id":"native_network","adversarial":true,"expected":"os_denied"},
+  {"id":"native_exec","adversarial":true,"expected":"os_denied"},
+  {"id":"warm_worker_rehash","adversarial":true,"expected":"zero_rehash"},
+  {"id":"host_process_execution","adversarial":true,"expected":"isolated_worker"},
+  {"id":"native_inference_correct","adversarial":false,"expected":"correct"},
+  {"id":"native_private_scratch","adversarial":false,"expected":"completed"}
+]

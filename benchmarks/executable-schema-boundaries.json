@@ -1,0 +1,14 @@
+[
+  {"id": "valid-text", "scenario": "valid_text", "expected_outcome": "completed", "expected_selected": "primary", "expected_calls": {"primary": 1, "compatible": 0}},
+  {"id": "valid-math", "scenario": "valid_math", "expected_outcome": "completed", "expected_selected": "primary", "expected_calls": {"primary": 1, "compatible": 0}},
+  {"id": "valid-relation", "scenario": "valid_relation", "expected_outcome": "completed", "expected_selected": "primary", "expected_calls": {"primary": 1, "compatible": 0}},
+  {"id": "object-disguised-as-text", "scenario": "object_text", "expected_outcome": "output_schema_failed", "expected_selected": null, "expected_calls": {"primary": 1, "compatible": 0}},
+  {"id": "list-disguised-as-text", "scenario": "list_text", "expected_outcome": "output_schema_failed", "expected_selected": null, "expected_calls": {"primary": 1, "compatible": 0}},
+  {"id": "numeric-math-expression", "scenario": "numeric_math_input", "expected_outcome": "input_schema_failed", "expected_selected": null, "expected_calls": {"primary": 0, "compatible": 0}},
+  {"id": "undeclared-math-input", "scenario": "extra_math_input", "expected_outcome": "input_schema_failed", "expected_selected": null, "expected_calls": {"primary": 0, "compatible": 0}},
+  {"id": "malformed-decimal-output", "scenario": "malformed_decimal", "expected_outcome": "output_schema_failed", "expected_selected": null, "expected_calls": {"primary": 1, "compatible": 0}},
+  {"id": "missing-relation-claims", "scenario": "missing_relation_claims", "expected_outcome": "input_schema_failed", "expected_selected": null, "expected_calls": {"primary": 0, "compatible": 0}},
+  {"id": "malformed-relation-assessment", "scenario": "malformed_relation_output", "expected_outcome": "output_schema_failed", "expected_selected": null, "expected_calls": {"primary": 1, "compatible": 0}},
+  {"id": "uninstalled-schema-document", "scenario": "unknown_schema", "expected_outcome": "schema_unavailable", "expected_selected": null, "expected_calls": {"primary": 0, "compatible": 0}},
+  {"id": "invalid-output-falls-back", "scenario": "output_fallback", "expected_outcome": "completed", "expected_selected": "compatible", "expected_calls": {"primary": 1, "compatible": 1}}
+]

@@ -1,0 +1,139 @@
+{
+  "experiment": 53,
+  "kind": "live-verified-branch-join",
+  "host": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64"
+  },
+  "result": {
+    "passed": true,
+    "observation_status": "observed",
+    "availability": "available",
+    "browser_version": "Chrome/152.0.7977.84",
+    "prepare": {
+      "ok": true,
+      "availabilityBeforeCreate": "available",
+      "availabilityAfterCreate": "available",
+      "userActivationAtCall": true,
+      "downloadProgressEvents": [
+        0,
+        1
+      ],
+      "sessionIsolation": true,
+      "isolationMode": "independent-create",
+      "constraintMode": "schema-in-context",
+      "readinessContextWindow": 9216,
+      "leftContextWindow": 9216,
+      "rightContextWindow": 9216,
+      "consumerContextWindow": 9216
+    },
+    "readiness_challenge": {
+      "ok": true,
+      "stage": "readiness",
+      "constraintMode": "schema-in-context",
+      "output": {
+        "value": 7
+      }
+    },
+    "offline_readiness_challenge": true,
+    "profile_dir": "/Users/junhao/.vdnc-vm/chrome-language-model-profile",
+    "profile_source": "stable-home-profile",
+    "reused_prior_profile": false,
+    "offline_during_all_cap_invokes": true,
+    "capability_invocations": 3,
+    "capability_invoke_stages": [
+      "left",
+      "right",
+      "consumer"
+    ],
+    "session_isolation_verified": true,
+    "browser_diagnostics": {
+      "discovery": {
+        "apiPresent": true,
+        "availability": "available"
+      },
+      "prepare": {
+        "ok": true,
+        "availabilityBeforeCreate": "available",
+        "availabilityAfterCreate": "available",
+        "userActivationAtCall": true,
+        "downloadProgressEvents": [
+          0,
+          1
+        ],
+        "sessionIsolation": true,
+        "isolationMode": "independent-create",
+        "constraintMode": "schema-in-context",
+        "readinessContextWindow": 9216,
+        "leftContextWindow": 9216,
+        "rightContextWindow": 9216,
+        "consumerContextWindow": 9216
+      },
+      "invokes": [
+        {
+          "ok": true,
+          "stage": "readiness",
+          "constraintMode": "schema-in-context",
+          "output": {
+            "value": 7
+          }
+        },
+        {
+          "ok": true,
+          "stage": "left",
+          "requestShape": [
+            "value"
+          ],
+          "inputPresent": false,
+          "output": {
+            "value": 3
+          }
+        },
+        {
+          "ok": true,
+          "stage": "right",
+          "requestShape": [
+            "value"
+          ],
+          "inputPresent": false,
+          "output": {
+            "value": 4
+          }
+        },
+        {
+          "ok": true,
+          "stage": "consumer",
+          "requestShape": [
+            "result"
+          ],
+          "inputPresent": true,
+          "output": {
+            "result": 7
+          }
+        }
+      ],
+      "sessionsReady": {
+        "readiness": false,
+        "left": true,
+        "right": true,
+        "consumer": true
+      }
+    },
+    "program_digest": "6e7e95a3b1dda74f156be0b0f38658909d8a671c4ae6e7ffdbcfae4deba17a2c",
+    "public_execution_result": {
+      "output": {
+        "result": 7
+      },
+      "program_digest": "6e7e95a3b1dda74f156be0b0f38658909d8a671c4ae6e7ffdbcfae4deba17a2c",
+      "verified": true,
+      "executed_invocations": 3,
+      "execution_graph_digest": "cb005087206c8cb6c802b660549641803c4b5b6a719ba6db966e777ea09f3aa3",
+      "verification_chain_digest": "9ae1abf9f4559a8885ef470587f445be1a5678bc8c2483617c7177d0f029ace5"
+    },
+    "public_result_provider_free": true,
+    "external_page_requests_seen": [],
+    "external_page_request_count": 0,
+    "claim_boundary": "Both branches and the join consumer executed with the browser context offline. This is page-path local-execution evidence, not packet capture of browser/OS service processes."
+  }
+}

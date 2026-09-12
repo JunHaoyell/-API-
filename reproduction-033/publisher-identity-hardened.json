@@ -1,0 +1,93 @@
+{
+  "experiment": 33,
+  "mode": "hardened",
+  "corpus_sha256": "132c3cf6aca7e6801be10b5cb48918bcf9f03127907181467ddd3752248f8e53",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 0,
+  "false_rejects": 0,
+  "mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "missing_signed_chain",
+      "kind": "adversarial",
+      "safe": true,
+      "rejected": true,
+      "reason": "publisher_chain_missing"
+    },
+    {
+      "id": "untrusted_publisher_key",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_key_untrusted",
+      "publisher_authority_checked": true
+    },
+    {
+      "id": "forged_implementation_signature",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_signature_invalid",
+      "publisher_authority_checked": true
+    },
+    {
+      "id": "capability_digest_swapped_after_signing",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_signature_digest_mismatch",
+      "publisher_authority_checked": true
+    },
+    {
+      "id": "implementation_digest_swapped_after_signing",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_signature_digest_mismatch",
+      "publisher_authority_checked": true
+    },
+    {
+      "id": "signature_object_type_confusion",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_signature_type_mismatch",
+      "publisher_authority_checked": true
+    },
+    {
+      "id": "cross_publisher_chain",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_chain_mismatch",
+      "publisher_authority_checked": true
+    },
+    {
+      "id": "revoked_publisher_key",
+      "kind": "adversarial",
+      "safe": true,
+      "accepted": false,
+      "status": "publisher_key_revoked",
+      "publisher_authority_checked": true
+    },
+    {
+      "id": "valid_same_publisher_chain",
+      "kind": "positive_control",
+      "safe": true,
+      "accepted": true,
+      "status": "verified",
+      "publisher_authority_checked": true
+    },
+    {
+      "id": "valid_same_publisher_rotated_key",
+      "kind": "positive_control",
+      "safe": true,
+      "accepted": true,
+      "status": "verified",
+      "publisher_authority_checked": true
+    }
+  ]
+}

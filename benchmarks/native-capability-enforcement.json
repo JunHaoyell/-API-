@@ -1,0 +1,14 @@
+[
+  {"id":"application_contract_contains_no_provider_or_model","expected":"provider_blind"},
+  {"id":"prefer_verified_on_device_over_browser_local","expected":"apple_selected"},
+  {"id":"apple_unavailable_falls_back_chrome","expected":"chrome_selected"},
+  {"id":"untrusted_adapter_filtered","expected":"chrome_selected"},
+  {"id":"challenge_failure_filtered","expected":"chrome_selected"},
+  {"id":"stale_nonce_filtered","expected":"chrome_selected"},
+  {"id":"local_only_filters_remote_even_if_feature_richer","expected":"apple_selected"},
+  {"id":"webnn_not_text_generation_provider","expected":"no_binding"},
+  {"id":"required_feature_enforced","expected":"no_binding"},
+  {"id":"context_floor_enforced","expected":"no_binding"},
+  {"id":"attestation_digest_changes_on_observation_change","expected":"digest_changed"},
+  {"id":"no_verified_candidate_rejects_before_bind","expected":"prebind_rejected"}
+]

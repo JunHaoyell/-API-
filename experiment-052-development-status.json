@@ -1,0 +1,52 @@
+{
+  "experiment": 52,
+  "revision": "R2-execution-readiness-attestation",
+  "title": "Verification-Gated Neural Dataflow / Multi-Stage Capability Composition",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-12",
+  "deterministic_boundary": {
+    "legacy_adversarial_failures": "8/8",
+    "hardened_adversarial_failures": "0/8",
+    "positive_control_false_rejects": "0/2"
+  },
+  "enforcement": {
+    "passed": "21/21",
+    "canonical_program_digest": "c244cfb5afe3dcd8341e509654a41261b4bf2c4af500ae975a273484f185c40c"
+  },
+  "r2_changes": {
+    "execution_readiness_attestation": "a disposable independent LanguageModel session must pass an offline schema-constrained semantic challenge before leases enter the VM",
+    "independent_session_creation": "producer and consumer use independent LanguageModel.create() sessions",
+    "constraint_transport": "uses responseConstraint with schema included in model context",
+    "profile_persistence": "uses a persistent profile so candidate directory changes do not force reprovisioning",
+    "bytecode_change": false,
+    "verification_rule_change": false
+  },
+  "live_target_evidence": {
+    "completed_after_r2": true,
+    "os_family": "macos",
+    "machine": "arm64",
+    "browser": "Chrome/152.0.7977.84",
+    "availability": "available",
+    "offline_structured_readiness_challenge": true,
+    "readiness_output": {"value": 7},
+    "independent_capability_sessions": true,
+    "offline_during_all_cap_invokes": true,
+    "capability_invocations": 2,
+    "invoke_stages": ["producer", "consumer"],
+    "verified_output": {"result": 7},
+    "public_result_provider_free": true,
+    "external_page_requests": 0,
+    "external_ai_api_calls": 0,
+    "execution_graph_digest": "db96e8501cd21da5bc917bf9f0cb5f57cd39d1cdfd8ef8047732120b5a0d75d5",
+    "verification_chain_digest": "2f2b167898e951708aaabfdfc4fe2c1458e74f33ebbf02f7312d94fb29caddec",
+    "evidence_file": "reproduction-052/live-capability-dataflow.json"
+  },
+  "full_regression": {
+    "tests": 450,
+    "passed": 450,
+    "expected_skips": 1,
+    "skip_reason": "the dependency-missing ONNX Runtime branch is skipped when ONNX Runtime is installed",
+    "result": "OK"
+  },
+  "claim_boundary": "Frozen for taint-safe provider-blind two-stage neural bytecode execution against one real local Chrome platform executor. Browser-context offline evidence is not packet-level attestation, and this result does not establish empirical cross-OS portability."
+}

@@ -1,0 +1,226 @@
+{
+  "experiment": 26,
+  "corpus_sha256": "b5bde6727e293e8f8d53bec8eeb7153f2d4a44fdce74e0507d4ec3c58abde70d",
+  "total": 7,
+  "passed": 7,
+  "pre_loader_rejections": 5,
+  "loader_calls_in_pre_loader_rejections": 0,
+  "expected_artifact_loader_executions": 2,
+  "actual_artifact_loader_executions": 2,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "valid_verified_artifact_executes",
+      "expected_outcome": "completed",
+      "expected_loader_calls": 1,
+      "expected_verifier_calls": 1,
+      "expected_selected": "candidate",
+      "expected_output": "7",
+      "outcome": "completed",
+      "selected": "candidate",
+      "output": "7",
+      "loader_calls": 1,
+      "verifier_calls": 1,
+      "attempts": 1,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "verified",
+          "action": "complete",
+          "manifest_status": "verified",
+          "verifier_status": "verified",
+          "implementation_status": "verified",
+          "implementation_manifest_digest": "sha256:254583b3efaff966ae6bf7f5ef3c79c7755a58df518dd2c214c207d1059b2f7f",
+          "artifact_digests": [
+            "sha256:738036438992c31230f5430d0b9693b0c79d0c2d1d73ba2bc2642142bd0c3b6b"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "content_tamper_blocked",
+      "expected_outcome": "artifact_integrity_failed",
+      "expected_loader_calls": 0,
+      "expected_verifier_calls": 0,
+      "expected_selected": null,
+      "expected_output": null,
+      "outcome": "artifact_integrity_failed",
+      "selected": null,
+      "output": null,
+      "loader_calls": 0,
+      "verifier_calls": 0,
+      "attempts": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "artifact_integrity_failed",
+          "action": "stop",
+          "manifest_status": "verified",
+          "verifier_status": "verified",
+          "implementation_status": "artifact_integrity_failed",
+          "implementation_manifest_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "missing_artifact_blocked",
+      "expected_outcome": "artifact_unavailable",
+      "expected_loader_calls": 0,
+      "expected_verifier_calls": 0,
+      "expected_selected": null,
+      "expected_output": null,
+      "outcome": "artifact_unavailable",
+      "selected": null,
+      "output": null,
+      "loader_calls": 0,
+      "verifier_calls": 0,
+      "attempts": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "artifact_unavailable",
+          "action": "stop",
+          "manifest_status": "verified",
+          "verifier_status": "verified",
+          "implementation_status": "artifact_unavailable",
+          "implementation_manifest_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "implementation_manifest_substitution_blocked",
+      "expected_outcome": "implementation_manifest_mismatch",
+      "expected_loader_calls": 0,
+      "expected_verifier_calls": 0,
+      "expected_selected": null,
+      "expected_output": null,
+      "outcome": "implementation_manifest_mismatch",
+      "selected": null,
+      "output": null,
+      "loader_calls": 0,
+      "verifier_calls": 0,
+      "attempts": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "implementation_manifest_mismatch",
+          "action": "stop",
+          "manifest_status": "verified",
+          "verifier_status": "verified",
+          "implementation_status": "implementation_manifest_mismatch",
+          "implementation_manifest_digest": "sha256:7c4bc6420854a634cc7f4604541a5bd45588beb795d618633d01541159906cb7",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "loader_removed_blocked",
+      "expected_outcome": "artifact_loader_unavailable",
+      "expected_loader_calls": 0,
+      "expected_verifier_calls": 0,
+      "expected_selected": null,
+      "expected_output": null,
+      "outcome": "artifact_loader_unavailable",
+      "selected": null,
+      "output": null,
+      "loader_calls": 0,
+      "verifier_calls": 0,
+      "attempts": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "artifact_loader_unavailable",
+          "action": "stop",
+          "manifest_status": "verified",
+          "verifier_status": "verified",
+          "implementation_status": "artifact_loader_unavailable",
+          "implementation_manifest_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "missing_expected_implementation_manifest_blocked",
+      "expected_outcome": "implementation_manifest_required",
+      "expected_loader_calls": 0,
+      "expected_verifier_calls": 0,
+      "expected_selected": null,
+      "expected_output": null,
+      "outcome": "implementation_manifest_required",
+      "selected": null,
+      "output": null,
+      "loader_calls": 0,
+      "verifier_calls": 0,
+      "attempts": 0,
+      "routes": [
+        {
+          "capability": "candidate",
+          "outcome": "implementation_manifest_required",
+          "action": "stop",
+          "manifest_status": "verified",
+          "verifier_status": "verified",
+          "implementation_status": "implementation_manifest_required",
+          "implementation_manifest_digest": "sha256:3574f633e569690ae2a6e2cae972828f5e15b9d60484d65d1868e459954d1a5e",
+          "artifact_digests": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "corrupt_primary_falls_back_to_verified_alternate",
+      "expected_outcome": "completed",
+      "expected_loader_calls": 1,
+      "expected_verifier_calls": 1,
+      "expected_selected": "alternate",
+      "expected_output": "2",
+      "outcome": "completed",
+      "selected": "alternate",
+      "output": "2",
+      "loader_calls": 1,
+      "verifier_calls": 1,
+      "attempts": 1,
+      "routes": [
+        {
+          "capability": "primary",
+          "outcome": "artifact_integrity_failed",
+          "action": "fallback",
+          "manifest_status": "verified",
+          "verifier_status": "verified",
+          "implementation_status": "artifact_integrity_failed",
+          "implementation_manifest_digest": "sha256:c8d7a7600c4f51e08c696a63531e384453f7532bff1890b4d12d7e8b5ff11b66",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        },
+        {
+          "capability": "alternate",
+          "outcome": "verified",
+          "action": "complete",
+          "manifest_status": "verified",
+          "verifier_status": "verified",
+          "implementation_status": "verified",
+          "implementation_manifest_digest": "sha256:4b7967a648807e9ebd9e068a1f9238d02d2d59b16d98d7a54687bd8c2da4e237",
+          "artifact_digests": [
+            "sha256:72930fd4b7f7cfb823dff9f95c867796335e13e4eea1f71f16cbf405fb5af891"
+          ]
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

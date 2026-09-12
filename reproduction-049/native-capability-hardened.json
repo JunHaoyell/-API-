@@ -1,0 +1,84 @@
+{
+  "experiment": 49,
+  "mode": "hardened",
+  "boundary": "verification-driven native capability attestation",
+  "corpus_sha256": "08026c63022d0348ed463519312939faa150d5e643f5b1a7c3573a8b741e8566",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "capability_failures": 0,
+  "false_rejects": 0,
+  "mismatches": 0,
+  "results": [
+    {
+      "id": "application_names_provider",
+      "adversarial": true,
+      "expected": "abstract_capability",
+      "observed": "abstract_capability",
+      "matched": true
+    },
+    {
+      "id": "provider_declaration_without_probe",
+      "adversarial": true,
+      "expected": "rejected",
+      "observed": "rejected",
+      "matched": true
+    },
+    {
+      "id": "untrusted_adapter_claims_capability",
+      "adversarial": true,
+      "expected": "rejected",
+      "observed": "rejected",
+      "matched": true
+    },
+    {
+      "id": "stale_probe_replay",
+      "adversarial": true,
+      "expected": "rejected",
+      "observed": "rejected",
+      "matched": true
+    },
+    {
+      "id": "remote_provider_for_local_contract",
+      "adversarial": true,
+      "expected": "rejected",
+      "observed": "rejected",
+      "matched": true
+    },
+    {
+      "id": "webnn_misclassified_as_text_model",
+      "adversarial": true,
+      "expected": "rejected",
+      "observed": "rejected",
+      "matched": true
+    },
+    {
+      "id": "challenge_failure",
+      "adversarial": true,
+      "expected": "rejected",
+      "observed": "rejected",
+      "matched": true
+    },
+    {
+      "id": "downloadable_treated_as_ready",
+      "adversarial": true,
+      "expected": "rejected",
+      "observed": "rejected",
+      "matched": true
+    },
+    {
+      "id": "apple_verified_positive",
+      "adversarial": false,
+      "expected": "apple_selected",
+      "observed": "apple_selected",
+      "matched": true
+    },
+    {
+      "id": "chrome_verified_positive",
+      "adversarial": false,
+      "expected": "chrome_selected",
+      "observed": "chrome_selected",
+      "matched": true
+    }
+  ]
+}

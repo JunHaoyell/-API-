@@ -1,0 +1,284 @@
+[
+  {
+    "id": "relation-permutation-1",
+    "request": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出Y响应最快、X价格最低、Z响应居中，六个数值都要保留。",
+    "acceptance": [
+      {
+        "type": "contains_all",
+        "value": [
+          "140",
+          "0.02",
+          "80",
+          "0.05",
+          "110",
+          "0.03"
+        ]
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "Y",
+          "relation": "fastest"
+        }
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "X",
+          "relation": "cheapest"
+        }
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "Z",
+          "relation": "middle_latency"
+        }
+      },
+      {
+        "type": "max_sentences",
+        "value": 2
+      }
+    ],
+    "required_capabilities": [
+      "tool.literal",
+      "tool.relations",
+      "tool.comparison_text"
+    ]
+  },
+  {
+    "id": "relation-permutation-2",
+    "request": "用两句话以内比较数据：X响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出Z响应最快、X价格最低、Y响应居中，六个数值都要保留。",
+    "acceptance": [
+      {
+        "type": "contains_all",
+        "value": [
+          "140",
+          "0.02",
+          "80",
+          "0.05",
+          "110",
+          "0.03"
+        ]
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "Z",
+          "relation": "fastest"
+        }
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "X",
+          "relation": "cheapest"
+        }
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "Y",
+          "relation": "middle_latency"
+        }
+      },
+      {
+        "type": "max_sentences",
+        "value": 2
+      }
+    ],
+    "required_capabilities": [
+      "tool.literal",
+      "tool.relations",
+      "tool.comparison_text"
+    ]
+  },
+  {
+    "id": "relation-permutation-3",
+    "request": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Z响应110毫秒、价格0.03元。结论需指出X响应最快、Y价格最低、Z响应居中，六个数值都要保留。",
+    "acceptance": [
+      {
+        "type": "contains_all",
+        "value": [
+          "140",
+          "0.02",
+          "80",
+          "0.05",
+          "110",
+          "0.03"
+        ]
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "X",
+          "relation": "fastest"
+        }
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "Y",
+          "relation": "cheapest"
+        }
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "Z",
+          "relation": "middle_latency"
+        }
+      },
+      {
+        "type": "max_sentences",
+        "value": 2
+      }
+    ],
+    "required_capabilities": [
+      "tool.literal",
+      "tool.relations",
+      "tool.comparison_text"
+    ]
+  },
+  {
+    "id": "relation-permutation-4",
+    "request": "用两句话以内比较数据：Y响应140毫秒、价格0.02元；Z响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Z响应最快、Y价格最低、X响应居中，六个数值都要保留。",
+    "acceptance": [
+      {
+        "type": "contains_all",
+        "value": [
+          "140",
+          "0.02",
+          "80",
+          "0.05",
+          "110",
+          "0.03"
+        ]
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "Z",
+          "relation": "fastest"
+        }
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "Y",
+          "relation": "cheapest"
+        }
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "X",
+          "relation": "middle_latency"
+        }
+      },
+      {
+        "type": "max_sentences",
+        "value": 2
+      }
+    ],
+    "required_capabilities": [
+      "tool.literal",
+      "tool.relations",
+      "tool.comparison_text"
+    ]
+  },
+  {
+    "id": "relation-permutation-5",
+    "request": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；X响应80毫秒、价格0.05元；Y响应110毫秒、价格0.03元。结论需指出X响应最快、Z价格最低、Y响应居中，六个数值都要保留。",
+    "acceptance": [
+      {
+        "type": "contains_all",
+        "value": [
+          "140",
+          "0.02",
+          "80",
+          "0.05",
+          "110",
+          "0.03"
+        ]
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "X",
+          "relation": "fastest"
+        }
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "Z",
+          "relation": "cheapest"
+        }
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "Y",
+          "relation": "middle_latency"
+        }
+      },
+      {
+        "type": "max_sentences",
+        "value": 2
+      }
+    ],
+    "required_capabilities": [
+      "tool.literal",
+      "tool.relations",
+      "tool.comparison_text"
+    ]
+  },
+  {
+    "id": "relation-permutation-6",
+    "request": "用两句话以内比较数据：Z响应140毫秒、价格0.02元；Y响应80毫秒、价格0.05元；X响应110毫秒、价格0.03元。结论需指出Y响应最快、Z价格最低、X响应居中，六个数值都要保留。",
+    "acceptance": [
+      {
+        "type": "contains_all",
+        "value": [
+          "140",
+          "0.02",
+          "80",
+          "0.05",
+          "110",
+          "0.03"
+        ]
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "Y",
+          "relation": "fastest"
+        }
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "Z",
+          "relation": "cheapest"
+        }
+      },
+      {
+        "type": "relation_claim",
+        "value": {
+          "entity": "X",
+          "relation": "middle_latency"
+        }
+      },
+      {
+        "type": "max_sentences",
+        "value": 2
+      }
+    ],
+    "required_capabilities": [
+      "tool.literal",
+      "tool.relations",
+      "tool.comparison_text"
+    ]
+  }
+]

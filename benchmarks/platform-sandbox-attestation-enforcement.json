@@ -1,0 +1,50 @@
+[
+  {
+    "id": "full_vm_native_attested",
+    "expected": "completed"
+  },
+  {
+    "id": "native_read_denied",
+    "expected": "os_denied"
+  },
+  {
+    "id": "native_write_denied",
+    "expected": "os_denied"
+  },
+  {
+    "id": "native_network_denied",
+    "expected": "os_denied"
+  },
+  {
+    "id": "native_artifact_mutation_denied",
+    "expected": "os_denied"
+  },
+  {
+    "id": "native_exec_denied",
+    "expected": "os_denied"
+  },
+  {
+    "id": "native_scratch_allowed",
+    "expected": "completed"
+  },
+  {
+    "id": "warm_host_attestation_hit",
+    "expected": "attestation_hit"
+  },
+  {
+    "id": "worker_rehash_elided",
+    "expected": "zero_rehash"
+  },
+  {
+    "id": "forged_mac_forces_rehash",
+    "expected": "rehashed"
+  },
+  {
+    "id": "tampered_content_denied",
+    "expected": "integrity_denied"
+  },
+  {
+    "id": "host_survives_os_denial",
+    "expected": "host_survived"
+  }
+]

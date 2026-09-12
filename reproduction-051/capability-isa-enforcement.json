@@ -1,0 +1,95 @@
+{
+  "experiment": 51,
+  "boundary": "capability ISA + injected portable lease + mandatory verification before return",
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "program_digest": "ca71462428a3a4e208ba57bbe7951968d85f56271f1fafdc6f4697b8d3fedd5c",
+  "api_calls": 0,
+  "results": [
+    {
+      "name": "same_bytecode_executes_across_three_internal_providers",
+      "passed": true
+    },
+    {
+      "name": "program_digest_provider_independent",
+      "passed": true
+    },
+    {
+      "name": "provider_replacement_requires_no_bytecode_change",
+      "passed": true
+    },
+    {
+      "name": "public_execution_result_provider_blind",
+      "passed": true
+    },
+    {
+      "name": "vendor_opcode_rejected",
+      "passed": true
+    },
+    {
+      "name": "network_opcode_rejected",
+      "passed": true
+    },
+    {
+      "name": "provider_metadata_rejected",
+      "passed": true
+    },
+    {
+      "name": "embedded_opaque_handle_rejected",
+      "passed": true
+    },
+    {
+      "name": "invoke_without_bind_rejected",
+      "passed": true
+    },
+    {
+      "name": "return_unverified_value_rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown_slot_rejected",
+      "passed": true
+    },
+    {
+      "name": "register_redefinition_rejected",
+      "passed": true
+    },
+    {
+      "name": "instruction_budget_enforced",
+      "passed": true
+    },
+    {
+      "name": "contract_mismatch_rejected_preinvoke",
+      "passed": true
+    },
+    {
+      "name": "semantic_profile_mismatch_rejected_preinvoke",
+      "passed": true
+    },
+    {
+      "name": "capability_mismatch_rejected_preinvoke",
+      "passed": true
+    },
+    {
+      "name": "semantic_output_failure_blocks_return",
+      "passed": true
+    },
+    {
+      "name": "user_payload_may_contain_provider_like_words",
+      "passed": true
+    },
+    {
+      "name": "slot_provider_identity_rejected",
+      "passed": true
+    },
+    {
+      "name": "missing_return_rejected",
+      "passed": true
+    },
+    {
+      "name": "static_rejection_has_zero_capability_invocations",
+      "passed": true
+    }
+  ]
+}

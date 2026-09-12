@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vdnc-vm"
+version = "0.1.0"
+description = "Verification-Driven Neural Capability VM prototype"
+requires-python = ">=3.11"
+dependencies = ["cryptography>=42", "certifi>=2024.2.2"]
+
+[project.scripts]
+vdnc = "vdnc_vm.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vdnc_vm*"]
+
+
+[project.optional-dependencies]
+transformer = ["torch>=2.2", "safetensors>=0.4"]
+resource-measurement = ["psutil>=5.9"]
+isolated-workers = ["psutil>=5.9"]

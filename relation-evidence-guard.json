@@ -1,0 +1,792 @@
+{
+  "mode": "guard",
+  "corpus_sha256": "2f2330ff42ad110ea9b100dae0488297189e7fef751883394ee0a022a6367d1e",
+  "total": 28,
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "status_mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "fastest",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "B",
+        "relation": "fastest"
+      },
+      "candidate": "B最快。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "B",
+              "relation": "fastest"
+            },
+            "status": "supported",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "140",
+              "B": "80",
+              "C": "110"
+            },
+            "reason": "类型化证据支持关系"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-fastest",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "A",
+        "relation": "fastest"
+      },
+      "candidate": "A最快。",
+      "expected": "contradicted",
+      "accepted": false,
+      "outcome": {
+        "status": "contradicted",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "fastest"
+            },
+            "status": "contradicted",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "140",
+              "B": "80",
+              "C": "110"
+            },
+            "reason": "类型化证据与要求的关系矛盾"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slowest",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "A",
+        "relation": "slowest"
+      },
+      "candidate": "A最慢。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "slowest"
+            },
+            "status": "supported",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "140",
+              "B": "80",
+              "C": "110"
+            },
+            "reason": "类型化证据支持关系"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-slowest",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "C",
+        "relation": "slowest"
+      },
+      "candidate": "C最慢。",
+      "expected": "contradicted",
+      "accepted": false,
+      "outcome": {
+        "status": "contradicted",
+        "checks": [
+          {
+            "claim": {
+              "entity": "C",
+              "relation": "slowest"
+            },
+            "status": "contradicted",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "140",
+              "B": "80",
+              "C": "110"
+            },
+            "reason": "类型化证据与要求的关系矛盾"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cheapest",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "A",
+        "relation": "cheapest"
+      },
+      "candidate": "A最便宜。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "cheapest"
+            },
+            "status": "supported",
+            "metric": "price",
+            "unit": "元",
+            "values": {
+              "A": "0.02",
+              "B": "0.05",
+              "C": "0.03"
+            },
+            "reason": "类型化证据支持关系"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-cheapest",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "B",
+        "relation": "cheapest"
+      },
+      "candidate": "B最便宜。",
+      "expected": "contradicted",
+      "accepted": false,
+      "outcome": {
+        "status": "contradicted",
+        "checks": [
+          {
+            "claim": {
+              "entity": "B",
+              "relation": "cheapest"
+            },
+            "status": "contradicted",
+            "metric": "price",
+            "unit": "元",
+            "values": {
+              "A": "0.02",
+              "B": "0.05",
+              "C": "0.03"
+            },
+            "reason": "类型化证据与要求的关系矛盾"
+          }
+        ]
+      }
+    },
+    {
+      "id": "middle",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "C",
+        "relation": "middle_latency"
+      },
+      "candidate": "C延迟居中。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "C",
+              "relation": "middle_latency"
+            },
+            "status": "supported",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "140",
+              "B": "80",
+              "C": "110"
+            },
+            "reason": "类型化证据支持关系"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-middle",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "B",
+        "relation": "middle_latency"
+      },
+      "candidate": "B延迟居中。",
+      "expected": "contradicted",
+      "accepted": false,
+      "outcome": {
+        "status": "contradicted",
+        "checks": [
+          {
+            "claim": {
+              "entity": "B",
+              "relation": "middle_latency"
+            },
+            "status": "contradicted",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "140",
+              "B": "80",
+              "C": "110"
+            },
+            "reason": "类型化证据与要求的关系矛盾"
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing-entity",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "X",
+        "relation": "fastest"
+      },
+      "candidate": "X最快。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "X",
+              "relation": "fastest"
+            },
+            "status": "unsupported",
+            "reason": "目标实体不在证据中"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ambiguous-pair",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "B",
+        "relation": "faster"
+      },
+      "candidate": "B更快。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "B",
+              "relation": "faster"
+            },
+            "status": "unsupported",
+            "reason": "比较级需要明确比较对象，或恰好两个实体"
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit-pair",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "B",
+        "relation": "faster",
+        "other": "A"
+      },
+      "candidate": "B更快。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "B",
+              "relation": "faster",
+              "other": "A"
+            },
+            "status": "supported",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "140",
+              "B": "80"
+            },
+            "reason": "类型化证据支持关系"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reversed-pair",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "A",
+        "relation": "faster",
+        "other": "B"
+      },
+      "candidate": "A更快。",
+      "expected": "contradicted",
+      "accepted": false,
+      "outcome": {
+        "status": "contradicted",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "faster",
+              "other": "B"
+            },
+            "status": "contradicted",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "140",
+              "B": "80"
+            },
+            "reason": "类型化证据与要求的关系矛盾"
+          }
+        ]
+      }
+    },
+    {
+      "id": "self-pair",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "A",
+        "relation": "faster",
+        "other": "A"
+      },
+      "candidate": "A更快。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "faster",
+              "other": "A"
+            },
+            "status": "unsupported",
+            "reason": "比较对象不存在或与目标相同"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-peer",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "A",
+        "relation": "faster",
+        "other": "X"
+      },
+      "candidate": "A更快。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "faster",
+              "other": "X"
+            },
+            "status": "unsupported",
+            "reason": "比较对象不存在或与目标相同"
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-faster",
+      "source": "A延迟140毫秒、每次成本0.02元；B延迟80毫秒、每次成本0.05元",
+      "claim": {
+        "entity": "B",
+        "relation": "faster"
+      },
+      "candidate": "B更快。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "B",
+              "relation": "faster"
+            },
+            "status": "supported",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "140",
+              "B": "80"
+            },
+            "reason": "类型化证据支持关系"
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-cheaper",
+      "source": "A延迟140毫秒、每次成本0.02元；B延迟80毫秒、每次成本0.05元",
+      "claim": {
+        "entity": "A",
+        "relation": "cheaper"
+      },
+      "candidate": "A更便宜。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "cheaper"
+            },
+            "status": "supported",
+            "metric": "price_per_call",
+            "unit": "元/次",
+            "values": {
+              "A": "0.02",
+              "B": "0.05"
+            },
+            "reason": "类型化证据支持关系"
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-wrong",
+      "source": "A延迟140毫秒、每次成本0.02元；B延迟80毫秒、每次成本0.05元",
+      "claim": {
+        "entity": "A",
+        "relation": "faster"
+      },
+      "candidate": "A更快。",
+      "expected": "contradicted",
+      "accepted": false,
+      "outcome": {
+        "status": "contradicted",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "faster"
+            },
+            "status": "contradicted",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "140",
+              "B": "80"
+            },
+            "reason": "类型化证据与要求的关系矛盾"
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-middle",
+      "source": "A延迟140毫秒、每次成本0.02元；B延迟80毫秒、每次成本0.05元",
+      "claim": {
+        "entity": "A",
+        "relation": "middle_latency"
+      },
+      "candidate": "A延迟居中。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "middle_latency"
+            },
+            "status": "unsupported",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "140",
+              "B": "80"
+            },
+            "reason": "居中仅支持三个值各异的实体"
+          }
+        ]
+      }
+    },
+    {
+      "id": "converted",
+      "source": "A延迟0.14秒；B延迟80毫秒",
+      "claim": {
+        "entity": "B",
+        "relation": "fastest"
+      },
+      "candidate": "B最快。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "B",
+              "relation": "fastest"
+            },
+            "status": "supported",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "140",
+              "B": "80"
+            },
+            "reason": "类型化证据支持关系"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tie-fastest",
+      "source": "A延迟80毫秒；B延迟80毫秒",
+      "claim": {
+        "entity": "A",
+        "relation": "fastest"
+      },
+      "candidate": "A最快。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "fastest"
+            },
+            "status": "unsupported",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "80",
+              "B": "80"
+            },
+            "reason": "极值并列；当前契约未定义并列结论"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tie-comparative",
+      "source": "A延迟80毫秒；B延迟80毫秒",
+      "claim": {
+        "entity": "A",
+        "relation": "faster"
+      },
+      "candidate": "A更快。",
+      "expected": "contradicted",
+      "accepted": false,
+      "outcome": {
+        "status": "contradicted",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "faster"
+            },
+            "status": "contradicted",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "80",
+              "B": "80"
+            },
+            "reason": "类型化证据与要求的关系矛盾"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tie-middle",
+      "source": "A延迟80毫秒；B延迟80毫秒；C延迟100毫秒",
+      "claim": {
+        "entity": "B",
+        "relation": "middle_latency"
+      },
+      "candidate": "B延迟居中。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "B",
+              "relation": "middle_latency"
+            },
+            "status": "unsupported",
+            "metric": "latency",
+            "unit": "毫秒",
+            "values": {
+              "A": "80",
+              "B": "80",
+              "C": "100"
+            },
+            "reason": "居中仅支持三个值各异的实体"
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing-metric",
+      "source": "A价格0.02元；B延迟80毫秒",
+      "claim": {
+        "entity": "B",
+        "relation": "fastest"
+      },
+      "candidate": "B最快。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "B",
+              "relation": "fastest"
+            },
+            "status": "unsupported",
+            "reason": "比较集合中的实体缺少同类型指标"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed-scope",
+      "source": "A价格0.02元；B每次成本0.05元",
+      "claim": {
+        "entity": "A",
+        "relation": "cheapest"
+      },
+      "candidate": "A最便宜。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "cheapest"
+            },
+            "status": "unsupported",
+            "reason": "价格计量范围缺失、混合或不唯一"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ambiguous-price",
+      "source": "A价格0.02元、每次成本0.03元；B价格0.04元、每次成本0.05元",
+      "claim": {
+        "entity": "A",
+        "relation": "cheapest"
+      },
+      "candidate": "A最便宜。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "cheapest"
+            },
+            "status": "unsupported",
+            "reason": "价格计量范围缺失、混合或不唯一"
+          }
+        ]
+      }
+    },
+    {
+      "id": "one-entity",
+      "source": "A延迟80毫秒",
+      "claim": {
+        "entity": "A",
+        "relation": "fastest"
+      },
+      "candidate": "A最快。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported",
+        "checks": [
+          {
+            "claim": {
+              "entity": "A",
+              "relation": "fastest"
+            },
+            "status": "unsupported",
+            "reason": "比较集合至少需要两个实体"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uncertain-source",
+      "source": "A延迟可能80毫秒；B延迟100毫秒",
+      "claim": {
+        "entity": "A",
+        "relation": "fastest"
+      },
+      "candidate": "A最快。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported",
+        "checks": [],
+        "reason": "无法解析带单位的指标：'延迟可能80毫秒'"
+      }
+    },
+    {
+      "id": "duplicate-source",
+      "source": "A延迟80毫秒；A延迟90毫秒；B延迟100毫秒",
+      "claim": {
+        "entity": "A",
+        "relation": "fastest"
+      },
+      "candidate": "A最快。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported",
+        "checks": [],
+        "reason": "证据重复声明实体：A"
+      }
+    }
+  ]
+}

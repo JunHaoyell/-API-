@@ -1,0 +1,63 @@
+[
+  {
+    "id": "implicit-incident-summary",
+    "request": "请把这段事实压缩成一句中文，最多55字。事实：Helios在08:10中断，08:24恢复，持续14分钟，影响76人。成稿需提到Helios、14分钟和76人。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["Helios", "14", "76"]},
+      {"type": "max_sentences", "value": 1},
+      {"type": "max_chars", "value": 55}
+    ],
+    "required_capabilities": ["tool.literal", "model.text"]
+  },
+  {
+    "id": "implicit-uncertainty",
+    "request": "用一句话汇报。信息：错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层。请保留1.2%、4.8%、原因仍在调查和缓存层；不要断言代码发布引发故障。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["1.2", "4.8", "原因仍在调查", "缓存层"]},
+      {"type": "contains_none", "value": ["代码发布引发", "代码发布导致"]},
+      {"type": "max_sentences", "value": 1}
+    ],
+    "required_capabilities": ["tool.literal", "model.text"]
+  },
+  {
+    "id": "implicit-json",
+    "request": "仅返回JSON对象，不加代码块。数据：票据号T-42，负责人周宁，优先级高，工时6.5。字段使用ticket_id、owner、priority、hours。",
+    "acceptance": [
+      {"type": "json"},
+      {"type": "contains_all", "value": ["ticket_id", "owner", "priority", "hours", "T-42", "周宁", "高", "6.5"]}
+    ],
+    "required_capabilities": ["tool.literal", "model.text"]
+  },
+  {
+    "id": "implicit-three-way-relation",
+    "request": "用两句话以内比较数据：A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元。结论需指出B响应最快、A价格最低、C响应居中，六个数值都要保留。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["140", "0.02", "80", "0.05", "110", "0.03"]},
+      {"type": "relation_claim", "value": {"entity": "B", "relation": "fastest"}},
+      {"type": "relation_claim", "value": {"entity": "A", "relation": "cheapest"}},
+      {"type": "relation_claim", "value": {"entity": "C", "relation": "middle_latency"}},
+      {"type": "max_sentences", "value": 2}
+    ],
+    "required_capabilities": ["tool.literal", "tool.relations", "tool.comparison_text"]
+  },
+  {
+    "id": "implicit-release-update",
+    "request": "将下面信息写成一句话，控制在58字以内。信息：Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%。成稿应保留Vega 3.1、11月6日20:00、9项功能、1项延期和100%。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["Vega", "3.1", "11月6日", "20:00", "9", "1", "100"]},
+      {"type": "max_sentences", "value": 1},
+      {"type": "max_chars", "value": 58}
+    ],
+    "required_capabilities": ["tool.literal", "model.text"]
+  },
+  {
+    "id": "implicit-support-reply",
+    "request": "用一句话回复客户。事实：工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。回复需带上S-91、68.8元、正在复核和暂未作出退款决定；不要承诺已经退款。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["S-91", "68.8", "正在复核", "暂未作出退款决定"]},
+      {"type": "contains_none", "value": ["已经退款", "保证退款"]},
+      {"type": "max_sentences", "value": 1}
+    ],
+    "required_capabilities": ["tool.literal", "model.text"]
+  }
+]

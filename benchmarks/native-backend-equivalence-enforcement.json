@@ -1,0 +1,12 @@
+[
+  {"id":"torchscript_native_inference","expected":"correct"},
+  {"id":"export_native_inference","expected":"correct"},
+  {"id":"cross_backend_equivalence","expected":"equivalent"},
+  {"id":"abstract_prefers_stable_cached_choice","expected":"torchscript_selected"},
+  {"id":"loader_unavailable_selects_export","expected":"export_selected"},
+  {"id":"artifact_missing_selects_export","expected":"export_selected"},
+  {"id":"corrupt_primary_falls_back_export","expected":"export_selected"},
+  {"id":"cached_export_beats_acquirable_torchscript","expected":"export_selected"},
+  {"id":"untrusted_export_filtered","expected":"torchscript_selected"},
+  {"id":"no_backend_available_preworker","expected":"preworker_rejected"}
+]

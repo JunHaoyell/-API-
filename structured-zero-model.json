@@ -1,0 +1,749 @@
+{
+  "summary": [
+    {
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "passed": 8,
+      "total": 8,
+      "pass_rate": 1.0,
+      "elapsed_seconds": 0.002,
+      "average_seconds": 0.0003,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 8,
+      "zero_model_tasks": 8
+    }
+  ],
+  "startup": [
+    {
+      "model": "gemma3:4b",
+      "elapsed_seconds": 0.0,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "skipped": true
+    }
+  ],
+  "results": [
+    {
+      "case_id": "heldout-filtered-decimal-sum",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0013,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "线上总和为20.25。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "渠道收入记录为：线上12.5、门店8.75、线上4.25、代理100、线上3.5。计算线上渠道收入总和，只用一句中文回答。",
+        "final_step": "explain",
+        "steps": [
+          {
+            "id": "aggregate",
+            "capability": "tool.records",
+            "instruction": "对已提取并筛选的记录执行确定性聚合",
+            "input": {
+              "records": [
+                {
+                  "category": "线上",
+                  "value": "12.5"
+                },
+                {
+                  "category": "门店",
+                  "value": "8.75"
+                },
+                {
+                  "category": "线上",
+                  "value": "4.25"
+                },
+                {
+                  "category": "代理",
+                  "value": "100"
+                },
+                {
+                  "category": "线上",
+                  "value": "3.5"
+                }
+              ],
+              "where": {
+                "category": "线上"
+              },
+              "operation": {
+                "op": "sum",
+                "field": "value"
+              }
+            },
+            "depends_on": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "capability": "tool.template",
+            "instruction": "把已验证的聚合结果填入答案",
+            "input": {
+              "template": "线上总和为{aggregate}。"
+            },
+            "depends_on": [
+              "aggregate"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "heldout-filtered-count",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0001,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "返工数量为3。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "质检结果依次为：合格、返工、合格、报废、返工、合格、返工、合格。统计返工项目数量，只用一句中文回答。",
+        "final_step": "explain",
+        "steps": [
+          {
+            "id": "aggregate",
+            "capability": "tool.records",
+            "instruction": "对已提取并筛选的记录执行确定性聚合",
+            "input": {
+              "records": [
+                {
+                  "category": "合格"
+                },
+                {
+                  "category": "返工"
+                },
+                {
+                  "category": "合格"
+                },
+                {
+                  "category": "报废"
+                },
+                {
+                  "category": "返工"
+                },
+                {
+                  "category": "合格"
+                },
+                {
+                  "category": "返工"
+                },
+                {
+                  "category": "合格"
+                }
+              ],
+              "where": {
+                "category": "返工"
+              },
+              "operation": {
+                "op": "count"
+              }
+            },
+            "depends_on": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "capability": "tool.template",
+            "instruction": "把已验证的聚合结果填入答案",
+            "input": {
+              "template": "返工数量为{aggregate}。"
+            },
+            "depends_on": [
+              "aggregate"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "heldout-filtered-average",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0001,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "网页平均值为100。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "响应时间记录为：网页120、移动端85、网页100、移动端95、网页80。计算网页的平均响应时间，只用一句中文回答。",
+        "final_step": "explain",
+        "steps": [
+          {
+            "id": "aggregate",
+            "capability": "tool.records",
+            "instruction": "对已提取并筛选的记录执行确定性聚合",
+            "input": {
+              "records": [
+                {
+                  "category": "网页",
+                  "value": "120"
+                },
+                {
+                  "category": "移动端",
+                  "value": "85"
+                },
+                {
+                  "category": "网页",
+                  "value": "100"
+                },
+                {
+                  "category": "移动端",
+                  "value": "95"
+                },
+                {
+                  "category": "网页",
+                  "value": "80"
+                }
+              ],
+              "where": {
+                "category": "网页"
+              },
+              "operation": {
+                "op": "average",
+                "field": "value"
+              }
+            },
+            "depends_on": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "capability": "tool.template",
+            "instruction": "把已验证的聚合结果填入答案",
+            "input": {
+              "template": "网页平均值为{aggregate}。"
+            },
+            "depends_on": [
+              "aggregate"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "heldout-unfiltered-decimal-maximum",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0001,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "最大值为9.8。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "五次测量值分别为1.25、9.8、4.75、9.79、3.6。找出最大测量值，只用一句中文回答。",
+        "final_step": "explain",
+        "steps": [
+          {
+            "id": "aggregate",
+            "capability": "tool.records",
+            "instruction": "对已提取并筛选的记录执行确定性聚合",
+            "input": {
+              "records": [
+                {
+                  "value": "1.25"
+                },
+                {
+                  "value": "9.8"
+                },
+                {
+                  "value": "4.75"
+                },
+                {
+                  "value": "9.79"
+                },
+                {
+                  "value": "3.6"
+                }
+              ],
+              "where": {},
+              "operation": {
+                "op": "max",
+                "field": "value"
+              }
+            },
+            "depends_on": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "capability": "tool.template",
+            "instruction": "把已验证的聚合结果填入答案",
+            "input": {
+              "template": "最大值为{aggregate}。"
+            },
+            "depends_on": [
+              "aggregate"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "heldout-unfiltered-negative-minimum",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0001,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "最低值为-7.25。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "六个温度读数分别为负2.5、3.1、负7.25、0、4.8、负1。找出最低温度，只用一句中文回答。",
+        "final_step": "explain",
+        "steps": [
+          {
+            "id": "aggregate",
+            "capability": "tool.records",
+            "instruction": "对已提取并筛选的记录执行确定性聚合",
+            "input": {
+              "records": [
+                {
+                  "value": "-2.5"
+                },
+                {
+                  "value": "3.1"
+                },
+                {
+                  "value": "-7.25"
+                },
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "4.8"
+                },
+                {
+                  "value": "-1"
+                }
+              ],
+              "where": {},
+              "operation": {
+                "op": "min",
+                "field": "value"
+              }
+            },
+            "depends_on": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "capability": "tool.template",
+            "instruction": "把已验证的聚合结果填入答案",
+            "input": {
+              "template": "最低值为{aggregate}。"
+            },
+            "depends_on": [
+              "aggregate"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "heldout-filtered-maximum",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0001,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "甲店最大值为120。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "门店订单额记录为：甲店35、乙店90、甲店120、乙店70、甲店88。找出甲店最大的订单额，只用一句中文回答。",
+        "final_step": "explain",
+        "steps": [
+          {
+            "id": "aggregate",
+            "capability": "tool.records",
+            "instruction": "对已提取并筛选的记录执行确定性聚合",
+            "input": {
+              "records": [
+                {
+                  "category": "甲店",
+                  "value": "35"
+                },
+                {
+                  "category": "乙店",
+                  "value": "90"
+                },
+                {
+                  "category": "甲店",
+                  "value": "120"
+                },
+                {
+                  "category": "乙店",
+                  "value": "70"
+                },
+                {
+                  "category": "甲店",
+                  "value": "88"
+                }
+              ],
+              "where": {
+                "category": "甲店"
+              },
+              "operation": {
+                "op": "max",
+                "field": "value"
+              }
+            },
+            "depends_on": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "capability": "tool.template",
+            "instruction": "把已验证的聚合结果填入答案",
+            "input": {
+              "template": "甲店最大值为{aggregate}。"
+            },
+            "depends_on": [
+              "aggregate"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "heldout-filtered-minimum",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0001,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "一班最短值为16.5。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "班级用时记录为：一班18.2、二班17.9、一班16.5、二班19.1、一班17.3。找出一班最短用时，只用一句中文回答。",
+        "final_step": "explain",
+        "steps": [
+          {
+            "id": "aggregate",
+            "capability": "tool.records",
+            "instruction": "对已提取并筛选的记录执行确定性聚合",
+            "input": {
+              "records": [
+                {
+                  "category": "一班",
+                  "value": "18.2"
+                },
+                {
+                  "category": "二班",
+                  "value": "17.9"
+                },
+                {
+                  "category": "一班",
+                  "value": "16.5"
+                },
+                {
+                  "category": "二班",
+                  "value": "19.1"
+                },
+                {
+                  "category": "一班",
+                  "value": "17.3"
+                }
+              ],
+              "where": {
+                "category": "一班"
+              },
+              "operation": {
+                "op": "min",
+                "field": "value"
+              }
+            },
+            "depends_on": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "capability": "tool.template",
+            "instruction": "把已验证的聚合结果填入答案",
+            "input": {
+              "template": "一班最短值为{aggregate}。"
+            },
+            "depends_on": [
+              "aggregate"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "heldout-unfiltered-average",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0001,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "平均值为8。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "四次评分分别为7.5、8.5、9、7。计算平均评分，只用一句中文回答。",
+        "final_step": "explain",
+        "steps": [
+          {
+            "id": "aggregate",
+            "capability": "tool.records",
+            "instruction": "对已提取并筛选的记录执行确定性聚合",
+            "input": {
+              "records": [
+                {
+                  "value": "7.5"
+                },
+                {
+                  "value": "8.5"
+                },
+                {
+                  "value": "9"
+                },
+                {
+                  "value": "7"
+                }
+              ],
+              "where": {},
+              "operation": {
+                "op": "average",
+                "field": "value"
+              }
+            },
+            "depends_on": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "capability": "tool.template",
+            "instruction": "把已验证的聚合结果填入答案",
+            "input": {
+              "template": "平均值为{aggregate}。"
+            },
+            "depends_on": [
+              "aggregate"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

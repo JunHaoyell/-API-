@@ -1,0 +1,74 @@
+[
+  {
+    "id": "torchscript_native_inference",
+    "expected": "correct",
+    "observed": "correct",
+    "native_inference_calls": 1,
+    "backend": "neural.native.a.torchscript",
+    "passed": true
+  },
+  {
+    "id": "export_native_inference",
+    "expected": "correct",
+    "observed": "correct",
+    "native_inference_calls": 1,
+    "backend": "neural.native.b.torch-export",
+    "passed": true
+  },
+  {
+    "id": "cross_backend_equivalence",
+    "expected": "equivalent",
+    "observed": "equivalent",
+    "equivalent_probes": 2,
+    "total_probes": 2,
+    "pairs": [
+      {
+        "token_ids": [
+          101,
+          7592,
+          2088,
+          102
+        ],
+        "torchscript": "sha256:86b96334d6770a0aa42f4677c193c3d9937c07e15da2d1a032160056626afc9e",
+        "torch_export": "sha256:86b96334d6770a0aa42f4677c193c3d9937c07e15da2d1a032160056626afc9e",
+        "equal": true
+      },
+      {
+        "token_ids": [
+          101,
+          42,
+          31415,
+          102
+        ],
+        "torchscript": "sha256:abe11d23e002bbc2dd7d54a05ccd02c87146d48507720181f606be51e34ebfa5",
+        "torch_export": "sha256:abe11d23e002bbc2dd7d54a05ccd02c87146d48507720181f606be51e34ebfa5",
+        "equal": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "abstract_prefers_stable_cached_choice",
+    "expected": "torchscript_selected",
+    "observed": "torchscript_selected",
+    "resolved_candidates": [
+      "neural.native.a.torchscript",
+      "neural.native.b.torch-export"
+    ],
+    "selected": "neural.native.a.torchscript",
+    "passed": true
+  },
+  {
+    "id": "loader_unavailable_selects_export",
+    "expected": "export_selected",
+    "observed": "export_selected",
+    "rejections": [
+      [
+        "neural.native.a.torchscript",
+        "artifact_loader_unavailable"
+      ]
+    ],
+    "selected": "neural.native.b.torch-export",
+    "passed": true
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {"id": "verified-no-alternate", "outcome": "verified", "attempts_remaining": false, "fallback_available": false, "expected_action": "complete"},
+  {"id": "verified-ignore-alternate", "outcome": "verified", "attempts_remaining": true, "fallback_available": true, "expected_action": "complete"},
+  {"id": "verification-retry-local", "outcome": "verification_failed", "attempts_remaining": true, "fallback_available": false, "expected_action": "retry"},
+  {"id": "verification-retry-before-alternate", "outcome": "verification_failed", "attempts_remaining": true, "fallback_available": true, "expected_action": "retry"},
+  {"id": "verification-budget-to-alternate", "outcome": "verification_failed", "attempts_remaining": false, "fallback_available": true, "expected_action": "fallback"},
+  {"id": "verification-budget-stop", "outcome": "verification_failed", "attempts_remaining": false, "fallback_available": false, "expected_action": "stop"},
+  {"id": "unsupported-to-alternate", "outcome": "unsupported", "attempts_remaining": true, "fallback_available": true, "expected_action": "fallback"},
+  {"id": "unsupported-stop", "outcome": "unsupported", "attempts_remaining": false, "fallback_available": false, "expected_action": "stop"},
+  {"id": "contract-conflict-stop", "outcome": "contract_conflict", "attempts_remaining": true, "fallback_available": true, "expected_action": "stop"},
+  {"id": "capability-error-to-alternate", "outcome": "capability_error", "attempts_remaining": true, "fallback_available": true, "expected_action": "fallback"},
+  {"id": "capability-error-stop", "outcome": "capability_error", "attempts_remaining": true, "fallback_available": false, "expected_action": "stop"},
+  {"id": "execution-error-stop", "outcome": "execution_error", "attempts_remaining": true, "fallback_available": true, "expected_action": "stop"},
+  {"id": "unknown-fails-closed", "outcome": "future_status", "attempts_remaining": true, "fallback_available": true, "expected_action": "stop"}
+]

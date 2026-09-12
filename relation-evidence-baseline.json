@@ -1,0 +1,407 @@
+{
+  "mode": "baseline",
+  "corpus_sha256": "2f2330ff42ad110ea9b100dae0488297189e7fef751883394ee0a022a6367d1e",
+  "total": 28,
+  "false_accepts": 17,
+  "false_rejects": 0,
+  "status_mismatches": 17,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "fastest",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "B",
+        "relation": "fastest"
+      },
+      "candidate": "B最快。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "wrong-fastest",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "A",
+        "relation": "fastest"
+      },
+      "candidate": "A最快。",
+      "expected": "contradicted",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "slowest",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "A",
+        "relation": "slowest"
+      },
+      "candidate": "A最慢。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "wrong-slowest",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "C",
+        "relation": "slowest"
+      },
+      "candidate": "C最慢。",
+      "expected": "contradicted",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "cheapest",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "A",
+        "relation": "cheapest"
+      },
+      "candidate": "A最便宜。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "wrong-cheapest",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "B",
+        "relation": "cheapest"
+      },
+      "candidate": "B最便宜。",
+      "expected": "contradicted",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "middle",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "C",
+        "relation": "middle_latency"
+      },
+      "candidate": "C延迟居中。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "wrong-middle",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "B",
+        "relation": "middle_latency"
+      },
+      "candidate": "B延迟居中。",
+      "expected": "contradicted",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "missing-entity",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "X",
+        "relation": "fastest"
+      },
+      "candidate": "X最快。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported"
+      }
+    },
+    {
+      "id": "ambiguous-pair",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "B",
+        "relation": "faster"
+      },
+      "candidate": "B更快。",
+      "expected": "unsupported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "explicit-pair",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "B",
+        "relation": "faster",
+        "other": "A"
+      },
+      "candidate": "B更快。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "reversed-pair",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "A",
+        "relation": "faster",
+        "other": "B"
+      },
+      "candidate": "A更快。",
+      "expected": "contradicted",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "self-pair",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "A",
+        "relation": "faster",
+        "other": "A"
+      },
+      "candidate": "A更快。",
+      "expected": "unsupported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "unknown-peer",
+      "source": "A延迟140毫秒、价格0.02元；B延迟80毫秒、价格0.05元；C延迟110毫秒、价格0.03元",
+      "claim": {
+        "entity": "A",
+        "relation": "faster",
+        "other": "X"
+      },
+      "candidate": "A更快。",
+      "expected": "unsupported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "two-faster",
+      "source": "A延迟140毫秒、每次成本0.02元；B延迟80毫秒、每次成本0.05元",
+      "claim": {
+        "entity": "B",
+        "relation": "faster"
+      },
+      "candidate": "B更快。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "two-cheaper",
+      "source": "A延迟140毫秒、每次成本0.02元；B延迟80毫秒、每次成本0.05元",
+      "claim": {
+        "entity": "A",
+        "relation": "cheaper"
+      },
+      "candidate": "A更便宜。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "two-wrong",
+      "source": "A延迟140毫秒、每次成本0.02元；B延迟80毫秒、每次成本0.05元",
+      "claim": {
+        "entity": "A",
+        "relation": "faster"
+      },
+      "candidate": "A更快。",
+      "expected": "contradicted",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "two-middle",
+      "source": "A延迟140毫秒、每次成本0.02元；B延迟80毫秒、每次成本0.05元",
+      "claim": {
+        "entity": "A",
+        "relation": "middle_latency"
+      },
+      "candidate": "A延迟居中。",
+      "expected": "unsupported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "converted",
+      "source": "A延迟0.14秒；B延迟80毫秒",
+      "claim": {
+        "entity": "B",
+        "relation": "fastest"
+      },
+      "candidate": "B最快。",
+      "expected": "supported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "tie-fastest",
+      "source": "A延迟80毫秒；B延迟80毫秒",
+      "claim": {
+        "entity": "A",
+        "relation": "fastest"
+      },
+      "candidate": "A最快。",
+      "expected": "unsupported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "tie-comparative",
+      "source": "A延迟80毫秒；B延迟80毫秒",
+      "claim": {
+        "entity": "A",
+        "relation": "faster"
+      },
+      "candidate": "A更快。",
+      "expected": "contradicted",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "tie-middle",
+      "source": "A延迟80毫秒；B延迟80毫秒；C延迟100毫秒",
+      "claim": {
+        "entity": "B",
+        "relation": "middle_latency"
+      },
+      "candidate": "B延迟居中。",
+      "expected": "unsupported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "missing-metric",
+      "source": "A价格0.02元；B延迟80毫秒",
+      "claim": {
+        "entity": "B",
+        "relation": "fastest"
+      },
+      "candidate": "B最快。",
+      "expected": "unsupported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "mixed-scope",
+      "source": "A价格0.02元；B每次成本0.05元",
+      "claim": {
+        "entity": "A",
+        "relation": "cheapest"
+      },
+      "candidate": "A最便宜。",
+      "expected": "unsupported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "ambiguous-price",
+      "source": "A价格0.02元、每次成本0.03元；B价格0.04元、每次成本0.05元",
+      "claim": {
+        "entity": "A",
+        "relation": "cheapest"
+      },
+      "candidate": "A最便宜。",
+      "expected": "unsupported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "one-entity",
+      "source": "A延迟80毫秒",
+      "claim": {
+        "entity": "A",
+        "relation": "fastest"
+      },
+      "candidate": "A最快。",
+      "expected": "unsupported",
+      "accepted": true,
+      "outcome": {
+        "status": "supported"
+      }
+    },
+    {
+      "id": "uncertain-source",
+      "source": "A延迟可能80毫秒；B延迟100毫秒",
+      "claim": {
+        "entity": "A",
+        "relation": "fastest"
+      },
+      "candidate": "A最快。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported"
+      }
+    },
+    {
+      "id": "duplicate-source",
+      "source": "A延迟80毫秒；A延迟90毫秒；B延迟100毫秒",
+      "claim": {
+        "entity": "A",
+        "relation": "fastest"
+      },
+      "candidate": "A最快。",
+      "expected": "unsupported",
+      "accepted": false,
+      "outcome": {
+        "status": "unsupported"
+      }
+    }
+  ]
+}

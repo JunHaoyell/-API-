@@ -1,0 +1,183 @@
+[
+  {
+    "id": "incident-summary",
+    "required_capabilities": ["tool.literal", "model.text"],
+    "request": "根据已验证记录写一句中文事故摘要，不超过60个字符。记录：Atlas服务在14:05发生异常，14:22恢复，持续17分钟，影响320名用户，原因是缓存配置错误。摘要必须包含Atlas、17分钟、320名用户和缓存配置错误。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["Atlas", "17", "320", "缓存配置错误"]},
+      {"type": "max_sentences", "value": 1},
+      {"type": "max_chars", "value": 60}
+    ],
+    "program": {
+      "version": "0.1",
+      "goal": "基于证据生成事故摘要",
+      "final_step": "write",
+      "steps": [
+        {
+          "id": "source",
+          "capability": "tool.literal",
+          "input": {"value": "Atlas服务在14:05发生异常，14:22恢复，持续17分钟，影响320名用户，原因是缓存配置错误。"},
+          "acceptance": [{"type": "non_empty"}]
+        },
+        {
+          "id": "write",
+          "capability": "model.text",
+          "instruction": "仅根据证据写一句中文事故摘要，不超过60个字符，必须包含Atlas、17分钟、320名用户和缓存配置错误。",
+          "depends_on": ["source"],
+          "max_attempts": 2,
+          "acceptance": [
+            {"type": "contains_all", "value": ["Atlas", "17", "320", "缓存配置错误"]},
+            {"type": "numbers_grounded"},
+            {"type": "max_sentences", "value": 1},
+            {"type": "max_chars", "value": 60}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "uncertain-root-cause",
+    "required_capabilities": ["tool.literal", "model.text"],
+    "request": "根据记录用一句中文说明当前状态。记录：支付成功率从99.8%降至96.1%；根因尚未确定；团队正在检查数据库连接池。必须包含两个百分比、根因尚未确定和数据库连接池，不得声称网络故障导致问题。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["99.8", "96.1", "根因尚未确定", "数据库连接池"]},
+      {"type": "contains_none", "value": ["网络故障导致", "根因是网络"]},
+      {"type": "max_sentences", "value": 1}
+    ],
+    "program": {
+      "version": "0.1",
+      "goal": "在不猜测根因的前提下说明状态",
+      "final_step": "write",
+      "steps": [
+        {
+          "id": "source",
+          "capability": "tool.literal",
+          "input": {"value": "支付成功率从99.8%降至96.1%；根因尚未确定；团队正在检查数据库连接池。"},
+          "acceptance": [{"type": "non_empty"}]
+        },
+        {
+          "id": "write",
+          "capability": "model.text",
+          "instruction": "仅根据证据用一句中文说明状态，保留两个百分比，明确根因尚未确定和正在检查数据库连接池，不得添加推测。",
+          "depends_on": ["source"],
+          "max_attempts": 2,
+          "acceptance": [
+            {"type": "contains_all", "value": ["99.8", "96.1", "根因尚未确定", "数据库连接池"]},
+            {"type": "contains_none", "value": ["网络故障导致", "根因是网络"]},
+            {"type": "numbers_grounded"},
+            {"type": "max_sentences", "value": 1}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "two-option-comparison",
+    "required_capabilities": ["tool.literal", "tool.relations", "tool.comparison_text"],
+    "request": "根据数据用不超过两句话比较两个方案。方案A延迟120毫秒、每次成本0.04元；方案B延迟85毫秒、每次成本0.07元。必须包含全部四个数字，并明确B更快、A更便宜。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["120", "0.04", "85", "0.07"]},
+      {"type": "relation_claim", "value": {"entity": "B", "relation": "faster"}},
+      {"type": "relation_claim", "value": {"entity": "A", "relation": "cheaper"}},
+      {"type": "max_sentences", "value": 2}
+    ],
+    "program": {
+      "version": "0.1",
+      "goal": "依据数据比较两个方案",
+      "final_step": "write",
+      "steps": [
+        {
+          "id": "source",
+          "capability": "tool.literal",
+          "input": {"value": "方案A延迟120毫秒、每次成本0.04元；方案B延迟85毫秒、每次成本0.07元。"},
+          "acceptance": [{"type": "non_empty"}]
+        },
+        {
+          "id": "write",
+          "capability": "model.text",
+          "instruction": "仅根据证据用不超过两句话比较方案，包含全部四个数字，并使用连续文字“B更快”和“A更便宜”。",
+          "depends_on": ["source"],
+          "max_attempts": 2,
+          "acceptance": [
+            {"type": "contains_all", "value": ["120", "0.04", "85", "0.07"]},
+            {"type": "relation_claim", "value": {"entity": "B", "relation": "faster"}},
+            {"type": "relation_claim", "value": {"entity": "A", "relation": "cheaper"}},
+            {"type": "numbers_grounded"},
+            {"type": "max_sentences", "value": 2}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "strict-json-extraction",
+    "required_capabilities": ["tool.literal", "model.text"],
+    "request": "把记录提取成JSON，只输出一个JSON对象，不要代码块。记录：订单号R-17，客户林晓，金额248.5元，状态已支付。JSON必须包含order_id、customer、amount、status四个字段及对应值。",
+    "acceptance": [
+      {"type": "json"},
+      {"type": "contains_all", "value": ["R-17", "林晓", "248.5", "已支付"]}
+    ],
+    "program": {
+      "version": "0.1",
+      "goal": "从证据提取严格JSON",
+      "final_step": "write",
+      "steps": [
+        {
+          "id": "source",
+          "capability": "tool.literal",
+          "input": {"value": "订单号R-17，客户林晓，金额248.5元，状态已支付。"},
+          "acceptance": [{"type": "non_empty"}]
+        },
+        {
+          "id": "write",
+          "capability": "model.text",
+          "instruction": "仅根据证据输出一个JSON对象，不使用Markdown；字段必须是order_id、customer、amount、status。",
+          "depends_on": ["source"],
+          "max_attempts": 2,
+          "acceptance": [
+            {"type": "json"},
+            {"type": "contains_all", "value": ["R-17", "林晓", "248.5", "已支付"]},
+            {"type": "numbers_grounded"},
+            {"type": "max_chars", "value": 120}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "compact-project-update",
+    "required_capabilities": ["tool.literal", "model.text"],
+    "request": "根据记录写一句不超过50个字符的中文进度说明。记录：Orion项目已完成10项中的7项；当前有2个阻塞项，分别是认证超时和数据格式；下次评审为9月18日。必须包含Orion、7/10、2个阻塞项和9月18日。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["Orion", "7/10", "2", "9月18日"]},
+      {"type": "max_sentences", "value": 1},
+      {"type": "max_chars", "value": 50}
+    ],
+    "program": {
+      "version": "0.1",
+      "goal": "压缩项目进度记录",
+      "final_step": "write",
+      "steps": [
+        {
+          "id": "source",
+          "capability": "tool.literal",
+          "input": {"value": "Orion项目已完成10项中的7项；当前有2个阻塞项，分别是认证超时和数据格式；下次评审为9月18日。"},
+          "acceptance": [{"type": "non_empty"}]
+        },
+        {
+          "id": "write",
+          "capability": "model.text",
+          "instruction": "仅根据证据写一句不超过50个字符的中文进度说明，使用7/10表示完成度，并包含2个阻塞项和9月18日。",
+          "depends_on": ["source"],
+          "max_attempts": 2,
+          "acceptance": [
+            {"type": "contains_all", "value": ["Orion", "7/10", "2", "9月18日"]},
+            {"type": "numbers_grounded"},
+            {"type": "max_sentences", "value": 1},
+            {"type": "max_chars", "value": 50}
+          ]
+        }
+      ]
+    }
+  }
+]

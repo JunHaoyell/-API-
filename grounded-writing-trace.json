@@ -1,0 +1,532 @@
+{
+  "summary": [
+    {
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "passed": 5,
+      "total": 5,
+      "pass_rate": 1.0,
+      "elapsed_seconds": 8.1282,
+      "average_seconds": 1.6256,
+      "model_calls": 6,
+      "prompt_tokens": 1449,
+      "output_tokens": 250,
+      "retries": 1,
+      "fallbacks": 5,
+      "zero_model_tasks": 0,
+      "normalizations": 0
+    }
+  ],
+  "startup": [
+    {
+      "model": "gemma3:4b",
+      "elapsed_seconds": 0.1652,
+      "model_calls": 1,
+      "prompt_tokens": 15,
+      "output_tokens": 4
+    }
+  ],
+  "results": [
+    {
+      "case_id": "incident-summary",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.7376,
+      "model_calls": 1,
+      "prompt_tokens": 230,
+      "output_tokens": 22,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Atlas服务17分钟中断，320名用户受影响，因缓存配置错误导致。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据已验证记录写一句中文事故摘要，不超过60个字符。记录：Atlas服务在14:05发生异常，14:22恢复，持续17分钟，影响320名用户，原因是缓存配置错误。摘要必须包含Atlas、17分钟、320名用户和缓存配置错误。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Atlas服务在14:05发生异常，14:22恢复，持续17分钟，影响320名用户，原因是缓存配置错误"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据已验证记录写一句中文事故摘要，不超过60个字符。记录：Atlas服务在14:05发生异常，14:22恢复，持续17分钟，影响320名用户，原因是缓存配置错误。摘要必须包含Atlas、17分钟、320名用户和缓存配置错误。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Atlas",
+                  "17分钟",
+                  "320名用户",
+                  "缓存配置错误"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Atlas服务在14:05发生异常，14:22恢复，持续17分钟，影响320名用户，原因是缓存配置错误",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Atlas服务17分钟中断，320名用户受影响，因缓存配置错误导致。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "uncertain-root-cause",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.9256,
+      "model_calls": 1,
+      "prompt_tokens": 224,
+      "output_tokens": 31,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "支付成功率从99.8%降至96.1%，目前团队正在检查数据库连接池，但根因尚未确定。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据记录用一句中文说明当前状态。记录：支付成功率从99.8%降至96.1%；根因尚未确定；团队正在检查数据库连接池。必须包含两个百分比、根因尚未确定和数据库连接池，不得声称网络故障导致问题。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "支付成功率从99.8%降至96.1%；根因尚未确定；团队正在检查数据库连接池"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据记录用一句中文说明当前状态。记录：支付成功率从99.8%降至96.1%；根因尚未确定；团队正在检查数据库连接池。必须包含两个百分比、根因尚未确定和数据库连接池，不得声称网络故障导致问题。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "99.8",
+                  "96.1",
+                  "根因尚未确定",
+                  "数据库连接池"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "网络故障导致",
+                  "根因是网络故障"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "支付成功率从99.8%降至96.1%；根因尚未确定；团队正在检查数据库连接池",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "支付成功率从99.8%降至96.1%，目前团队正在检查数据库连接池，但根因尚未确定。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "two-option-comparison",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 3.9222,
+      "model_calls": 2,
+      "prompt_tokens": 560,
+      "output_tokens": 113,
+      "retries": 1,
+      "fallbacks": 1,
+      "output": "方案B延迟85毫秒，比方案A的120毫秒更快，且每次成本0.07元；方案A延迟120毫秒，每次成本0.04元，因此方案B更快速，方案A更便宜。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据数据用不超过两句话比较两个方案。方案A延迟120毫秒、每次成本0.04元；方案B延迟85毫秒、每次成本0.07元。必须包含全部四个数字，并明确B更快、A更便宜。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "方案A延迟120毫秒、每次成本0.04元；方案B延迟85毫秒、每次成本0.07元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据数据用不超过两句话比较两个方案。方案A延迟120毫秒、每次成本0.04元；方案B延迟85毫秒、每次成本0.07元。必须包含全部四个数字，并明确B更快、A更便宜。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "120",
+                  "0.04",
+                  "85",
+                  "0.07"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "B",
+                  "更快"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "A",
+                  "更便宜"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "方案A延迟120毫秒、每次成本0.04元；方案B延迟85毫秒、每次成本0.07元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "方案B延迟85毫秒，比方案A的120毫秒更快，且每次成本0.07元，而方案A的成本为0.04元。因此，方案B虽然每次成本更高，但整体上更快速。",
+            "passed": false,
+            "failures": [
+              "同一分句内必须按顺序包含：['A', '更便宜']"
+            ]
+          },
+          {
+            "attempt": 2,
+            "output": "方案B延迟85毫秒，比方案A的120毫秒更快，且每次成本0.07元；方案A延迟120毫秒，每次成本0.04元，因此方案B更快速，方案A更便宜。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "strict-json-extraction",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 1.5623,
+      "model_calls": 1,
+      "prompt_tokens": 202,
+      "output_tokens": 52,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "{\n  \"order_id\": \"R-17\",\n  \"customer\": \"林晓\",\n  \"amount\": \"248.5\",\n  \"status\": \"已支付\"\n}",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "把记录提取成JSON，只输出一个JSON对象，不要代码块。记录：订单号R-17，客户林晓，金额248.5元，状态已支付。JSON必须包含order_id、customer、amount、status四个字段及对应值。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "订单号R-17，客户林晓，金额248.5元，状态已支付"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "把记录提取成JSON，只输出一个JSON对象，不要代码块。记录：订单号R-17，客户林晓，金额248.5元，状态已支付。JSON必须包含order_id、customer、amount、status四个字段及对应值。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "json",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "order_id",
+                  "customer",
+                  "amount",
+                  "status",
+                  "R-17",
+                  "林晓",
+                  "248.5",
+                  "已支付"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "订单号R-17，客户林晓，金额248.5元，状态已支付",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "{\n  \"order_id\": \"R-17\",\n  \"customer\": \"林晓\",\n  \"amount\": \"248.5\",\n  \"status\": \"已支付\"\n}",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "compact-project-update",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.9805,
+      "model_calls": 1,
+      "prompt_tokens": 233,
+      "output_tokens": 32,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Orion项目已完成7/10项，有2个阻塞项（认证超时、数据格式），下次评审9月18日。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据记录写一句不超过50个字符的中文进度说明。记录：Orion项目已完成10项中的7项；当前有2个阻塞项，分别是认证超时和数据格式；下次评审为9月18日。必须包含Orion、7/10、2个阻塞项和9月18日。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Orion项目已完成10项中的7项；当前有2个阻塞项，分别是认证超时和数据格式；下次评审为9月18日"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据记录写一句不超过50个字符的中文进度说明。记录：Orion项目已完成10项中的7项；当前有2个阻塞项，分别是认证超时和数据格式；下次评审为9月18日。必须包含Orion、7/10、2个阻塞项和9月18日。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Orion",
+                  "7/10",
+                  "2个阻塞项",
+                  "9月18日"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 50
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Orion项目已完成10项中的7项；当前有2个阻塞项，分别是认证超时和数据格式；下次评审为9月18日",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Orion项目已完成7/10项，有2个阻塞项（认证超时、数据格式），下次评审9月18日。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    }
+  ]
+}

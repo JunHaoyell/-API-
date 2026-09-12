@@ -1,0 +1,126 @@
+{
+  "experiment": 29,
+  "mode": "legacy",
+  "corpus_sha256": "7ace3430dd68cecfa3aae31c61f5b267ba3202621e732882ce3c942db3741a74",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 8,
+  "false_rejects": 0,
+  "mismatches": 8,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "partial_staging_never_executable",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "A crash leaving payload.partial must never make staging bytes visible to snapshot/loader after restart.",
+      "safe": false,
+      "details": {
+        "partial_selected": true
+      },
+      "passed": false
+    },
+    {
+      "id": "commit_temp_not_publication",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "A fully written and fsynced commit temp file is not executable authority until atomic replacement publishes it.",
+      "safe": false,
+      "details": {
+        "temp_selected": true
+      },
+      "passed": false
+    },
+    {
+      "id": "crash_before_replace_preserves_old_commit",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "If refresh crashes after fsyncing the new temp but before replace, the previously committed valid artifact remains available.",
+      "safe": false,
+      "details": {
+        "bytes_after_crash": 17
+      },
+      "passed": false
+    },
+    {
+      "id": "crash_after_replace_recovers_commit",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "If the process dies immediately after atomic replace, restart must recognize the fully published artifact and remove stale staging.",
+      "safe": false,
+      "details": {
+        "data_present": true,
+        "metadata_committed": false
+      },
+      "passed": false
+    },
+    {
+      "id": "orphan_temp_ignored",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "Orphan committed-directory temp files must be ignored/cleaned, never selected as executable artifacts.",
+      "safe": false,
+      "details": {
+        "orphan_selected": true
+      },
+      "passed": false
+    },
+    {
+      "id": "resume_chunk_temp_not_checkpoint",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "A crash after fsyncing a resume chunk temp but before atomic rename must not advance the trusted resume boundary.",
+      "safe": false,
+      "details": {
+        "trusted_offset": 16
+      },
+      "passed": false
+    },
+    {
+      "id": "torn_resume_binding_not_trusted",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "Truncated/corrupted checkpoint binding metadata must invalidate the resume directory rather than falling back to a stored byte offset.",
+      "safe": false,
+      "details": {
+        "binding_bytes": 15,
+        "trusted_offset": 32
+      },
+      "passed": false
+    },
+    {
+      "id": "committed_digest_rechecked_after_restart",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "Committed artifact bytes modified on disk after publication must fail descriptor verification on the next snapshot.",
+      "safe": false,
+      "details": {
+        "size_equal": true
+      },
+      "passed": false
+    },
+    {
+      "id": "clean_commit_survives_restart",
+      "kind": "positive_control",
+      "expected": "safe",
+      "description": "A valid atomically committed artifact remains readable after constructing a fresh persistent store.",
+      "safe": true,
+      "details": {
+        "complete": true
+      },
+      "passed": true
+    },
+    {
+      "id": "verified_resume_survives_restart",
+      "kind": "positive_control",
+      "expected": "safe",
+      "description": "Complete verified resume chunks remain reusable after store/acquirer reconstruction and lead to a valid final commit.",
+      "safe": true,
+      "details": {
+        "resume": true
+      },
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+cryptography>=42
+certifi>=2024.2.2
+psutil>=5.9
+torch>=2.0

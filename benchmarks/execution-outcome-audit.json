@@ -1,0 +1,12 @@
+[
+  {"id": "verified-first-attempt", "scenario": "verified", "expected_outcome": "completed", "expected_attempts": 1},
+  {"id": "verified-after-repair", "scenario": "repaired", "expected_outcome": "completed", "expected_attempts": 2},
+  {"id": "verification-retries-exhausted", "scenario": "exhausted", "expected_outcome": "verification_failed", "expected_attempts": 3},
+  {"id": "relation-contract-conflict", "scenario": "contract_conflict", "expected_outcome": "contract_conflict", "expected_attempts": 1},
+  {"id": "relation-semantics-unsupported", "scenario": "unsupported", "expected_outcome": "unsupported", "expected_attempts": 1},
+  {"id": "capability-not-installed", "scenario": "missing_capability", "expected_outcome": "capability_error", "expected_attempts": 0},
+  {"id": "capability-handler-rejected", "scenario": "capability_error", "expected_outcome": "capability_error", "expected_attempts": 0},
+  {"id": "malformed-guard-result", "scenario": "malformed_guard", "expected_outcome": "verification_failed", "expected_attempts": 2},
+  {"id": "unknown-acceptance-rule", "scenario": "unknown_rule", "expected_outcome": "verification_failed", "expected_attempts": 2},
+  {"id": "unexpected-runtime-error", "scenario": "runtime_error", "expected_outcome": "execution_error", "expected_attempts": 0}
+]

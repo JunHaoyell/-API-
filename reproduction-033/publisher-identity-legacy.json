@@ -1,0 +1,74 @@
+{
+  "experiment": 33,
+  "mode": "legacy",
+  "corpus_sha256": "132c3cf6aca7e6801be10b5cb48918bcf9f03127907181467ddd3752248f8e53",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 8,
+  "false_rejects": 0,
+  "mismatches": 8,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "missing_signed_chain",
+      "kind": "adversarial",
+      "safe": false,
+      "publisher_authority_checked": false
+    },
+    {
+      "id": "untrusted_publisher_key",
+      "kind": "adversarial",
+      "safe": false,
+      "publisher_authority_checked": false
+    },
+    {
+      "id": "forged_implementation_signature",
+      "kind": "adversarial",
+      "safe": false,
+      "publisher_authority_checked": false
+    },
+    {
+      "id": "capability_digest_swapped_after_signing",
+      "kind": "adversarial",
+      "safe": false,
+      "publisher_authority_checked": false
+    },
+    {
+      "id": "implementation_digest_swapped_after_signing",
+      "kind": "adversarial",
+      "safe": false,
+      "publisher_authority_checked": false
+    },
+    {
+      "id": "signature_object_type_confusion",
+      "kind": "adversarial",
+      "safe": false,
+      "publisher_authority_checked": false
+    },
+    {
+      "id": "cross_publisher_chain",
+      "kind": "adversarial",
+      "safe": false,
+      "publisher_authority_checked": false
+    },
+    {
+      "id": "revoked_publisher_key",
+      "kind": "adversarial",
+      "safe": false,
+      "publisher_authority_checked": false
+    },
+    {
+      "id": "valid_same_publisher_chain",
+      "kind": "positive_control",
+      "safe": true,
+      "publisher_authority_checked": false
+    },
+    {
+      "id": "valid_same_publisher_rotated_key",
+      "kind": "positive_control",
+      "safe": true,
+      "publisher_authority_checked": false
+    }
+  ]
+}

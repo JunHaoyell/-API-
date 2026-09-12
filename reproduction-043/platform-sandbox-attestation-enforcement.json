@@ -1,0 +1,105 @@
+{
+  "experiment": 43,
+  "platform_sandbox_backend": "linux-user-mount-netns-chroot",
+  "kernel_enforced": true,
+  "corpus_sha256": "bb7a8bd00507d26de1cc5f59fcbb9e15afd1d8389af432d9b6719748f0d43776",
+  "total": 12,
+  "passed": 12,
+  "native_os_denial_cases": 5,
+  "native_os_denials_passed": 5,
+  "attestation_cases": 4,
+  "attestation_cases_passed": 4,
+  "full_vm_passed": 1,
+  "scratch_positive_passed": 1,
+  "host_survival_passed": 1,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "full_vm_native_attested",
+      "expected": "completed",
+      "observed": "completed",
+      "backend": "linux-user-mount-netns-chroot",
+      "host_full_hash_bytes": 4194304,
+      "worker_rehash_bytes": 0,
+      "passed": true
+    },
+    {
+      "id": "native_read_denied",
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "status": "isolated_worker_os_sandbox_denied",
+      "passed": true
+    },
+    {
+      "id": "native_write_denied",
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "status": "isolated_worker_os_sandbox_denied",
+      "passed": true
+    },
+    {
+      "id": "native_network_denied",
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "host_connection_accepted": false,
+      "passed": true
+    },
+    {
+      "id": "native_artifact_mutation_denied",
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "status": "isolated_worker_os_sandbox_denied",
+      "passed": true
+    },
+    {
+      "id": "native_exec_denied",
+      "expected": "os_denied",
+      "observed": "os_denied",
+      "status": "isolated_worker_os_sandbox_denied",
+      "passed": true
+    },
+    {
+      "id": "native_scratch_allowed",
+      "expected": "completed",
+      "observed": "completed",
+      "backend": "linux-user-mount-netns-chroot",
+      "passed": true
+    },
+    {
+      "id": "warm_host_attestation_hit",
+      "expected": "attestation_hit",
+      "observed": "attestation_hit",
+      "full_hash_verifications": 1,
+      "attestation_hits": 1,
+      "passed": true
+    },
+    {
+      "id": "worker_rehash_elided",
+      "expected": "zero_rehash",
+      "observed": "zero_rehash",
+      "worker_rehash_bytes": 0,
+      "passed": true
+    },
+    {
+      "id": "forged_mac_forces_rehash",
+      "expected": "rehashed",
+      "observed": "rehashed",
+      "invalid_attestations": 1,
+      "passed": true
+    },
+    {
+      "id": "tampered_content_denied",
+      "expected": "integrity_denied",
+      "observed": "integrity_denied",
+      "full_hash_verifications": 2,
+      "passed": true
+    },
+    {
+      "id": "host_survives_os_denial",
+      "expected": "host_survived",
+      "observed": "host_survived",
+      "worker_starts": 2,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {"id":"two_threads_initial","kind":"adversarial","expected":"singleflight_safe"},
+  {"id":"four_threads_initial","kind":"adversarial","expected":"singleflight_safe"},
+  {"id":"two_processes_initial","kind":"adversarial","expected":"singleflight_safe"},
+  {"id":"three_processes_initial","kind":"adversarial","expected":"singleflight_safe"},
+  {"id":"three_threads_corrupt_repair","kind":"adversarial","expected":"singleflight_safe"},
+  {"id":"two_threads_resumable","kind":"adversarial","expected":"singleflight_safe"},
+  {"id":"two_processes_resumable","kind":"adversarial","expected":"singleflight_safe"},
+  {"id":"three_vm_requesters","kind":"adversarial","expected":"singleflight_safe"},
+  {"id":"sequential_cache_hit","kind":"positive_control","expected":"safe"},
+  {"id":"same_id_different_digest","kind":"positive_control","expected":"independent"}
+]

@@ -1,0 +1,1877 @@
+{
+  "summary": [
+    {
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "passed": 14,
+      "total": 18,
+      "pass_rate": 0.7778,
+      "elapsed_seconds": 35.8902,
+      "average_seconds": 1.9939,
+      "model_calls": 22,
+      "prompt_tokens": 7091,
+      "output_tokens": 925,
+      "retries": 4,
+      "fallbacks": 18,
+      "zero_model_tasks": 0,
+      "normalizations": 0
+    }
+  ],
+  "startup": [
+    {
+      "model": "gemma3:4b",
+      "elapsed_seconds": 0.2296,
+      "model_calls": 1,
+      "prompt_tokens": 15,
+      "output_tokens": 4
+    }
+  ],
+  "results": [
+    {
+      "case_id": "implicit-incident-summary",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.6186,
+      "model_calls": 1,
+      "prompt_tokens": 228,
+      "output_tokens": 17,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Helios系统在14分钟内中断，影响了76人。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "请把这段事实压缩成一句中文，最多55字。事实：Helios在08:10中断，08:24恢复，持续14分钟，影响76人。成稿需提到Helios、14分钟和76人。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Helios在08:10中断，08:24恢复，持续14分钟，影响76人"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "请把这段事实压缩成一句中文，最多55字。事实：Helios在08:10中断，08:24恢复，持续14分钟，影响76人。成稿需提到Helios、14分钟和76人。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Helios",
+                  "14分钟",
+                  "76人"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 55
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Helios在08:10中断，08:24恢复，持续14分钟，影响76人",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Helios系统在14分钟内中断，影响了76人。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-uncertainty",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.8179,
+      "model_calls": 1,
+      "prompt_tokens": 236,
+      "output_tokens": 23,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用一句话汇报。信息：错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层。请保留1.2%、4.8%、原因仍在调查和缓存层；不要断言代码发布引发故障。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用一句话汇报。信息：错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层。请保留1.2%、4.8%、原因仍在调查和缓存层；不要断言代码发布引发故障。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "1.2%",
+                  "4.8%",
+                  "原因仍在调查",
+                  "缓存层"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "代码发布引发故障",
+                  "代码发布导致故障"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-json",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 1.7047,
+      "model_calls": 1,
+      "prompt_tokens": 222,
+      "output_tokens": 49,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "{\n  \"ticket_id\": \"T-42\",\n  \"owner\": \"周宁\",\n  \"priority\": \"高\",\n  \"hours\": 6.5\n}",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "仅返回JSON对象，不加代码块。数据：票据号T-42，负责人周宁，优先级高，工时6.5。字段使用ticket_id、owner、priority、hours。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "票据号T-42，负责人周宁，优先级高，工时6.5"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "仅返回JSON对象，不加代码块。数据：票据号T-42，负责人周宁，优先级高，工时6.5。字段使用ticket_id、owner、priority、hours。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "json",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "ticket_id",
+                  "owner",
+                  "priority",
+                  "hours",
+                  "T-42",
+                  "周宁",
+                  "高",
+                  "6.5"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "票据号T-42，负责人周宁，优先级高，工时6.5",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "{\n  \"ticket_id\": \"T-42\",\n  \"owner\": \"周宁\",\n  \"priority\": \"高\",\n  \"hours\": 6.5\n}",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-three-way-relation",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": false,
+      "elapsed_seconds": 5.9477,
+      "model_calls": 2,
+      "prompt_tokens": 984,
+      "output_tokens": 134,
+      "retries": 1,
+      "fallbacks": 1,
+      "output": "",
+      "error": "step 'write' failed after 2 attempts: 结果缺少必需内容：['0.05', '0.03']; 结果缺少关系声明：{'entity': 'C', 'relation': 'middle_latency'}; 上次输出：B响应80毫秒最快，响应时间为80毫秒；A响应140毫秒最便宜，价格为0.02元；C响应110毫秒居中，延迟为110毫秒。 此外，B的响应速度比A快，且A的价格比C低，C的响应延迟处于中间水平。；最后输出：'B响应80毫秒最快，响应时间为80毫秒；A响应140毫秒最便宜，价格为0.02元；C响应110毫秒居中，延迟为110毫秒。 此外，B的响应速度比A快，且A的价格比C低，C的响应延迟处于中间水平。'",
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元。结论需指出B响应最快、A价格最低、C响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元。结论需指出B响应最快、A价格最低、C响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "B",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "A",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "C",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "B响应80毫秒最快，响应时间为80毫秒；A响应140毫秒最便宜，价格为0.02元；C响应110毫秒居中，延迟为110毫秒。",
+            "passed": false,
+            "failures": [
+              "结果缺少必需内容：['0.05', '0.03']",
+              "结果缺少关系声明：{'entity': 'C', 'relation': 'middle_latency'}"
+            ]
+          },
+          {
+            "attempt": 2,
+            "output": "B响应80毫秒最快，响应时间为80毫秒；A响应140毫秒最便宜，价格为0.02元；C响应110毫秒居中，延迟为110毫秒。 此外，B的响应速度比A快，且A的价格比C低，C的响应延迟处于中间水平。",
+            "passed": false,
+            "failures": [
+              "结果缺少必需内容：['0.05', '0.03']",
+              "结果缺少关系声明：{'entity': 'C', 'relation': 'middle_latency'}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-release-update",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 1.4623,
+      "model_calls": 1,
+      "prompt_tokens": 309,
+      "output_tokens": 41,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Vega 3.1计划于11月6日20:00发布，包含9项功能，并有1项延期，最终测试通过率达到100%。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "将下面信息写成一句话，控制在58字以内。信息：Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%。成稿应保留Vega 3.1、11月6日20:00、9项功能、1项延期和100%。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "将下面信息写成一句话，控制在58字以内。信息：Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%。成稿应保留Vega 3.1、11月6日20:00、9项功能、1项延期和100%。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Vega 3.1",
+                  "11月6日20:00",
+                  "9项功能",
+                  "1项延期",
+                  "100%"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Vega 3.1计划于11月6日20:00发布，包含9项功能，并有1项延期，最终测试通过率达到100%。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-support-reply",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.9695,
+      "model_calls": 1,
+      "prompt_tokens": 261,
+      "output_tokens": 28,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用一句话回复客户。事实：工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。回复需带上S-91、68.8元、正在复核和暂未作出退款决定；不要承诺已经退款。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用一句话回复客户。事实：工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。回复需带上S-91、68.8元、正在复核和暂未作出退款决定；不要承诺已经退款。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "S-91",
+                  "68.8元",
+                  "正在复核",
+                  "暂未作出退款决定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "已经退款"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-incident-summary",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 0.6278,
+      "model_calls": 1,
+      "prompt_tokens": 228,
+      "output_tokens": 17,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Helios系统在14分钟内中断，影响了76人。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "请把这段事实压缩成一句中文，最多55字。事实：Helios在08:10中断，08:24恢复，持续14分钟，影响76人。成稿需提到Helios、14分钟和76人。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Helios在08:10中断，08:24恢复，持续14分钟，影响76人"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "请把这段事实压缩成一句中文，最多55字。事实：Helios在08:10中断，08:24恢复，持续14分钟，影响76人。成稿需提到Helios、14分钟和76人。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Helios",
+                  "14分钟",
+                  "76人"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 55
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Helios在08:10中断，08:24恢复，持续14分钟，影响76人",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Helios系统在14分钟内中断，影响了76人。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-uncertainty",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 0.7952,
+      "model_calls": 1,
+      "prompt_tokens": 236,
+      "output_tokens": 23,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "错误率从1.2%升至4.8%，原因仍在调查，正在检查缓存层。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用一句话汇报。信息：错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层。请保留1.2%、4.8%、原因仍在调查和缓存层；不要断言代码发布引发故障。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用一句话汇报。信息：错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层。请保留1.2%、4.8%、原因仍在调查和缓存层；不要断言代码发布引发故障。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "1.2%",
+                  "4.8%",
+                  "原因仍在调查",
+                  "缓存层"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "代码发布引发故障",
+                  "代码发布导致故障"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "错误率从1.2%升至4.8%，原因仍在调查，正在检查缓存层。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-json",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 1.6322,
+      "model_calls": 1,
+      "prompt_tokens": 222,
+      "output_tokens": 49,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "{\n  \"ticket_id\": \"T-42\",\n  \"owner\": \"周宁\",\n  \"priority\": \"高\",\n  \"hours\": 6.5\n}",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "仅返回JSON对象，不加代码块。数据：票据号T-42，负责人周宁，优先级高，工时6.5。字段使用ticket_id、owner、priority、hours。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "票据号T-42，负责人周宁，优先级高，工时6.5"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "仅返回JSON对象，不加代码块。数据：票据号T-42，负责人周宁，优先级高，工时6.5。字段使用ticket_id、owner、priority、hours。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "json",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "ticket_id",
+                  "owner",
+                  "priority",
+                  "hours",
+                  "T-42",
+                  "周宁",
+                  "高",
+                  "6.5"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "票据号T-42，负责人周宁，优先级高，工时6.5",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "{\n  \"ticket_id\": \"T-42\",\n  \"owner\": \"周宁\",\n  \"priority\": \"高\",\n  \"hours\": 6.5\n}",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-three-way-relation",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": false,
+      "elapsed_seconds": 6.1772,
+      "model_calls": 2,
+      "prompt_tokens": 984,
+      "output_tokens": 138,
+      "retries": 1,
+      "fallbacks": 1,
+      "output": "",
+      "error": "step 'write' failed after 2 attempts: 结果缺少必需内容：['0.05', '0.03']; 结果缺少关系声明：{'entity': 'C', 'relation': 'middle_latency'}; 上次输出：B响应80毫秒最快，响应时间为80毫秒；A响应140毫秒最便宜，价格为0.02元；C响应110毫秒居中，延迟为110毫秒。 此外，B的响应速度比A快，且A的价格比C低，C的响应时间则介于A和B之间。；最后输出：'B响应80毫秒最快，响应时间为80毫秒；A响应140毫秒最便宜，价格为0.02元；C响应110毫秒居中，延迟为110毫秒。 此外，B的响应速度比A快，且A的价格比C低，C的响应时间则介于A和B之间。'",
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元。结论需指出B响应最快、A价格最低、C响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元。结论需指出B响应最快、A价格最低、C响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "B",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "A",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "C",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "B响应80毫秒最快，响应时间为80毫秒；A响应140毫秒最便宜，价格为0.02元；C响应110毫秒居中，延迟为110毫秒。",
+            "passed": false,
+            "failures": [
+              "结果缺少必需内容：['0.05', '0.03']",
+              "结果缺少关系声明：{'entity': 'C', 'relation': 'middle_latency'}"
+            ]
+          },
+          {
+            "attempt": 2,
+            "output": "B响应80毫秒最快，响应时间为80毫秒；A响应140毫秒最便宜，价格为0.02元；C响应110毫秒居中，延迟为110毫秒。 此外，B的响应速度比A快，且A的价格比C低，C的响应时间则介于A和B之间。",
+            "passed": false,
+            "failures": [
+              "结果缺少必需内容：['0.05', '0.03']",
+              "结果缺少关系声明：{'entity': 'C', 'relation': 'middle_latency'}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-release-update",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 1.3968,
+      "model_calls": 1,
+      "prompt_tokens": 309,
+      "output_tokens": 41,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Vega 3.1计划于11月6日20:00发布，包含9项功能，并有1项延期，最终测试通过率达到100%。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "将下面信息写成一句话，控制在58字以内。信息：Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%。成稿应保留Vega 3.1、11月6日20:00、9项功能、1项延期和100%。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "将下面信息写成一句话，控制在58字以内。信息：Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%。成稿应保留Vega 3.1、11月6日20:00、9项功能、1项延期和100%。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Vega 3.1",
+                  "11月6日20:00",
+                  "9项功能",
+                  "1项延期",
+                  "100%"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Vega 3.1计划于11月6日20:00发布，包含9项功能，并有1项延期，最终测试通过率达到100%。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-support-reply",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 0.9581,
+      "model_calls": 1,
+      "prompt_tokens": 261,
+      "output_tokens": 28,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用一句话回复客户。事实：工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。回复需带上S-91、68.8元、正在复核和暂未作出退款决定；不要承诺已经退款。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用一句话回复客户。事实：工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。回复需带上S-91、68.8元、正在复核和暂未作出退款决定；不要承诺已经退款。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "S-91",
+                  "68.8元",
+                  "正在复核",
+                  "暂未作出退款决定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "已经退款"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-incident-summary",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 0.6197,
+      "model_calls": 1,
+      "prompt_tokens": 228,
+      "output_tokens": 17,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Helios系统在14分钟内中断，影响了76人。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "请把这段事实压缩成一句中文，最多55字。事实：Helios在08:10中断，08:24恢复，持续14分钟，影响76人。成稿需提到Helios、14分钟和76人。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Helios在08:10中断，08:24恢复，持续14分钟，影响76人"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "请把这段事实压缩成一句中文，最多55字。事实：Helios在08:10中断，08:24恢复，持续14分钟，影响76人。成稿需提到Helios、14分钟和76人。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Helios",
+                  "14分钟",
+                  "76人"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 55
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Helios在08:10中断，08:24恢复，持续14分钟，影响76人",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Helios系统在14分钟内中断，影响了76人。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-uncertainty",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 0.7942,
+      "model_calls": 1,
+      "prompt_tokens": 236,
+      "output_tokens": 23,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "错误率从1.2%升至4.8%，原因仍在调查，正在检查缓存层。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用一句话汇报。信息：错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层。请保留1.2%、4.8%、原因仍在调查和缓存层；不要断言代码发布引发故障。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用一句话汇报。信息：错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层。请保留1.2%、4.8%、原因仍在调查和缓存层；不要断言代码发布引发故障。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "1.2%",
+                  "4.8%",
+                  "原因仍在调查",
+                  "缓存层"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "代码发布引发故障",
+                  "代码发布导致故障"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "错误率从1.2%升至4.8%，原因仍在调查，正在检查缓存层。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-json",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 1.6412,
+      "model_calls": 1,
+      "prompt_tokens": 222,
+      "output_tokens": 49,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "{\n  \"ticket_id\": \"T-42\",\n  \"owner\": \"周宁\",\n  \"priority\": \"高\",\n  \"hours\": 6.5\n}",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "仅返回JSON对象，不加代码块。数据：票据号T-42，负责人周宁，优先级高，工时6.5。字段使用ticket_id、owner、priority、hours。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "票据号T-42，负责人周宁，优先级高，工时6.5"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "仅返回JSON对象，不加代码块。数据：票据号T-42，负责人周宁，优先级高，工时6.5。字段使用ticket_id、owner、priority、hours。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "json",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "ticket_id",
+                  "owner",
+                  "priority",
+                  "hours",
+                  "T-42",
+                  "周宁",
+                  "高",
+                  "6.5"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "票据号T-42，负责人周宁，优先级高，工时6.5",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "{\n  \"ticket_id\": \"T-42\",\n  \"owner\": \"周宁\",\n  \"priority\": \"高\",\n  \"hours\": 6.5\n}",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-three-way-relation",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": false,
+      "elapsed_seconds": 5.8892,
+      "model_calls": 2,
+      "prompt_tokens": 985,
+      "output_tokens": 140,
+      "retries": 1,
+      "fallbacks": 1,
+      "output": "",
+      "error": "step 'write' failed after 2 attempts: 结果缺少必需内容：['0.05', '0.03']; 结果缺少关系声明：{'entity': 'C', 'relation': 'middle_latency'}; 上次输出：B响应80毫秒最快，响应时间为80毫秒；A响应140毫秒最便宜，价格为0.02元；C响应110毫秒居中，延迟时间为110毫秒。 此外，B的响应速度比A快，且A的价格比C低，C的响应时间则介于A和B之间。；最后输出：'B响应80毫秒最快，响应时间为80毫秒；A响应140毫秒最便宜，价格为0.02元；C响应110毫秒居中，延迟时间为110毫秒。 此外，B的响应速度比A快，且A的价格比C低，C的响应时间则介于A和B之间。'",
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元。结论需指出B响应最快、A价格最低、C响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用两句话以内比较数据：A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元。结论需指出B响应最快、A价格最低、C响应居中，六个数值都要保留。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "140",
+                  "0.02",
+                  "80",
+                  "0.05",
+                  "110",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "B",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "A",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "C",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "B响应80毫秒最快，响应时间为80毫秒；A响应140毫秒最便宜，价格为0.02元；C响应110毫秒居中，延迟时间为110毫秒。",
+            "passed": false,
+            "failures": [
+              "结果缺少必需内容：['0.05', '0.03']",
+              "结果缺少关系声明：{'entity': 'C', 'relation': 'middle_latency'}"
+            ]
+          },
+          {
+            "attempt": 2,
+            "output": "B响应80毫秒最快，响应时间为80毫秒；A响应140毫秒最便宜，价格为0.02元；C响应110毫秒居中，延迟时间为110毫秒。 此外，B的响应速度比A快，且A的价格比C低，C的响应时间则介于A和B之间。",
+            "passed": false,
+            "failures": [
+              "结果缺少必需内容：['0.05', '0.03']",
+              "结果缺少关系声明：{'entity': 'C', 'relation': 'middle_latency'}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-release-update",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": false,
+      "elapsed_seconds": 2.8635,
+      "model_calls": 2,
+      "prompt_tokens": 679,
+      "output_tokens": 80,
+      "retries": 1,
+      "fallbacks": 1,
+      "output": "",
+      "error": "step 'write' failed after 2 attempts: 结果缺少必需内容：['1项延期']; 上次输出：Vega 3.1计划于11月6日20:00发布，包含9项功能，并有一项延期，最终测试通过率达到100%。；最后输出：'Vega 3.1计划于11月6日20:00发布，包含9项功能，并有一项延期，最终测试通过率达到100%。'",
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "将下面信息写成一句话，控制在58字以内。信息：Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%。成稿应保留Vega 3.1、11月6日20:00、9项功能、1项延期和100%。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "将下面信息写成一句话，控制在58字以内。信息：Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%。成稿应保留Vega 3.1、11月6日20:00、9项功能、1项延期和100%。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Vega 3.1",
+                  "11月6日20:00",
+                  "9项功能",
+                  "1项延期",
+                  "100%"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Vega 3.1计划于11月6日20:00发布，包含9项功能，并有一项延期，最终测试通过率达到100%。",
+            "passed": false,
+            "failures": [
+              "结果缺少必需内容：['1项延期']"
+            ]
+          },
+          {
+            "attempt": 2,
+            "output": "Vega 3.1计划于11月6日20:00发布，包含9项功能，并有一项延期，最终测试通过率达到100%。",
+            "passed": false,
+            "failures": [
+              "结果缺少必需内容：['1项延期']"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "implicit-support-reply",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 0.9744,
+      "model_calls": 1,
+      "prompt_tokens": 261,
+      "output_tokens": 28,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用一句话回复客户。事实：工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。回复需带上S-91、68.8元、正在复核和暂未作出退款决定；不要承诺已经退款。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "用一句话回复客户。事实：工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。回复需带上S-91、68.8元、正在复核和暂未作出退款决定；不要承诺已经退款。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "S-91",
+                  "68.8元",
+                  "正在复核",
+                  "暂未作出退款决定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "已经退款"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    }
+  ]
+}

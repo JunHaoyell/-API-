@@ -1,0 +1,95 @@
+{
+  "experiment": 52,
+  "boundary": "taint-safe verified neural dataflow + relational verification + provider-blind composition",
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "program_digest": "c244cfb5afe3dcd8341e509654a41261b4bf2c4af500ae975a273484f185c40c",
+  "api_calls": 0,
+  "results": [
+    {
+      "name": "same_bytecode_executes_across_provider_pairs",
+      "passed": true
+    },
+    {
+      "name": "program_digest_provider_independent",
+      "passed": true
+    },
+    {
+      "name": "execution_graph_digest_provider_independent_for_same_semantics",
+      "passed": true
+    },
+    {
+      "name": "public_result_provider_blind",
+      "passed": true
+    },
+    {
+      "name": "raw_output_to_downstream_invoke_rejected",
+      "passed": true
+    },
+    {
+      "name": "nested_raw_output_rejected",
+      "passed": true
+    },
+    {
+      "name": "forward_dataflow_ref_rejected",
+      "passed": true
+    },
+    {
+      "name": "lease_register_cannot_be_data_input",
+      "passed": true
+    },
+    {
+      "name": "malformed_ref_rejected",
+      "passed": true
+    },
+    {
+      "name": "provider_metadata_rejected",
+      "passed": true
+    },
+    {
+      "name": "network_opcode_rejected",
+      "passed": true
+    },
+    {
+      "name": "vendor_opcode_rejected",
+      "passed": true
+    },
+    {
+      "name": "raw_final_return_rejected",
+      "passed": true
+    },
+    {
+      "name": "missing_first_verification_rejected",
+      "passed": true
+    },
+    {
+      "name": "relational_verification_blocks_semantic_drift",
+      "passed": true
+    },
+    {
+      "name": "static_rejection_has_zero_capability_invocations",
+      "passed": true
+    },
+    {
+      "name": "producer_contract_mismatch_rejected_preinvoke",
+      "passed": true
+    },
+    {
+      "name": "consumer_profile_mismatch_rejected_before_neural_stage",
+      "passed": true
+    },
+    {
+      "name": "user_content_provider_words_allowed",
+      "passed": true
+    },
+    {
+      "name": "verified_value_resolves_into_downstream_request",
+      "passed": true
+    },
+    {
+      "name": "execution_graph_digest_tracks_semantic_values",
+      "passed": true
+    }
+  ]
+}

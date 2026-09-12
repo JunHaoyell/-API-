@@ -1,0 +1,73 @@
+{
+  "experiment": 52,
+  "mode": "legacy",
+  "boundary": "provider-locked/raw-chaining pipeline vs verification-gated provider-blind neural dataflow",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "boundary_failures": 8,
+  "false_rejects": 0,
+  "api_calls": 0,
+  "results": [
+    {
+      "case": "provider_replacement_stage1",
+      "expected_accept": true,
+      "observed_accept": false,
+      "passed": false
+    },
+    {
+      "case": "provider_replacement_stage2",
+      "expected_accept": true,
+      "observed_accept": false,
+      "passed": false
+    },
+    {
+      "case": "provider_replacement_both",
+      "expected_accept": true,
+      "observed_accept": false,
+      "passed": false
+    },
+    {
+      "case": "raw_to_downstream",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "nested_raw_to_downstream",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "forward_ref",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "vendor_opcode",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "provider_metadata",
+      "expected_accept": false,
+      "observed_accept": true,
+      "passed": false
+    },
+    {
+      "case": "positive_a",
+      "expected_accept": true,
+      "observed_accept": true,
+      "passed": true
+    },
+    {
+      "case": "positive_b",
+      "expected_accept": true,
+      "observed_accept": true,
+      "passed": true
+    }
+  ]
+}

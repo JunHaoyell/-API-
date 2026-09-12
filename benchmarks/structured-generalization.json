@@ -1,0 +1,74 @@
+[
+  {
+    "id": "heldout-filtered-decimal-sum",
+    "required_capabilities": ["tool.records"],
+    "request": "渠道收入记录为：线上12.5、门店8.75、线上4.25、代理100、线上3.5。计算线上渠道收入总和，只用一句中文回答。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["线上", "20.25"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "heldout-filtered-count",
+    "required_capabilities": ["tool.records"],
+    "request": "质检结果依次为：合格、返工、合格、报废、返工、合格、返工、合格。统计返工项目数量，只用一句中文回答。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["返工", "3"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "heldout-filtered-average",
+    "required_capabilities": ["tool.records"],
+    "request": "响应时间记录为：网页120、移动端85、网页100、移动端95、网页80。计算网页的平均响应时间，只用一句中文回答。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["网页", "100"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "heldout-unfiltered-decimal-maximum",
+    "required_capabilities": ["tool.records"],
+    "request": "五次测量值分别为1.25、9.8、4.75、9.79、3.6。找出最大测量值，只用一句中文回答。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["最大", "9.8"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "heldout-unfiltered-negative-minimum",
+    "required_capabilities": ["tool.records"],
+    "request": "六个温度读数分别为负2.5、3.1、负7.25、0、4.8、负1。找出最低温度，只用一句中文回答。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["最低", "7.25"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "heldout-filtered-maximum",
+    "required_capabilities": ["tool.records"],
+    "request": "门店订单额记录为：甲店35、乙店90、甲店120、乙店70、甲店88。找出甲店最大的订单额，只用一句中文回答。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["甲店", "最大", "120"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "heldout-filtered-minimum",
+    "required_capabilities": ["tool.records"],
+    "request": "班级用时记录为：一班18.2、二班17.9、一班16.5、二班19.1、一班17.3。找出一班最短用时，只用一句中文回答。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["一班", "16.5"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  },
+  {
+    "id": "heldout-unfiltered-average",
+    "required_capabilities": ["tool.records"],
+    "request": "四次评分分别为7.5、8.5、9、7。计算平均评分，只用一句中文回答。",
+    "acceptance": [
+      {"type": "contains_all", "value": ["平均", "8"]},
+      {"type": "max_sentences", "value": 1}
+    ]
+  }
+]

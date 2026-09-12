@@ -1,0 +1,1133 @@
+{
+  "summary": [
+    {
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "passed": 6,
+      "total": 6,
+      "pass_rate": 1.0,
+      "elapsed_seconds": 4.4686,
+      "average_seconds": 0.7448,
+      "model_calls": 5,
+      "prompt_tokens": 1256,
+      "output_tokens": 158,
+      "retries": 0,
+      "fallbacks": 6,
+      "zero_model_tasks": 1,
+      "normalizations": 0,
+      "capability_switches": 0,
+      "outcomes": {
+        "completed": 6
+      }
+    }
+  ],
+  "startup": [
+    {
+      "model": "gemma3:4b",
+      "elapsed_seconds": 0.0,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "skipped": true
+    }
+  ],
+  "results": [
+    {
+      "case_id": "implicit-incident-summary",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.5675,
+      "model_calls": 1,
+      "prompt_tokens": 228,
+      "output_tokens": 17,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Helios系统在14分钟内中断，影响了76人。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "请把这段事实压缩成一句中文，最多55字。事实：Helios在08:10中断，08:24恢复，持续14分钟，影响76人。成稿需提到Helios、14分钟和76人。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Helios在08:10中断，08:24恢复，持续14分钟，影响76人"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.text-step/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "请把这段事实压缩成一句中文，最多55字。事实：Helios在08:10中断，08:24恢复，持续14分钟，影响76人。成稿需提到Helios、14分钟和76人。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Helios",
+                  "14分钟",
+                  "76人"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 55
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "output": "Helios在08:10中断，08:24恢复，持续14分钟，影响76人",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "model.text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "output": "Helios系统在14分钟内中断，影响了76人。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "model.text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "implicit-uncertainty",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.6765,
+      "model_calls": 1,
+      "prompt_tokens": 236,
+      "output_tokens": 23,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用一句话汇报。信息：错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层。请保留1.2%、4.8%、原因仍在调查和缓存层；不要断言代码发布引发故障。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.text-step/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "用一句话汇报。信息：错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层。请保留1.2%、4.8%、原因仍在调查和缓存层；不要断言代码发布引发故障。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "1.2%",
+                  "4.8%",
+                  "原因仍在调查",
+                  "缓存层"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "代码发布引发故障",
+                  "代码发布导致故障"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "output": "错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "model.text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "output": "错误率由1.2%升至4.8%，原因仍在调查，正在检查缓存层。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "model.text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "implicit-json",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 1.2267,
+      "model_calls": 1,
+      "prompt_tokens": 222,
+      "output_tokens": 49,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "{\n  \"ticket_id\": \"T-42\",\n  \"owner\": \"周宁\",\n  \"priority\": \"高\",\n  \"hours\": 6.5\n}",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "仅返回JSON对象，不加代码块。数据：票据号T-42，负责人周宁，优先级高，工时6.5。字段使用ticket_id、owner、priority、hours。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "票据号T-42，负责人周宁，优先级高，工时6.5"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.text-step/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "仅返回JSON对象，不加代码块。数据：票据号T-42，负责人周宁，优先级高，工时6.5。字段使用ticket_id、owner、priority、hours。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "json",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "ticket_id",
+                  "owner",
+                  "priority",
+                  "hours",
+                  "T-42",
+                  "周宁",
+                  "高",
+                  "6.5"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "output": "票据号T-42，负责人周宁，优先级高，工时6.5",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "model.text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "output": "{\n  \"ticket_id\": \"T-42\",\n  \"owner\": \"周宁\",\n  \"priority\": \"高\",\n  \"hours\": 6.5\n}",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "model.text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "implicit-three-way-relation",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0052,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "B最快（延迟80毫秒，价格0.05元）；A最便宜（延迟140毫秒，价格0.02元）；C延迟居中（延迟110毫秒，价格0.03元）。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用两句话以内比较数据：A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元。结论需指出B响应最快、A价格最低、C响应居中，六个数值都要保留。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "relation_guard",
+            "capability": "tool.relations",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.relation-claims/v1",
+              "output_schema": "vdnc.relation-assessment/v1",
+              "verifier_profile": "vdnc.relations-valid/v1",
+              "version": "1"
+            },
+            "instruction": "生成前根据证据检查关系契约；冲突或不支持时停止",
+            "input": {
+              "source": "evidence",
+              "claims": [
+                {
+                  "entity": "B",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "A",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "C",
+                  "relation": "middle_latency"
+                }
+              ]
+            },
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "relations_valid",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "tool.comparison_text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.comparison-evidence/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.grounded-comparison/v1",
+              "version": "1"
+            },
+            "instruction": "用两句话以内比较数据：A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元。结论需指出B响应最快、A价格最低、C响应居中，六个数值都要保留。",
+            "input": {
+              "source": "evidence",
+              "guard": "relation_guard",
+              "claims": [
+                {
+                  "entity": "B",
+                  "relation": "fastest"
+                },
+                {
+                  "entity": "A",
+                  "relation": "cheapest"
+                },
+                {
+                  "entity": "C",
+                  "relation": "middle_latency"
+                }
+              ],
+              "include_all_metrics": true
+            },
+            "depends_on": [
+              "evidence",
+              "relation_guard"
+            ],
+            "control_dependencies": [
+              "relation_guard"
+            ],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "B",
+                  "relation": "fastest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "A",
+                  "relation": "cheapest"
+                }
+              },
+              {
+                "type": "relation_claim",
+                "value": {
+                  "entity": "C",
+                  "relation": "middle_latency"
+                }
+              },
+              {
+                "type": "entity_metrics_grounded",
+                "value": {
+                  "source": "evidence",
+                  "require_all": true
+                }
+              },
+              {
+                "type": "relations_grounded",
+                "value": {
+                  "source": "evidence",
+                  "claims": [
+                    {
+                      "entity": "B",
+                      "relation": "fastest"
+                    },
+                    {
+                      "entity": "A",
+                      "relation": "cheapest"
+                    },
+                    {
+                      "entity": "C",
+                      "relation": "middle_latency"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "relation_guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "output": {
+              "status": "supported",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "B",
+                    "relation": "fastest"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "A": "140",
+                    "B": "80",
+                    "C": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "A",
+                    "relation": "cheapest"
+                  },
+                  "status": "supported",
+                  "metric": "price",
+                  "unit": "元",
+                  "values": {
+                    "A": "0.02",
+                    "B": "0.05",
+                    "C": "0.03"
+                  },
+                  "reason": "类型化证据支持关系"
+                },
+                {
+                  "claim": {
+                    "entity": "C",
+                    "relation": "middle_latency"
+                  },
+                  "status": "supported",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "A": "140",
+                    "B": "80",
+                    "C": "110"
+                  },
+                  "reason": "类型化证据支持关系"
+                }
+              ]
+            },
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "output": "B最快（延迟80毫秒，价格0.05元）；A最便宜（延迟140毫秒，价格0.02元）；C延迟居中（延迟110毫秒，价格0.03元）。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "relation_guard": [
+          {
+            "capability": "tool.relations",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:e7108f43d0c3614cbe81c421aaeb2d79ba821c237cb9d744668d2779f3d0f768",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "tool.comparison_text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:d8e3dc6e1c1760d1c5b01998ef09b193ab11b6c9afe9174bf505b31767b0f943",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "implicit-release-update",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 1.1428,
+      "model_calls": 1,
+      "prompt_tokens": 309,
+      "output_tokens": 41,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Vega 3.1计划于11月6日20:00发布，包含9项功能，并有1项延期，最终测试通过率达到100%。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "将下面信息写成一句话，控制在58字以内。信息：Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%。成稿应保留Vega 3.1、11月6日20:00、9项功能、1项延期和100%。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.text-step/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "将下面信息写成一句话，控制在58字以内。信息：Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%。成稿应保留Vega 3.1、11月6日20:00、9项功能、1项延期和100%。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Vega 3.1",
+                  "11月6日20:00",
+                  "9项功能",
+                  "1项延期",
+                  "100%"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "output": "Vega 3.1计划于11月6日20:00发布，含9项功能，1项延期，测试通过率100%",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "model.text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "output": "Vega 3.1计划于11月6日20:00发布，包含9项功能，并有1项延期，最终测试通过率达到100%。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "model.text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    },
+    {
+      "case_id": "implicit-support-reply",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.8499,
+      "model_calls": 1,
+      "prompt_tokens": 261,
+      "output_tokens": 28,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "用一句话回复客户。事实：工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。回复需带上S-91、68.8元、正在复核和暂未作出退款决定；不要承诺已经退款。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.literal-value/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定"
+            },
+            "depends_on": [],
+            "control_dependencies": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "fallback_capabilities": [],
+            "capability_contract": {
+              "input_schema": "vdnc.text-step/v1",
+              "output_schema": "vdnc.text-candidate/v1",
+              "verifier_profile": "vdnc.acceptance/v1",
+              "version": "1"
+            },
+            "instruction": "用一句话回复客户。事实：工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。回复需带上S-91、68.8元、正在复核和暂未作出退款决定；不要承诺已经退款。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "control_dependencies": [],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "S-91",
+                  "68.8元",
+                  "正在复核",
+                  "暂未作出退款决定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "已经退款"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "output": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "capability": "model.text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "output": "工单S-91涉及68.8元重复收费，目前正在复核，暂未作出退款决定。",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:5fe4f06b46d4e193ff1d9e6e4dcd01d936cf91a00ed089d2219c73beff3b1677",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "write": [
+          {
+            "capability": "model.text",
+            "contract_status": "verified",
+            "contract_fingerprint": "sha256:bdd510d9f3af567a9cc51afea7824ead596e1bb026fdefcd669a8dda3d3bb3b9",
+            "input_schema_status": "valid",
+            "output_schema_status": "valid",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 0
+    }
+  ]
+}

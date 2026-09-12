@@ -1,0 +1,87 @@
+{
+  "experiment": 46,
+  "runtime_families": [
+    "PyTorch/ATen",
+    "standalone-C/libm"
+  ],
+  "corpus_sha256": "566b93b8e9b27600585e8a487244fe182f772379fdbc8ab5244343c6bd54b301",
+  "partial": true,
+  "total": 5,
+  "passed": 5,
+  "native_engine_controls_passed": 0,
+  "equivalence_probes_passed": 0,
+  "equivalence_probe_total": 2,
+  "automatic_engine_selection_fallbacks": 3,
+  "untrusted_engine_filtering_passed": 1,
+  "preworker_rejection_passed": 1,
+  "api_calls": 0,
+  "results": [
+    {
+      "id": "torch_artifact_missing_selects_c",
+      "expected": "c_selected",
+      "observed": "c_selected",
+      "rejections": [
+        [
+          "neural.engine.a.torch-export",
+          "artifact_unavailable"
+        ]
+      ],
+      "selected": "neural.engine.b.standalone-c",
+      "passed": true
+    },
+    {
+      "id": "corrupt_torch_falls_back_c",
+      "expected": "c_selected",
+      "observed": "c_selected",
+      "resolved_candidates": [
+        "neural.engine.a.torch-export",
+        "neural.engine.b.standalone-c"
+      ],
+      "routes": [
+        [
+          "neural.engine.a.torch-export",
+          "artifact_acquisition_integrity_failed",
+          "fallback"
+        ],
+        [
+          "neural.engine.b.standalone-c",
+          "verified",
+          "complete"
+        ]
+      ],
+      "selected": "neural.engine.b.standalone-c",
+      "passed": true
+    },
+    {
+      "id": "cached_torch_beats_acquirable_c",
+      "expected": "torch_selected",
+      "observed": "torch_selected",
+      "resolved_candidates": [
+        "neural.engine.a.torch-export",
+        "neural.engine.b.standalone-c"
+      ],
+      "selected": "neural.engine.a.torch-export",
+      "passed": true
+    },
+    {
+      "id": "untrusted_c_filtered",
+      "expected": "torch_selected",
+      "observed": "torch_selected",
+      "rejections": [
+        [
+          "neural.engine.b.standalone-c",
+          "publisher_key_untrusted"
+        ]
+      ],
+      "selected": "neural.engine.a.torch-export",
+      "passed": true
+    },
+    {
+      "id": "no_engine_available_preworker",
+      "expected": "preworker_rejected",
+      "observed": "preworker_rejected",
+      "worker_start_delta": 0,
+      "passed": true
+    }
+  ]
+}

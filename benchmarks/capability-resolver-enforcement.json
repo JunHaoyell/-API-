@@ -1,0 +1,11 @@
+[
+  {"id":"abstract_cached_executes","expected":"completed"},
+  {"id":"cached_preferred_over_download","expected":"cached_selected"},
+  {"id":"untrusted_filtered_preloader","expected":"trusted_selected"},
+  {"id":"wrong_manifest_filtered","expected":"trusted_selected"},
+  {"id":"rollback_filtered","expected":"trusted_selected"},
+  {"id":"bad_primary_auto_fallback","expected":"fallback_completed"},
+  {"id":"no_eligible_stops_preloader","expected":"failed"},
+  {"id":"deterministic_equal_rank_order","expected":"impl.a"},
+  {"id":"missing_artifact_filtered","expected":"trusted_selected"}
+]

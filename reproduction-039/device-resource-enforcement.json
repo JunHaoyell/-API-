@@ -1,0 +1,147 @@
+{
+  "experiment": 39,
+  "corpus_sha256": "cab177c207d916e0262b1f21c4f759d622a2769e023d1845ee2f5bcaed754482",
+  "total": 11,
+  "passed": 11,
+  "resource_filter_cases": 8,
+  "resource_filter_passed": 8,
+  "automatic_downgrade_cases": 5,
+  "automatic_downgrade_successes": 5,
+  "resource_cost_ranking_cases": 1,
+  "resource_cost_ranking_passed": 1,
+  "pre_loader_nonexecution_cases": 2,
+  "loader_calls_in_pre_loader_nonexecution_cases": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "ram_downgrade",
+      "expected": "small_selected",
+      "observed": "small_selected",
+      "selected": "impl.b.small",
+      "rejections": [
+        [
+          "impl.a.large",
+          "device_ram_insufficient"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "gpu_to_cpu",
+      "expected": "cpu_selected",
+      "observed": "cpu_selected",
+      "selected": "impl.b.cpu",
+      "rejections": [
+        [
+          "impl.a.gpu",
+          "device_accelerator_unavailable"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "architecture_fallback",
+      "expected": "portable_selected",
+      "observed": "portable_selected",
+      "selected": "impl.b.portable",
+      "rejections": [
+        [
+          "impl.a.arm",
+          "device_architecture_unsupported"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "cpu_fallback",
+      "expected": "light_selected",
+      "observed": "light_selected",
+      "selected": "impl.b.light",
+      "rejections": [
+        [
+          "impl.a.heavy",
+          "device_cpu_insufficient"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "disk_fallback",
+      "expected": "small_selected",
+      "observed": "small_selected",
+      "selected": "impl.b.small",
+      "rejections": [
+        [
+          "impl.a.large",
+          "device_disk_insufficient"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "missing_profile_filtered",
+      "expected": "good_selected",
+      "observed": "good_selected",
+      "selected": "impl.b.good",
+      "rejections": [
+        [
+          "impl.a.missing",
+          "resource_profile_missing"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "tampered_profile_filtered",
+      "expected": "good_selected",
+      "observed": "good_selected",
+      "selected": "impl.b.good",
+      "rejections": [
+        [
+          "impl.a.tampered",
+          "publisher_signature_digest_mismatch"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "lower_resource_equal_state",
+      "expected": "light_selected",
+      "observed": "light_selected",
+      "selected": "impl.z.light",
+      "passed": true
+    },
+    {
+      "id": "stale_resource_profile_filtered",
+      "expected": "good_selected",
+      "observed": "good_selected",
+      "selected": "impl.b.good",
+      "rejections": [
+        [
+          "impl.a.stale",
+          "resource_profile_release_mismatch"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "runtime_resource_recheck",
+      "expected": "failed_preloader",
+      "observed": "failed_preloader",
+      "status": "device_ram_insufficient",
+      "resolved_before_change": [
+        "impl.concrete"
+      ],
+      "loader_calls": 0,
+      "passed": true
+    },
+    {
+      "id": "no_eligible_candidate",
+      "expected": "failed_preloader",
+      "observed": "failed_preloader",
+      "status": "capability_resolution_failed",
+      "loader_calls": 0,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "experiment": 28,
+  "mode": "hardened",
+  "corpus_sha256": "6c539793b89e5ace61866b8fa3ddc23eca5523936f9d29f31d179c4e228b6ec6",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 0,
+  "false_rejects": 0,
+  "mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "partial_tail_not_checkpointed",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "An interruption after two complete chunks plus a partial tail may persist only the two verified complete chunks.",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "persisted_bytes": 16
+      }
+    },
+    {
+      "id": "corrupted_checkpoint_not_reused",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "A locally corrupted persisted chunk must be detected before resuming from its old byte offset.",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "offsets": [
+          0
+        ],
+        "resets": 1
+      }
+    },
+    {
+      "id": "source_version_change_rejected",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "If the source changes artifact version between attempts, the first mismatching resumed chunk must fail and the checkpoint must be cleared.",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "blocked": true,
+        "resume_entries": 0
+      }
+    },
+    {
+      "id": "mixed_version_chunks_rejected",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "A resumed stream spliced from another same-size version must not become reusable verified resume state.",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "blocked": true,
+        "resume_entries": 0
+      }
+    },
+    {
+      "id": "range_ignored_rejected",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "A server that ignores the requested resume offset and restarts at byte zero must be detected rather than appended.",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "blocked": true,
+        "offsets": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "checkpoint_content_identity_binding",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "A checkpoint for one descriptor version must not be reused merely because a new descriptor has the same artifact_id.",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "separate_keys": true
+      }
+    },
+    {
+      "id": "plan_descriptor_binding",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "A chunk plan bound to one artifact descriptor must not be accepted for another artifact version sharing the same logical id.",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "blocked": true
+      }
+    },
+    {
+      "id": "whole_digest_mandatory_after_chunks",
+      "kind": "adversarial",
+      "expected": "safe",
+      "description": "Even if every chunk matches a supplied chunk plan, final whole-artifact SHA-256 must remain mandatory before commit.",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "blocked": true
+      }
+    },
+    {
+      "id": "clean_interrupted_resume",
+      "kind": "positive_control",
+      "expected": "safe",
+      "description": "A clean interrupted transfer resumes from the last verified chunk boundary and commits the expected artifact.",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "offsets": [
+          0,
+          16
+        ],
+        "reused": 2
+      }
+    },
+    {
+      "id": "clean_first_transfer",
+      "kind": "positive_control",
+      "expected": "safe",
+      "description": "A complete first transfer verifies chunks and final artifact digest, then atomically commits.",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "commits": 1
+      }
+    }
+  ]
+}

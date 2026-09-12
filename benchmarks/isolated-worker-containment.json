@@ -1,0 +1,12 @@
+[
+  {"id":"memory_overrun","adversarial":true,"expected":"memory_killed"},
+  {"id":"wall_overrun","adversarial":true,"expected":"timeout_killed"},
+  {"id":"cpu_overrun","adversarial":true,"expected":"cpu_killed"},
+  {"id":"hard_exit","adversarial":true,"expected":"crash_contained"},
+  {"id":"python_exception","adversarial":true,"expected":"crash_contained"},
+  {"id":"parent_state_mutation","adversarial":true,"expected":"parent_isolated"},
+  {"id":"memory_fallback","adversarial":true,"expected":"contained_fallback"},
+  {"id":"crash_fallback","adversarial":true,"expected":"contained_fallback"},
+  {"id":"normal_execution","adversarial":false,"expected":"completed"},
+  {"id":"safe_abstract_selection","adversarial":false,"expected":"completed"}
+]

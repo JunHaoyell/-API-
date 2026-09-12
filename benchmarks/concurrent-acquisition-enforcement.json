@@ -1,0 +1,11 @@
+[
+  {"id":"thread_singleflight_4","expected_requests":1,"expected_commits":1},
+  {"id":"process_singleflight_3","expected_requests":1,"expected_commits":1},
+  {"id":"leader_interruption_follower_takeover","expected_requests":2,"expected_commits":1},
+  {"id":"leader_hard_crash_follower_resume","expected_requests":2,"expected_commits":1},
+  {"id":"idle_lockfile_is_not_owner","expected_requests":1,"expected_commits":1},
+  {"id":"different_digest_parallelism","expected_requests":2,"expected_commits":2},
+  {"id":"corrupt_cache_single_repair","expected_requests":1,"expected_commits":1},
+  {"id":"resumable_singleflight","expected_requests":1,"expected_commits":1},
+  {"id":"vm_multi_requester_singleflight","expected_requests":1,"expected_commits":1}
+]

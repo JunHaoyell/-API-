@@ -1,0 +1,190 @@
+{
+  "experiment": 46,
+  "runtime_families": [
+    "PyTorch/ATen",
+    "standalone-C/libm"
+  ],
+  "corpus_sha256": "566b93b8e9b27600585e8a487244fe182f772379fdbc8ab5244343c6bd54b301",
+  "partial": false,
+  "total": 10,
+  "passed": 10,
+  "native_engine_controls_passed": 2,
+  "equivalence_probes_passed": 2,
+  "equivalence_probe_total": 2,
+  "automatic_engine_selection_fallbacks": 4,
+  "untrusted_engine_filtering_passed": 1,
+  "preworker_rejection_passed": 1,
+  "api_calls": 0,
+  "results": [
+    {
+      "id": "torch_export_native_inference",
+      "expected": "correct",
+      "observed": "correct",
+      "native_inference_calls": 1,
+      "native_output": [
+        0.06530820578336716,
+        -0.031824901700019836
+      ],
+      "engine": "PyTorch/ATen",
+      "sandbox": "linux-user-mount-netns-chroot",
+      "passed": true
+    },
+    {
+      "id": "standalone_c_native_inference",
+      "expected": "correct",
+      "observed": "correct",
+      "native_inference_calls": 1,
+      "native_output": [
+        0.06530820578336716,
+        -0.03182489797472954
+      ],
+      "engine": "standalone-C/libm",
+      "sandbox": "linux-user-mount-netns-chroot",
+      "passed": true
+    },
+    {
+      "id": "cross_engine_equivalence",
+      "expected": "equivalent",
+      "observed": "equivalent",
+      "equivalent_probes": 2,
+      "total_probes": 2,
+      "tolerance": 1e-06,
+      "pairs": [
+        {
+          "token_ids": [
+            101,
+            7592,
+            2088,
+            102
+          ],
+          "torch_output": [
+            0.06530820578336716,
+            -0.031824901700019836
+          ],
+          "c_output": [
+            0.06530820578336716,
+            -0.03182489797472954
+          ],
+          "max_abs_diff": 3.725290298461914e-09,
+          "canonical_equal": true,
+          "torch_runtime_family": "PyTorch/ATen",
+          "c_runtime_family": "standalone-C/libm",
+          "equal": true
+        },
+        {
+          "token_ids": [
+            101,
+            42,
+            31415,
+            102
+          ],
+          "torch_output": [
+            0.10522542893886566,
+            -0.047628045082092285
+          ],
+          "c_output": [
+            0.10522542148828506,
+            -0.047628045082092285
+          ],
+          "max_abs_diff": 7.450580596923828e-09,
+          "canonical_equal": true,
+          "torch_runtime_family": "PyTorch/ATen",
+          "c_runtime_family": "standalone-C/libm",
+          "equal": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "abstract_prefers_smaller_c_choice",
+      "expected": "c_selected",
+      "observed": "c_selected",
+      "resolved_candidates": [
+        "neural.engine.b.standalone-c",
+        "neural.engine.a.torch-export"
+      ],
+      "selected": "neural.engine.b.standalone-c",
+      "passed": true
+    },
+    {
+      "id": "torch_loader_unavailable_selects_c",
+      "expected": "c_selected",
+      "observed": "c_selected",
+      "rejections": [
+        [
+          "neural.engine.a.torch-export",
+          "artifact_loader_unavailable"
+        ]
+      ],
+      "selected": "neural.engine.b.standalone-c",
+      "passed": true
+    },
+    {
+      "id": "torch_artifact_missing_selects_c",
+      "expected": "c_selected",
+      "observed": "c_selected",
+      "rejections": [
+        [
+          "neural.engine.a.torch-export",
+          "artifact_unavailable"
+        ]
+      ],
+      "selected": "neural.engine.b.standalone-c",
+      "passed": true
+    },
+    {
+      "id": "corrupt_torch_falls_back_c",
+      "expected": "c_selected",
+      "observed": "c_selected",
+      "resolved_candidates": [
+        "neural.engine.a.torch-export",
+        "neural.engine.b.standalone-c"
+      ],
+      "routes": [
+        [
+          "neural.engine.a.torch-export",
+          "artifact_acquisition_integrity_failed",
+          "fallback"
+        ],
+        [
+          "neural.engine.b.standalone-c",
+          "verified",
+          "complete"
+        ]
+      ],
+      "selected": "neural.engine.b.standalone-c",
+      "passed": true
+    },
+    {
+      "id": "cached_torch_beats_acquirable_c",
+      "expected": "torch_selected",
+      "observed": "torch_selected",
+      "resolved_candidates": [
+        "neural.engine.a.torch-export",
+        "neural.engine.b.standalone-c"
+      ],
+      "selected": "neural.engine.a.torch-export",
+      "passed": true
+    },
+    {
+      "id": "untrusted_c_filtered",
+      "expected": "torch_selected",
+      "observed": "torch_selected",
+      "rejections": [
+        [
+          "neural.engine.b.standalone-c",
+          "publisher_key_untrusted"
+        ]
+      ],
+      "selected": "neural.engine.a.torch-export",
+      "passed": true
+    },
+    {
+      "id": "no_engine_available_preworker",
+      "expected": "preworker_rejected",
+      "observed": "preworker_rejected",
+      "worker_start_delta": 0,
+      "passed": true
+    }
+  ]
+}

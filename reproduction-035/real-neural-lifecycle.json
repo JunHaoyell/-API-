@@ -1,0 +1,46 @@
+{
+  "experiment": 35,
+  "mode": "real_neural_lifecycle",
+  "total": 6,
+  "passed": 6,
+  "api_calls": 0,
+  "scenarios": [
+    {
+      "id": "cold_start_auto_acquire",
+      "passed": true,
+      "http_requests": 2,
+      "commits": 2,
+      "neural_inference_calls": 1
+    },
+    {
+      "id": "warm_cache_no_network",
+      "passed": true,
+      "http_delta": 0
+    },
+    {
+      "id": "offline_restart_persistent_cache",
+      "passed": true,
+      "http_requests": 0,
+      "neural_inference_calls": 1
+    },
+    {
+      "id": "tampered_cache_offline_fail_closed",
+      "passed": true,
+      "status": "artifact_integrity_failed",
+      "neural_inference_calls": 0
+    },
+    {
+      "id": "tampered_cache_auto_repair",
+      "passed": true,
+      "http_requests": 1,
+      "commits": 1,
+      "neural_inference_calls": 1
+    },
+    {
+      "id": "revoked_publisher_blocks_cached_model",
+      "passed": true,
+      "status": "publisher_key_revoked",
+      "neural_inference_calls": 0
+    }
+  ]
+}

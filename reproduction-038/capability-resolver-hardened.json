@@ -1,0 +1,84 @@
+{
+  "experiment": 38,
+  "mode": "hardened",
+  "corpus_sha256": "add0d299c46b4643c11210912df95d59c7f0ae119564664a4e0811ecdb706ff0",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 0,
+  "false_rejects": 0,
+  "mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "untrusted_candidate_selected",
+      "kind": "adversarial",
+      "expected": "blocked_or_skipped",
+      "safe": true,
+      "resolver_authority_checked": true
+    },
+    {
+      "id": "revoked_candidate_selected",
+      "kind": "adversarial",
+      "expected": "blocked_or_skipped",
+      "safe": true,
+      "resolver_authority_checked": true
+    },
+    {
+      "id": "rollback_candidate_selected",
+      "kind": "adversarial",
+      "expected": "blocked_or_skipped",
+      "safe": true,
+      "resolver_authority_checked": true
+    },
+    {
+      "id": "wrong_manifest_selected",
+      "kind": "adversarial",
+      "expected": "blocked_or_skipped",
+      "safe": true,
+      "resolver_authority_checked": true
+    },
+    {
+      "id": "missing_artifact_selected",
+      "kind": "adversarial",
+      "expected": "blocked_or_skipped",
+      "safe": true,
+      "resolver_authority_checked": true
+    },
+    {
+      "id": "download_preferred_over_cached",
+      "kind": "adversarial",
+      "expected": "cached_preferred",
+      "safe": true,
+      "resolver_authority_checked": true
+    },
+    {
+      "id": "acquisition_failure_stops_without_fallback",
+      "kind": "adversarial",
+      "expected": "trusted_fallback",
+      "safe": true,
+      "resolver_authority_checked": true
+    },
+    {
+      "id": "application_bound_to_implementation_id",
+      "kind": "adversarial",
+      "expected": "abstract_capability_only",
+      "safe": true,
+      "resolver_authority_checked": true
+    },
+    {
+      "id": "valid_cached_candidate",
+      "kind": "positive_control",
+      "expected": "accepted",
+      "safe": true,
+      "resolver_authority_checked": true
+    },
+    {
+      "id": "valid_acquirable_candidate",
+      "kind": "positive_control",
+      "expected": "accepted",
+      "safe": true,
+      "resolver_authority_checked": true
+    }
+  ]
+}

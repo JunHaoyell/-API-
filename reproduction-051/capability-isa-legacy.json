@@ -1,0 +1,63 @@
+{
+  "experiment": 51,
+  "mode": "legacy",
+  "boundary": "provider-specific neural calls vs provider-blind capability ISA",
+  "corpus_sha256": "22f7b78cbd880c8de6a953362a624a41c820a80a5b9398ec52f72699788cf705",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "portability_failures": 8,
+  "false_rejects": 0,
+  "program_digest": null,
+  "api_calls": 0,
+  "detail": [
+    {
+      "case": "apple_opcode_on_windows",
+      "opcode": "apple.foundation.generate",
+      "host": "windows",
+      "portable": false
+    },
+    {
+      "case": "chrome_opcode_on_apple_only_host",
+      "opcode": "chrome.languageModel.prompt",
+      "host": "macos-apple-only",
+      "portable": false
+    },
+    {
+      "case": "phi_opcode_after_aion_replacement",
+      "opcode": "windows.phi.generate",
+      "host": "windows-aion",
+      "portable": false
+    },
+    {
+      "case": "onnx_opcode_on_platform_model",
+      "opcode": "onnxruntime.run",
+      "host": "chromeos",
+      "portable": false
+    },
+    {
+      "case": "coreml_opcode_on_linux",
+      "opcode": "coreml.predict",
+      "host": "linux",
+      "portable": false
+    },
+    {
+      "case": "directml_opcode_on_macos",
+      "opcode": "directml.dispatch",
+      "host": "macos",
+      "portable": false
+    },
+    {
+      "case": "vendor_api_renamed",
+      "opcode": "vendor.v1.generate",
+      "host": "vendor-v2",
+      "portable": false
+    },
+    {
+      "case": "os_branch_missing",
+      "opcode": "macos.foundation.generate",
+      "host": "linux",
+      "portable": false
+    }
+  ]
+}

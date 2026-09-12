@@ -1,0 +1,26 @@
+{
+  "experiment": 48,
+  "status": "candidate",
+  "development_container": {
+    "deterministic_boundary": {
+      "legacy_adversarial_failures": "8/8",
+      "hardened_adversarial_failures": "0/8",
+      "false_rejects": "0/2"
+    },
+    "static_fixture_tests": "9/9",
+    "onnx_artifact": {
+      "cacheName": "vdnc-exp048-model.onnx",
+      "modelSize": 529,
+      "modelSha256": "4f7cd9e4e9bb9fbcfca9f849c7147edebc03143f38577545d4ecb433930ba7c1",
+      "defaultInput": [
+        0.0015411612115663385,
+        0.11584649423971924,
+        0.031860837720302126,
+        0.0015564202334630351
+      ]
+    },
+    "real_browser_enforcement": "not claimed",
+    "browser_blocker": "installed Chromium policy blocks localhost/file navigation with ERR_BLOCKED_BY_ADMINISTRATOR"
+  },
+  "freeze_gate": "Run experiments.reproduce_experiment_048 on a normal target browser host and require 10/10 real-browser enforcement."
+}

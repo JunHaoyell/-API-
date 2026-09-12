@@ -1,0 +1,107 @@
+{
+  "mode": "typed",
+  "corpus_sha256": "4bf9e12b83d3f4a79c3199946b364a3103ab5668d9120457010df2f2c99de53f",
+  "total": 10,
+  "mismatches": 0,
+  "model_calls": 0,
+  "outcomes": {
+    "capability_error": 2,
+    "completed": 2,
+    "contract_conflict": 1,
+    "execution_error": 1,
+    "unsupported": 1,
+    "verification_failed": 3
+  },
+  "results": [
+    {
+      "id": "verified-first-attempt",
+      "scenario": "verified",
+      "expected_outcome": "completed",
+      "expected_attempts": 1,
+      "actual_outcome": "completed",
+      "actual_attempts": 1,
+      "passed": true
+    },
+    {
+      "id": "verified-after-repair",
+      "scenario": "repaired",
+      "expected_outcome": "completed",
+      "expected_attempts": 2,
+      "actual_outcome": "completed",
+      "actual_attempts": 2,
+      "passed": true
+    },
+    {
+      "id": "verification-retries-exhausted",
+      "scenario": "exhausted",
+      "expected_outcome": "verification_failed",
+      "expected_attempts": 3,
+      "actual_outcome": "verification_failed",
+      "actual_attempts": 3,
+      "passed": true
+    },
+    {
+      "id": "relation-contract-conflict",
+      "scenario": "contract_conflict",
+      "expected_outcome": "contract_conflict",
+      "expected_attempts": 1,
+      "actual_outcome": "contract_conflict",
+      "actual_attempts": 1,
+      "passed": true
+    },
+    {
+      "id": "relation-semantics-unsupported",
+      "scenario": "unsupported",
+      "expected_outcome": "unsupported",
+      "expected_attempts": 1,
+      "actual_outcome": "unsupported",
+      "actual_attempts": 1,
+      "passed": true
+    },
+    {
+      "id": "capability-not-installed",
+      "scenario": "missing_capability",
+      "expected_outcome": "capability_error",
+      "expected_attempts": 0,
+      "actual_outcome": "capability_error",
+      "actual_attempts": 0,
+      "passed": true
+    },
+    {
+      "id": "capability-handler-rejected",
+      "scenario": "capability_error",
+      "expected_outcome": "capability_error",
+      "expected_attempts": 0,
+      "actual_outcome": "capability_error",
+      "actual_attempts": 0,
+      "passed": true
+    },
+    {
+      "id": "malformed-guard-result",
+      "scenario": "malformed_guard",
+      "expected_outcome": "verification_failed",
+      "expected_attempts": 2,
+      "actual_outcome": "verification_failed",
+      "actual_attempts": 2,
+      "passed": true
+    },
+    {
+      "id": "unknown-acceptance-rule",
+      "scenario": "unknown_rule",
+      "expected_outcome": "verification_failed",
+      "expected_attempts": 2,
+      "actual_outcome": "verification_failed",
+      "actual_attempts": 2,
+      "passed": true
+    },
+    {
+      "id": "unexpected-runtime-error",
+      "scenario": "runtime_error",
+      "expected_outcome": "execution_error",
+      "expected_attempts": 0,
+      "actual_outcome": "execution_error",
+      "actual_attempts": 0,
+      "passed": true
+    }
+  ]
+}

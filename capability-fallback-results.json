@@ -1,0 +1,249 @@
+{
+  "summary": [
+    {
+      "model": "gemma3:4b",
+      "mode": "vdnc",
+      "passed": 2,
+      "total": 3,
+      "pass_rate": 0.6667,
+      "elapsed_seconds": 0.0004,
+      "average_seconds": 0.0001,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 1,
+      "fallbacks": 0,
+      "zero_model_tasks": 3,
+      "normalizations": 0,
+      "capability_switches": 2,
+      "outcomes": {
+        "completed": 2,
+        "contract_conflict": 1
+      }
+    }
+  ],
+  "startup": [
+    {
+      "model": "gemma3:4b",
+      "elapsed_seconds": 0.0,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "skipped": true
+    }
+  ],
+  "results": [
+    {
+      "case_id": "missing-primary-to-literal",
+      "model": "gemma3:4b",
+      "mode": "vdnc",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 0,
+      "output": "ok",
+      "error": null,
+      "compiled_program": null,
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.0,
+      "attempt_trace": {
+        "probe": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "output": "ok",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "probe": [
+          {
+            "capability": "tool.not_installed",
+            "outcome": "capability_error",
+            "action": "fallback",
+            "next_capability": "tool.literal",
+            "reason": "当前能力不能完成同一契约"
+          },
+          {
+            "capability": "tool.literal",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 1
+    },
+    {
+      "case_id": "verification-budget-to-template",
+      "model": "gemma3:4b",
+      "mode": "vdnc",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.0,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 1,
+      "fallbacks": 0,
+      "output": "ok",
+      "error": null,
+      "compiled_program": null,
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.0,
+      "attempt_trace": {
+        "probe": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "output": "bad",
+            "passed": false,
+            "failures": [
+              "结果必须等于 'ok'"
+            ],
+            "status": "verification_failed"
+          },
+          {
+            "attempt": 2,
+            "capability": "tool.literal",
+            "output": "bad",
+            "passed": false,
+            "failures": [
+              "结果必须等于 'ok'"
+            ],
+            "status": "verification_failed"
+          },
+          {
+            "attempt": 3,
+            "capability": "tool.template",
+            "output": "ok",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "outcome": "completed",
+      "route_trace": {
+        "probe": [
+          {
+            "capability": "tool.literal",
+            "outcome": "verification_failed",
+            "action": "retry",
+            "next_capability": null,
+            "reason": "先用当前能力修复未通过的候选"
+          },
+          {
+            "capability": "tool.literal",
+            "outcome": "verification_failed",
+            "action": "fallback",
+            "next_capability": "tool.template",
+            "reason": "当前能力的验证预算已耗尽"
+          },
+          {
+            "capability": "tool.template",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ]
+      },
+      "capability_switches": 1
+    },
+    {
+      "case_id": "contract-conflict-never-falls-back",
+      "model": "gemma3:4b",
+      "mode": "vdnc",
+      "trial": 1,
+      "passed": false,
+      "elapsed_seconds": 0.0004,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "retries": 0,
+      "fallbacks": 0,
+      "output": "",
+      "error": "step 'guard' stopped: contract_conflict: 关系前置检查未通过：{\"status\": \"contradicted\", \"checks\": [{\"claim\": {\"entity\": \"A\", \"relation\": \"fastest\"}, \"status\": \"contradicted\", \"metric\": \"latency\", \"unit\": \"毫秒\", \"values\": {\"A\": \"140\", \"B\": \"80\"}, \"reason\": \"类型化证据与要求的关系矛盾\"}]}",
+      "compiled_program": null,
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.0,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "capability": "tool.literal",
+            "output": "A延迟140毫秒；B延迟80毫秒",
+            "passed": true,
+            "failures": [],
+            "status": "verified"
+          }
+        ],
+        "guard": [
+          {
+            "attempt": 1,
+            "capability": "tool.relations",
+            "output": {
+              "status": "contradicted",
+              "checks": [
+                {
+                  "claim": {
+                    "entity": "A",
+                    "relation": "fastest"
+                  },
+                  "status": "contradicted",
+                  "metric": "latency",
+                  "unit": "毫秒",
+                  "values": {
+                    "A": "140",
+                    "B": "80"
+                  },
+                  "reason": "类型化证据与要求的关系矛盾"
+                }
+              ]
+            },
+            "passed": false,
+            "failures": [
+              "关系前置检查未通过：{\"status\": \"contradicted\", \"checks\": [{\"claim\": {\"entity\": \"A\", \"relation\": \"fastest\"}, \"status\": \"contradicted\", \"metric\": \"latency\", \"unit\": \"毫秒\", \"values\": {\"A\": \"140\", \"B\": \"80\"}, \"reason\": \"类型化证据与要求的关系矛盾\"}]}"
+            ],
+            "status": "contract_conflict"
+          }
+        ]
+      },
+      "outcome": "contract_conflict",
+      "route_trace": {
+        "evidence": [
+          {
+            "capability": "tool.literal",
+            "outcome": "verified",
+            "action": "complete",
+            "next_capability": null,
+            "reason": "候选已经通过原步骤验收契约"
+          }
+        ],
+        "guard": [
+          {
+            "capability": "tool.relations",
+            "outcome": "contract_conflict",
+            "action": "stop",
+            "next_capability": null,
+            "reason": "证据与契约矛盾，禁止更换能力绕过"
+          }
+        ]
+      },
+      "capability_switches": 0
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1",
+  "id": "research-writer",
+  "name": "研究报告写作能力",
+  "version": "0.1.0",
+  "compatible_base_models": ["qwen3:4b"],
+  "entry_capability": "model.text",
+  "permissions": ["local_documents:read"],
+  "artifacts": [],
+  "input_contract": "ResearchBrief",
+  "output_contract": "VerifiedReport",
+  "verification": ["non_empty", "citations_resolve"],
+  "minimum_memory_gb": 8,
+  "license": "UNLICENSED-DEMO"
+}
+

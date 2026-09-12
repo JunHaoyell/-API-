@@ -1,0 +1,9 @@
+{
+  "name": "vdnc-experiment-048-browser-opfs",
+  "private": true,
+  "version": "0.48.0",
+  "description": "Browser OPFS + ONNX Runtime Web WASM reproduction harness for Experiment 048",
+  "dependencies": {
+    "onnxruntime-web": "1.29.0"
+  }
+}

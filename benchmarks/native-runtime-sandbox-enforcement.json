@@ -1,0 +1,14 @@
+[
+  {"id":"sandboxed_native_inference","expected":"native_inference"},
+  {"id":"distinct_inputs","expected":"distinct"},
+  {"id":"zero_copy_handoff","expected":"zero_copy"},
+  {"id":"warm_attestation_zero_rehash","expected":"zero_rehash"},
+  {"id":"native_host_read_denied","expected":"os_denied"},
+  {"id":"native_host_write_denied","expected":"os_denied"},
+  {"id":"native_model_mutation_denied","expected":"os_denied"},
+  {"id":"native_network_denied","expected":"os_denied"},
+  {"id":"native_exec_denied","expected":"os_denied"},
+  {"id":"native_scratch_allowed","expected":"completed"},
+  {"id":"host_survives_denial","expected":"host_survived"},
+  {"id":"tampered_model_denied_before_worker","expected":"integrity_denied"}
+]

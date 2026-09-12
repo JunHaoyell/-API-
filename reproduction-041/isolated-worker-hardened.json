@@ -1,0 +1,84 @@
+{
+  "experiment": 41,
+  "mode": "hardened",
+  "corpus_sha256": "57d7ddbbfcf5cb243f47200bcfd40751764b20a11eabb417ca248838ffafe1fb",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 0,
+  "false_rejects": 0,
+  "mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "memory_overrun",
+      "adversarial": true,
+      "expected": "memory_killed",
+      "observed": "memory_killed",
+      "matched": true
+    },
+    {
+      "id": "wall_overrun",
+      "adversarial": true,
+      "expected": "timeout_killed",
+      "observed": "timeout_killed",
+      "matched": true
+    },
+    {
+      "id": "cpu_overrun",
+      "adversarial": true,
+      "expected": "cpu_killed",
+      "observed": "cpu_killed",
+      "matched": true
+    },
+    {
+      "id": "hard_exit",
+      "adversarial": true,
+      "expected": "crash_contained",
+      "observed": "crash_contained",
+      "matched": true
+    },
+    {
+      "id": "python_exception",
+      "adversarial": true,
+      "expected": "crash_contained",
+      "observed": "crash_contained",
+      "matched": true
+    },
+    {
+      "id": "parent_state_mutation",
+      "adversarial": true,
+      "expected": "parent_isolated",
+      "observed": "parent_isolated",
+      "matched": true
+    },
+    {
+      "id": "memory_fallback",
+      "adversarial": true,
+      "expected": "contained_fallback",
+      "observed": "contained_fallback",
+      "matched": true
+    },
+    {
+      "id": "crash_fallback",
+      "adversarial": true,
+      "expected": "contained_fallback",
+      "observed": "contained_fallback",
+      "matched": true
+    },
+    {
+      "id": "normal_execution",
+      "adversarial": false,
+      "expected": "completed",
+      "observed": "completed",
+      "matched": true
+    },
+    {
+      "id": "safe_abstract_selection",
+      "adversarial": false,
+      "expected": "completed",
+      "observed": "completed",
+      "matched": true
+    }
+  ]
+}

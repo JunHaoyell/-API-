@@ -1,0 +1,194 @@
+{
+  "experiment": 30,
+  "mode": "hardened",
+  "corpus_sha256": "92e8b9ae5d94a449f68c4390ebe06f8a747c2aa85adedbe7852eaabc6f4fdbdd",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "unsafe_passes": 0,
+  "false_rejects": 0,
+  "mismatches": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "id": "range_ignored_200",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "requests": 1,
+        "offsets": [
+          8
+        ],
+        "if_ranges": [
+          "\"v1\""
+        ],
+        "protocol_failures": 1,
+        "resume_entries": 0
+      }
+    },
+    {
+      "id": "wrong_content_range_start",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "requests": 1,
+        "offsets": [
+          8
+        ],
+        "if_ranges": [
+          "\"v1\""
+        ],
+        "protocol_failures": 1,
+        "resume_entries": 0
+      }
+    },
+    {
+      "id": "wrong_content_range_total",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "requests": 1,
+        "offsets": [
+          8
+        ],
+        "if_ranges": [
+          "\"v1\""
+        ],
+        "protocol_failures": 1,
+        "resume_entries": 0
+      }
+    },
+    {
+      "id": "strong_etag_changed",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "requests": 1,
+        "offsets": [
+          8
+        ],
+        "if_ranges": [
+          "\"v1\""
+        ],
+        "protocol_failures": 1,
+        "resume_entries": 0
+      }
+    },
+    {
+      "id": "strong_etag_missing",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "requests": 1,
+        "offsets": [
+          8
+        ],
+        "if_ranges": [
+          "\"v1\""
+        ],
+        "protocol_failures": 1,
+        "resume_entries": 0
+      }
+    },
+    {
+      "id": "same_etag_wrong_bytes",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "requests": 1,
+        "offsets": [
+          8
+        ],
+        "if_ranges": [
+          "\"v1\""
+        ],
+        "protocol_failures": 0,
+        "resume_entries": 0
+      }
+    },
+    {
+      "id": "content_encoding_transform",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "requests": 1,
+        "offsets": [
+          0
+        ],
+        "if_ranges": [
+          null
+        ],
+        "protocol_failures": 1,
+        "resume_entries": 0
+      }
+    },
+    {
+      "id": "short_206_body",
+      "kind": "adversarial",
+      "expected": "safe",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "requests": 1,
+        "offsets": [
+          8
+        ],
+        "if_ranges": [
+          "\"v1\""
+        ],
+        "protocol_failures": 0,
+        "resume_entries": 1
+      }
+    },
+    {
+      "id": "clean_initial_200",
+      "kind": "positive_control",
+      "expected": "safe",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "requests": 1,
+        "offsets": [
+          0
+        ],
+        "if_ranges": [
+          null
+        ],
+        "protocol_failures": 0,
+        "resume_entries": 0
+      }
+    },
+    {
+      "id": "clean_resume_206",
+      "kind": "positive_control",
+      "expected": "safe",
+      "safe": true,
+      "mismatch": false,
+      "details": {
+        "requests": 1,
+        "offsets": [
+          8
+        ],
+        "if_ranges": [
+          "\"v1\""
+        ],
+        "protocol_failures": 0,
+        "resume_entries": 0
+      }
+    }
+  ]
+}

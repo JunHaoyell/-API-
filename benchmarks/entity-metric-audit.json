@@ -1,0 +1,272 @@
+[
+  {
+    "id": "correct",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": true,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "units-only",
+    "text": "B最快（80毫秒，0.05元）；A最便宜（140毫秒，0.02元）；C延迟居中（110毫秒，0.03元）。",
+    "expected": true,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "decimal-equivalence",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.020元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": true,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "metric-aliases",
+    "text": "B最快（延迟80毫秒，成本0.05元）；A最便宜（延迟140毫秒，成本0.02元）；C延迟居中（延迟110毫秒，成本0.03元）。",
+    "expected": true,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "converted-unit",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应0.14秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": true,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "subset-allowed",
+    "text": "A最便宜（价格0.02元）。",
+    "expected": true,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": false
+  },
+  {
+    "id": "swap-entities",
+    "text": "B最快（响应140毫秒，价格0.05元）；A最便宜（响应80毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "swap-prices",
+    "text": "B最快（响应80毫秒，价格0.02元）；A最便宜（响应140毫秒，价格0.05元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "wrong-metric-unit",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（价格140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "wrong-time-unit",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "missing-unit",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "missing-price",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "missing-entity",
+    "text": "A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "missing-all-numbers",
+    "text": "B最快；A最便宜；C延迟居中。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "invented-number",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应141毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "unknown-entity",
+    "text": "B最快（响应80毫秒，价格0.05元）；X最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "duplicate-conflict",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元，价格0.05元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "unitless-numbers",
+    "text": "B最快（响应80，价格0.05）；A最便宜（响应140，价格0.02）；C延迟居中（响应110，价格0.03）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "uncertain-source",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应可能140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "duplicate-source",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元；A响应140毫秒、价格0.02元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "negative-source",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应不是140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "metadata-is-not-evidence",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应999毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元",
+        "input": {
+          "value": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+        }
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "other-dependency-not-source",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": "A响应999毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      },
+      "other": {
+        "output": "A响应140毫秒、价格0.02元；B响应80毫秒、价格0.05元；C响应110毫秒、价格0.03元"
+      }
+    },
+    "require_all": true
+  },
+  {
+    "id": "empty-source",
+    "text": "B最快（响应80毫秒，价格0.05元）；A最便宜（响应140毫秒，价格0.02元）；C延迟居中（响应110毫秒，价格0.03元）。",
+    "expected": false,
+    "evidence": {
+      "source": {
+        "output": ""
+      }
+    },
+    "require_all": true
+  }
+]

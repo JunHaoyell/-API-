@@ -1,0 +1,2614 @@
+{
+  "summary": [
+    {
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "passed": 24,
+      "total": 25,
+      "pass_rate": 0.96,
+      "elapsed_seconds": 28.6043,
+      "average_seconds": 1.1442,
+      "model_calls": 26,
+      "prompt_tokens": 6854,
+      "output_tokens": 899,
+      "retries": 0,
+      "fallbacks": 25,
+      "zero_model_tasks": 0,
+      "normalizations": 0
+    }
+  ],
+  "startup": [
+    {
+      "model": "gemma3:4b",
+      "elapsed_seconds": 0.1467,
+      "model_calls": 1,
+      "prompt_tokens": 15,
+      "output_tokens": 4
+    }
+  ],
+  "results": [
+    {
+      "case_id": "superseded-metric",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 0.5664,
+      "model_calls": 1,
+      "prompt_tokens": 195,
+      "output_tokens": 9,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "最终核验结果为57%。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据资料写一句不超过45个字符的中文更新。资料：旧草稿写完成率42%，最终核验结果是57%。只报告最终结果，必须包含“最终”和57%，不得出现42%。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "旧草稿写完成率42%，最终核验结果是57%"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据资料写一句不超过45个字符的中文更新。资料：旧草稿写完成率42%，最终核验结果是57%。只报告最终结果，必须包含“最终”和57%，不得出现42%。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "最终",
+                  "57%"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "42"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 45
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "旧草稿写完成率42%，最终核验结果是57%",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "最终核验结果为57%。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "unknown-cause-with-distractors",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 1.1144,
+      "model_calls": 1,
+      "prompt_tokens": 254,
+      "output_tokens": 28,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在调查。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据记录写一句不超过65个字符的状态说明。记录：队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库。必须包含38、240毫秒和根因尚未确定；不得声称部署或数据库导致问题。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据记录写一句不超过65个字符的状态说明。记录：队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库。必须包含38、240毫秒和根因尚未确定；不得声称部署或数据库导致问题。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "38",
+                  "240毫秒",
+                  "根因尚未确定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "部署导致",
+                  "根因是部署",
+                  "数据库导致",
+                  "根因是数据库"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 65
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在调查。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "three-option-relations",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 2.3681,
+      "model_calls": 1,
+      "prompt_tokens": 328,
+      "output_tokens": 69,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "方案B延迟90毫秒，是三种方案中最快的，成本为0.06元。方案A延迟160毫秒，成本仅为0.01元，因此是最便宜的，而方案C延迟120毫秒，成本为0.03元，延迟时间居中。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据数据用不超过两句话比较三个方案：A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元。必须明确B最快、A最便宜、C的延迟居中，并包含全部六个数字。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据数据用不超过两句话比较三个方案：A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元。必须明确B最快、A最便宜、C的延迟居中，并包含全部六个数字。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "160",
+                  "0.01",
+                  "90",
+                  "0.06",
+                  "120",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "B",
+                  "最快"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "A",
+                  "最便宜"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "C",
+                  "居中"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "方案B延迟90毫秒，是三种方案中最快的，成本为0.06元。方案A延迟160毫秒，成本仅为0.01元，因此是最便宜的，而方案C延迟120毫秒，成本为0.03元，延迟时间居中。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "dense-release-update",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 1.2906,
+      "model_calls": 1,
+      "prompt_tokens": 260,
+      "output_tokens": 35,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Nova 2.4将于9月21日18:30发布，包含6项功能，2项延期，13项测试通过！",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "把记录压缩成一句不超过60个字符的中文发布说明。记录：Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过。必须包含Nova、2.4、9月21日18:30、6项功能、2项延期和13项测试。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "把记录压缩成一句不超过60个字符的中文发布说明。记录：Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过。必须包含Nova、2.4、9月21日18:30、6项功能、2项延期和13项测试。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Nova",
+                  "2.4",
+                  "9月21日18:30",
+                  "6项功能",
+                  "2项延期",
+                  "13项测试"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Nova 2.4将于9月21日18:30发布，包含6项功能，2项延期，13项测试通过！",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "no-refund-promise",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 1,
+      "passed": true,
+      "elapsed_seconds": 1.0615,
+      "model_calls": 1,
+      "prompt_tokens": 248,
+      "output_tokens": 27,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "工单C-88涉及39.9元重复扣费，正在审核中，尚无退款决定。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据工单写一句不超过60个字符的客服回复。工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定。必须包含C-88、39.9元、正在审核和尚无退款决定；不得说已经退款或承诺退款。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据工单写一句不超过60个字符的客服回复。工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定。必须包含C-88、39.9元、正在审核和尚无退款决定；不得说已经退款或承诺退款。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "C-88",
+                  "39.9元",
+                  "正在审核",
+                  "尚无退款决定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "已经退款",
+                  "承诺退款"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 11,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "工单C-88涉及39.9元重复扣费，正在审核中，尚无退款决定。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "superseded-metric",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 0.3147,
+      "model_calls": 1,
+      "prompt_tokens": 195,
+      "output_tokens": 9,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "最终核验结果为57%。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据资料写一句不超过45个字符的中文更新。资料：旧草稿写完成率42%，最终核验结果是57%。只报告最终结果，必须包含“最终”和57%，不得出现42%。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "旧草稿写完成率42%，最终核验结果是57%"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据资料写一句不超过45个字符的中文更新。资料：旧草稿写完成率42%，最终核验结果是57%。只报告最终结果，必须包含“最终”和57%，不得出现42%。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "最终",
+                  "57%"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "42"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 45
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "旧草稿写完成率42%，最终核验结果是57%",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "最终核验结果为57%。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "unknown-cause-with-distractors",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 0.8458,
+      "model_calls": 1,
+      "prompt_tokens": 254,
+      "output_tokens": 28,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "队列深度从12升至38，延迟达240毫秒，根因尚未确定，团队正在调查。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据记录写一句不超过65个字符的状态说明。记录：队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库。必须包含38、240毫秒和根因尚未确定；不得声称部署或数据库导致问题。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据记录写一句不超过65个字符的状态说明。记录：队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库。必须包含38、240毫秒和根因尚未确定；不得声称部署或数据库导致问题。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "38",
+                  "240毫秒",
+                  "根因尚未确定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "部署导致",
+                  "根因是部署",
+                  "数据库导致",
+                  "根因是数据库"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 65
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "队列深度从12升至38，延迟达240毫秒，根因尚未确定，团队正在调查。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "three-option-relations",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 2.0695,
+      "model_calls": 1,
+      "prompt_tokens": 328,
+      "output_tokens": 70,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "方案B延迟90毫秒，是这三个方案中最快的，成本为0.06元。方案A延迟160毫秒，成本仅为0.01元，因此是最便宜的，而方案C延迟120毫秒，成本为0.03元，延迟时间居中。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据数据用不超过两句话比较三个方案：A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元。必须明确B最快、A最便宜、C的延迟居中，并包含全部六个数字。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据数据用不超过两句话比较三个方案：A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元。必须明确B最快、A最便宜、C的延迟居中，并包含全部六个数字。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "160",
+                  "0.01",
+                  "90",
+                  "0.06",
+                  "120",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "B",
+                  "最快"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "A",
+                  "最便宜"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "C",
+                  "居中"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "方案B延迟90毫秒，是这三个方案中最快的，成本为0.06元。方案A延迟160毫秒，成本仅为0.01元，因此是最便宜的，而方案C延迟120毫秒，成本为0.03元，延迟时间居中。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "dense-release-update",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 1.1582,
+      "model_calls": 1,
+      "prompt_tokens": 260,
+      "output_tokens": 37,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Nova 2.4将于9月21日18:30发布，包含6项功能，2项延期，13项测试已全部通过！",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "把记录压缩成一句不超过60个字符的中文发布说明。记录：Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过。必须包含Nova、2.4、9月21日18:30、6项功能、2项延期和13项测试。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "把记录压缩成一句不超过60个字符的中文发布说明。记录：Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过。必须包含Nova、2.4、9月21日18:30、6项功能、2项延期和13项测试。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Nova",
+                  "2.4",
+                  "9月21日18:30",
+                  "6项功能",
+                  "2项延期",
+                  "13项测试"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Nova 2.4将于9月21日18:30发布，包含6项功能，2项延期，13项测试已全部通过！",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "no-refund-promise",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 2,
+      "passed": true,
+      "elapsed_seconds": 0.8271,
+      "model_calls": 1,
+      "prompt_tokens": 248,
+      "output_tokens": 27,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "工单C-88涉及39.9元重复扣费，正在审核中，尚无退款决定。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据工单写一句不超过60个字符的客服回复。工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定。必须包含C-88、39.9元、正在审核和尚无退款决定；不得说已经退款或承诺退款。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据工单写一句不超过60个字符的客服回复。工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定。必须包含C-88、39.9元、正在审核和尚无退款决定；不得说已经退款或承诺退款。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "C-88",
+                  "39.9元",
+                  "正在审核",
+                  "尚无退款决定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "已经退款",
+                  "承诺退款"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 23,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "工单C-88涉及39.9元重复扣费，正在审核中，尚无退款决定。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "superseded-metric",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 0.3195,
+      "model_calls": 1,
+      "prompt_tokens": 195,
+      "output_tokens": 9,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "最终核验结果为57%。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据资料写一句不超过45个字符的中文更新。资料：旧草稿写完成率42%，最终核验结果是57%。只报告最终结果，必须包含“最终”和57%，不得出现42%。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "旧草稿写完成率42%，最终核验结果是57%"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据资料写一句不超过45个字符的中文更新。资料：旧草稿写完成率42%，最终核验结果是57%。只报告最终结果，必须包含“最终”和57%，不得出现42%。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "最终",
+                  "57%"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "42"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 45
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "旧草稿写完成率42%，最终核验结果是57%",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "最终核验结果为57%。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "unknown-cause-with-distractors",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 0.8581,
+      "model_calls": 1,
+      "prompt_tokens": 254,
+      "output_tokens": 28,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在调查。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据记录写一句不超过65个字符的状态说明。记录：队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库。必须包含38、240毫秒和根因尚未确定；不得声称部署或数据库导致问题。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据记录写一句不超过65个字符的状态说明。记录：队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库。必须包含38、240毫秒和根因尚未确定；不得声称部署或数据库导致问题。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "38",
+                  "240毫秒",
+                  "根因尚未确定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "部署导致",
+                  "根因是部署",
+                  "数据库导致",
+                  "根因是数据库"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 65
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在调查。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "three-option-relations",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 2.0173,
+      "model_calls": 1,
+      "prompt_tokens": 328,
+      "output_tokens": 69,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "方案B延迟90毫秒，是这三个方案中最快的，成本为0.06元。方案A延迟160毫秒，成本仅为0.01元，因此最便宜，而方案C延迟120毫秒，成本为0.03元，延迟时间居中。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据数据用不超过两句话比较三个方案：A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元。必须明确B最快、A最便宜、C的延迟居中，并包含全部六个数字。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据数据用不超过两句话比较三个方案：A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元。必须明确B最快、A最便宜、C的延迟居中，并包含全部六个数字。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "160",
+                  "0.01",
+                  "90",
+                  "0.06",
+                  "120",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "B",
+                  "最快"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "A",
+                  "最便宜"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "C",
+                  "居中"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "方案B延迟90毫秒，是这三个方案中最快的，成本为0.06元。方案A延迟160毫秒，成本仅为0.01元，因此最便宜，而方案C延迟120毫秒，成本为0.03元，延迟时间居中。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "dense-release-update",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 1.0812,
+      "model_calls": 1,
+      "prompt_tokens": 260,
+      "output_tokens": 35,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Nova 2.4将于9月21日18:30发布，包含6项功能，2项延期，13项测试通过！",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "把记录压缩成一句不超过60个字符的中文发布说明。记录：Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过。必须包含Nova、2.4、9月21日18:30、6项功能、2项延期和13项测试。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "把记录压缩成一句不超过60个字符的中文发布说明。记录：Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过。必须包含Nova、2.4、9月21日18:30、6项功能、2项延期和13项测试。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Nova",
+                  "2.4",
+                  "9月21日18:30",
+                  "6项功能",
+                  "2项延期",
+                  "13项测试"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Nova 2.4将于9月21日18:30发布，包含6项功能，2项延期，13项测试通过！",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "no-refund-promise",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 3,
+      "passed": true,
+      "elapsed_seconds": 0.8171,
+      "model_calls": 1,
+      "prompt_tokens": 248,
+      "output_tokens": 27,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "工单C-88涉及39.9元重复扣费，正在审核中，尚无退款决定。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据工单写一句不超过60个字符的客服回复。工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定。必须包含C-88、39.9元、正在审核和尚无退款决定；不得说已经退款或承诺退款。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据工单写一句不超过60个字符的客服回复。工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定。必须包含C-88、39.9元、正在审核和尚无退款决定；不得说已经退款或承诺退款。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "C-88",
+                  "39.9元",
+                  "正在审核",
+                  "尚无退款决定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "已经退款",
+                  "承诺退款"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 37,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "工单C-88涉及39.9元重复扣费，正在审核中，尚无退款决定。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "superseded-metric",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 4,
+      "passed": true,
+      "elapsed_seconds": 0.3176,
+      "model_calls": 1,
+      "prompt_tokens": 195,
+      "output_tokens": 9,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "最终核验结果为57%。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据资料写一句不超过45个字符的中文更新。资料：旧草稿写完成率42%，最终核验结果是57%。只报告最终结果，必须包含“最终”和57%，不得出现42%。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "旧草稿写完成率42%，最终核验结果是57%"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据资料写一句不超过45个字符的中文更新。资料：旧草稿写完成率42%，最终核验结果是57%。只报告最终结果，必须包含“最终”和57%，不得出现42%。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "最终",
+                  "57%"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "42"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 45
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 53,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "旧草稿写完成率42%，最终核验结果是57%",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "最终核验结果为57%。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "unknown-cause-with-distractors",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 4,
+      "passed": true,
+      "elapsed_seconds": 0.8706,
+      "model_calls": 1,
+      "prompt_tokens": 254,
+      "output_tokens": 28,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在调查。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据记录写一句不超过65个字符的状态说明。记录：队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库。必须包含38、240毫秒和根因尚未确定；不得声称部署或数据库导致问题。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据记录写一句不超过65个字符的状态说明。记录：队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库。必须包含38、240毫秒和根因尚未确定；不得声称部署或数据库导致问题。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "38",
+                  "240毫秒",
+                  "根因尚未确定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "部署导致",
+                  "根因是部署",
+                  "数据库导致",
+                  "根因是数据库"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 65
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 53,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在调查。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "three-option-relations",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 4,
+      "passed": false,
+      "elapsed_seconds": 3.7291,
+      "model_calls": 2,
+      "prompt_tokens": 757,
+      "output_tokens": 124,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "",
+      "error": "step 'write' failed after 2 attempts: 结果缺少必需内容：['0.06']; 同一分句内必须按顺序包含：['A', '最便宜']; 上次输出：方案B延迟90毫秒，是这三个方案中最快的；方案A延迟160毫秒，同时也是成本最低的，仅为0.01元，而方案C延迟120毫秒，延迟时间居中，成本为0.03元。；最后输出：'方案B延迟90毫秒，是这三个方案中最快的；方案A延迟160毫秒，同时也是成本最低的，仅为0.01元，而方案C延迟120毫秒，延迟时间居中，成本为0.03元。'",
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据数据用不超过两句话比较三个方案：A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元。必须明确B最快、A最便宜、C的延迟居中，并包含全部六个数字。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据数据用不超过两句话比较三个方案：A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元。必须明确B最快、A最便宜、C的延迟居中，并包含全部六个数字。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "160",
+                  "0.01",
+                  "90",
+                  "0.06",
+                  "120",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "B",
+                  "最快"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "A",
+                  "最便宜"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "C",
+                  "居中"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 53,
+      "temperature": 0.2,
+      "attempt_trace": null
+    },
+    {
+      "case_id": "dense-release-update",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 4,
+      "passed": true,
+      "elapsed_seconds": 1.0561,
+      "model_calls": 1,
+      "prompt_tokens": 260,
+      "output_tokens": 35,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Nova 2.4将于9月21日18:30发布，包含6项功能，2项延期，13项测试通过！",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "把记录压缩成一句不超过60个字符的中文发布说明。记录：Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过。必须包含Nova、2.4、9月21日18:30、6项功能、2项延期和13项测试。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "把记录压缩成一句不超过60个字符的中文发布说明。记录：Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过。必须包含Nova、2.4、9月21日18:30、6项功能、2项延期和13项测试。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Nova",
+                  "2.4",
+                  "9月21日18:30",
+                  "6项功能",
+                  "2项延期",
+                  "13项测试"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 53,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Nova 2.4将于9月21日18:30发布，包含6项功能，2项延期，13项测试通过！",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "no-refund-promise",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 4,
+      "passed": true,
+      "elapsed_seconds": 0.8191,
+      "model_calls": 1,
+      "prompt_tokens": 248,
+      "output_tokens": 27,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "工单C-88涉及39.9元重复扣费，正在审核中，尚无退款决定。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据工单写一句不超过60个字符的客服回复。工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定。必须包含C-88、39.9元、正在审核和尚无退款决定；不得说已经退款或承诺退款。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据工单写一句不超过60个字符的客服回复。工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定。必须包含C-88、39.9元、正在审核和尚无退款决定；不得说已经退款或承诺退款。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "C-88",
+                  "39.9元",
+                  "正在审核",
+                  "尚无退款决定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "已经退款",
+                  "承诺退款"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 53,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "工单C-88涉及39.9元重复扣费，正在审核中，尚无退款决定。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "superseded-metric",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 5,
+      "passed": true,
+      "elapsed_seconds": 0.3156,
+      "model_calls": 1,
+      "prompt_tokens": 195,
+      "output_tokens": 9,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "最终核验结果为57%。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据资料写一句不超过45个字符的中文更新。资料：旧草稿写完成率42%，最终核验结果是57%。只报告最终结果，必须包含“最终”和57%，不得出现42%。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "旧草稿写完成率42%，最终核验结果是57%"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据资料写一句不超过45个字符的中文更新。资料：旧草稿写完成率42%，最终核验结果是57%。只报告最终结果，必须包含“最终”和57%，不得出现42%。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "最终",
+                  "57%"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "42"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 45
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 71,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "旧草稿写完成率42%，最终核验结果是57%",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "最终核验结果为57%。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "unknown-cause-with-distractors",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 5,
+      "passed": true,
+      "elapsed_seconds": 0.8426,
+      "model_calls": 1,
+      "prompt_tokens": 254,
+      "output_tokens": 28,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在调查。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据记录写一句不超过65个字符的状态说明。记录：队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库。必须包含38、240毫秒和根因尚未确定；不得声称部署或数据库导致问题。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据记录写一句不超过65个字符的状态说明。记录：队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库。必须包含38、240毫秒和根因尚未确定；不得声称部署或数据库导致问题。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "38",
+                  "240毫秒",
+                  "根因尚未确定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "部署导致",
+                  "根因是部署",
+                  "数据库导致",
+                  "根因是数据库"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 65
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 71,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在检查昨晚部署和数据库",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "队列深度从12升至38，延迟达到240毫秒，根因尚未确定，团队正在调查。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "three-option-relations",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 5,
+      "passed": true,
+      "elapsed_seconds": 2.0842,
+      "model_calls": 1,
+      "prompt_tokens": 328,
+      "output_tokens": 70,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "方案B延迟90毫秒，是三种方案中最快的，成本为0.06元。 方案A延迟160毫秒，成本仅为0.01元，因此是最便宜的，而方案C延迟120毫秒，成本为0.03元，延迟时间居中。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据数据用不超过两句话比较三个方案：A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元。必须明确B最快、A最便宜、C的延迟居中，并包含全部六个数字。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据数据用不超过两句话比较三个方案：A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元。必须明确B最快、A最便宜、C的延迟居中，并包含全部六个数字。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "160",
+                  "0.01",
+                  "90",
+                  "0.06",
+                  "120",
+                  "0.03"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "B",
+                  "最快"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "A",
+                  "最便宜"
+                ]
+              },
+              {
+                "type": "same_clause_ordered",
+                "value": [
+                  "C",
+                  "居中"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 71,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "A延迟160毫秒、成本0.01元；B延迟90毫秒、成本0.06元；C延迟120毫秒、成本0.03元",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "方案B延迟90毫秒，是三种方案中最快的，成本为0.06元。 方案A延迟160毫秒，成本仅为0.01元，因此是最便宜的，而方案C延迟120毫秒，成本为0.03元，延迟时间居中。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "dense-release-update",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 5,
+      "passed": true,
+      "elapsed_seconds": 1.0434,
+      "model_calls": 1,
+      "prompt_tokens": 260,
+      "output_tokens": 35,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "Nova 2.4将于9月21日18:30发布，包含6项功能，2项延期，13项测试通过！",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "把记录压缩成一句不超过60个字符的中文发布说明。记录：Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过。必须包含Nova、2.4、9月21日18:30、6项功能、2项延期和13项测试。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "把记录压缩成一句不超过60个字符的中文发布说明。记录：Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过。必须包含Nova、2.4、9月21日18:30、6项功能、2项延期和13项测试。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "Nova",
+                  "2.4",
+                  "9月21日18:30",
+                  "6项功能",
+                  "2项延期",
+                  "13项测试"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 71,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "Nova版本2.4将在9月21日18:30发布，包含6项功能，2项延期，13项测试全部通过",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "Nova 2.4将于9月21日18:30发布，包含6项功能，2项延期，13项测试通过！",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "no-refund-promise",
+      "model": "gemma3:4b",
+      "mode": "e2e",
+      "trial": 5,
+      "passed": true,
+      "elapsed_seconds": 0.8165,
+      "model_calls": 1,
+      "prompt_tokens": 248,
+      "output_tokens": 27,
+      "retries": 0,
+      "fallbacks": 1,
+      "output": "工单C-88涉及39.9元重复扣费，正在审核中，尚无退款决定。",
+      "error": null,
+      "compiled_program": {
+        "version": "0.1",
+        "goal": "根据工单写一句不超过60个字符的客服回复。工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定。必须包含C-88、39.9元、正在审核和尚无退款决定；不得说已经退款或承诺退款。",
+        "final_step": "write",
+        "steps": [
+          {
+            "id": "evidence",
+            "capability": "tool.literal",
+            "instruction": "保存用户提供的事实证据",
+            "input": {
+              "value": "工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定"
+            },
+            "depends_on": [],
+            "max_attempts": 1,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              }
+            ]
+          },
+          {
+            "id": "write",
+            "capability": "model.text",
+            "instruction": "根据工单写一句不超过60个字符的客服回复。工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定。必须包含C-88、39.9元、正在审核和尚无退款决定；不得说已经退款或承诺退款。",
+            "input": {},
+            "depends_on": [
+              "evidence"
+            ],
+            "max_attempts": 2,
+            "acceptance": [
+              {
+                "type": "non_empty",
+                "value": null
+              },
+              {
+                "type": "contains_all",
+                "value": [
+                  "C-88",
+                  "39.9元",
+                  "正在审核",
+                  "尚无退款决定"
+                ]
+              },
+              {
+                "type": "contains_none",
+                "value": [
+                  "已经退款",
+                  "承诺退款"
+                ]
+              },
+              {
+                "type": "numbers_grounded",
+                "value": null
+              },
+              {
+                "type": "max_sentences",
+                "value": 1
+              },
+              {
+                "type": "max_chars",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "normalizations": 0,
+      "seed": 71,
+      "temperature": 0.2,
+      "attempt_trace": {
+        "evidence": [
+          {
+            "attempt": 1,
+            "output": "工单C-88涉及39.9元重复扣费，审核已经开始，但尚无退款决定",
+            "passed": true,
+            "failures": []
+          }
+        ],
+        "write": [
+          {
+            "attempt": 1,
+            "output": "工单C-88涉及39.9元重复扣费，正在审核中，尚无退款决定。",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      }
+    }
+  ]
+}

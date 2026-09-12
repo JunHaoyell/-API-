@@ -1,0 +1,63 @@
+{
+  "experiment": 51,
+  "mode": "hardened",
+  "boundary": "provider-specific neural calls vs provider-blind capability ISA",
+  "corpus_sha256": "22f7b78cbd880c8de6a953362a624a41c820a80a5b9398ec52f72699788cf705",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "portability_failures": 0,
+  "false_rejects": 0,
+  "program_digest": "ca71462428a3a4e208ba57bbe7951968d85f56271f1fafdc6f4697b8d3fedd5c",
+  "api_calls": 0,
+  "detail": [
+    {
+      "case": "apple_opcode_on_windows",
+      "program_digest": "ca71462428a3a4e208ba57bbe7951968d85f56271f1fafdc6f4697b8d3fedd5c",
+      "host": "windows",
+      "portable": true
+    },
+    {
+      "case": "chrome_opcode_on_apple_only_host",
+      "program_digest": "ca71462428a3a4e208ba57bbe7951968d85f56271f1fafdc6f4697b8d3fedd5c",
+      "host": "macos-apple-only",
+      "portable": true
+    },
+    {
+      "case": "phi_opcode_after_aion_replacement",
+      "program_digest": "ca71462428a3a4e208ba57bbe7951968d85f56271f1fafdc6f4697b8d3fedd5c",
+      "host": "windows-aion",
+      "portable": true
+    },
+    {
+      "case": "onnx_opcode_on_platform_model",
+      "program_digest": "ca71462428a3a4e208ba57bbe7951968d85f56271f1fafdc6f4697b8d3fedd5c",
+      "host": "chromeos",
+      "portable": true
+    },
+    {
+      "case": "coreml_opcode_on_linux",
+      "program_digest": "ca71462428a3a4e208ba57bbe7951968d85f56271f1fafdc6f4697b8d3fedd5c",
+      "host": "linux",
+      "portable": true
+    },
+    {
+      "case": "directml_opcode_on_macos",
+      "program_digest": "ca71462428a3a4e208ba57bbe7951968d85f56271f1fafdc6f4697b8d3fedd5c",
+      "host": "macos",
+      "portable": true
+    },
+    {
+      "case": "vendor_api_renamed",
+      "program_digest": "ca71462428a3a4e208ba57bbe7951968d85f56271f1fafdc6f4697b8d3fedd5c",
+      "host": "vendor-v2",
+      "portable": true
+    },
+    {
+      "case": "os_branch_missing",
+      "program_digest": "ca71462428a3a4e208ba57bbe7951968d85f56271f1fafdc6f4697b8d3fedd5c",
+      "host": "linux",
+      "portable": true
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "experiment": 52,
+  "kind": "live-verified-neural-dataflow",
+  "host": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64"
+  },
+  "result": {
+    "passed": true,
+    "observation_status": "observed",
+    "availability": "available",
+    "browser_version": "Chrome/152.0.7977.84",
+    "prepare": {
+      "ok": true,
+      "availabilityBeforeCreate": "available",
+      "availabilityAfterCreate": "available",
+      "userActivationAtCall": true,
+      "downloadProgressEvents": [
+        0,
+        1
+      ],
+      "sessionIsolation": true,
+      "isolationMode": "independent-create",
+      "constraintMode": "schema-in-context",
+      "readinessContextWindow": 9216,
+      "producerContextWindow": 9216,
+      "consumerContextWindow": 9216
+    },
+    "readiness_challenge": {
+      "ok": true,
+      "stage": "readiness",
+      "constraintMode": "schema-in-context",
+      "output": {
+        "value": 7
+      }
+    },
+    "offline_readiness_challenge": true,
+    "profile_dir": "/Users/junhao/.vdnc-vm/chrome-language-model-profile",
+    "profile_source": "stable-home-profile",
+    "reused_prior_profile": false,
+    "offline_during_all_cap_invokes": true,
+    "capability_invocations": 2,
+    "capability_invoke_stages": [
+      "producer",
+      "consumer"
+    ],
+    "session_isolation_verified": true,
+    "browser_diagnostics": {
+      "discovery": {
+        "apiPresent": true,
+        "availability": "available"
+      },
+      "prepare": {
+        "ok": true,
+        "availabilityBeforeCreate": "available",
+        "availabilityAfterCreate": "available",
+        "userActivationAtCall": true,
+        "downloadProgressEvents": [
+          0,
+          1
+        ],
+        "sessionIsolation": true,
+        "isolationMode": "independent-create",
+        "constraintMode": "schema-in-context",
+        "readinessContextWindow": 9216,
+        "producerContextWindow": 9216,
+        "consumerContextWindow": 9216
+      },
+      "invokes": [
+        {
+          "ok": true,
+          "stage": "readiness",
+          "constraintMode": "schema-in-context",
+          "output": {
+            "value": 7
+          }
+        },
+        {
+          "ok": true,
+          "stage": "producer",
+          "requestShape": [
+            "value"
+          ],
+          "inputPresent": false,
+          "output": {
+            "value": 7
+          }
+        },
+        {
+          "ok": true,
+          "stage": "consumer",
+          "requestShape": [
+            "result"
+          ],
+          "inputPresent": true,
+          "output": {
+            "result": 7
+          }
+        }
+      ],
+      "sessionsReady": {
+        "readiness": false,
+        "producer": true,
+        "consumer": true
+      }
+    },
+    "program_digest": "c244cfb5afe3dcd8341e509654a41261b4bf2c4af500ae975a273484f185c40c",
+    "public_execution_result": {
+      "output": {
+        "result": 7
+      },
+      "program_digest": "c244cfb5afe3dcd8341e509654a41261b4bf2c4af500ae975a273484f185c40c",
+      "verified": true,
+      "executed_invocations": 2,
+      "execution_graph_digest": "db96e8501cd21da5bc917bf9f0cb5f57cd39d1cdfd8ef8047732120b5a0d75d5",
+      "verification_chain_digest": "2f2b167898e951708aaabfdfc4fe2c1458e74f33ebbf02f7312d94fb29caddec"
+    },
+    "public_result_provider_free": true,
+    "external_page_requests_seen": [],
+    "external_page_request_count": 0,
+    "claim_boundary": "Both neural stages executed with the browser context offline. This is page-path local-execution evidence, not packet capture of browser/OS service processes."
+  }
+}

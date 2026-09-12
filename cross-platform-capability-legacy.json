@@ -1,0 +1,95 @@
+{
+  "experiment": 50,
+  "mode": "legacy",
+  "boundary": "provider/os-specific application integration vs portable capability contract",
+  "corpus_sha256": "35d1199f48d414620f1c2aa6d3c9cd3342434afa1a92763a6f72af50f7d4f6eb",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "portability_failures": 8,
+  "false_rejects": 0,
+  "mismatches": 0,
+  "api_calls": 0,
+  "results": [
+    {
+      "id": "application_os_branching",
+      "class": "adversarial",
+      "expected_legacy": "portability_failure",
+      "expected_hardened": "portable_contract",
+      "observed": "portability_failure",
+      "matched": true
+    },
+    {
+      "id": "application_provider_name",
+      "class": "adversarial",
+      "expected_legacy": "portability_failure",
+      "expected_hardened": "portable_contract",
+      "observed": "portability_failure",
+      "matched": true
+    },
+    {
+      "id": "windows_phi_removed",
+      "class": "adversarial",
+      "expected_legacy": "portability_failure",
+      "expected_hardened": "portable_contract",
+      "observed": "portability_failure",
+      "matched": true
+    },
+    {
+      "id": "windows_model_generation_changes",
+      "class": "adversarial",
+      "expected_legacy": "portability_failure",
+      "expected_hardened": "portable_contract",
+      "observed": "portability_failure",
+      "matched": true
+    },
+    {
+      "id": "linux_no_apple_framework",
+      "class": "adversarial",
+      "expected_legacy": "portability_failure",
+      "expected_hardened": "portable_contract",
+      "observed": "portability_failure",
+      "matched": true
+    },
+    {
+      "id": "mac_no_windows_ai_api",
+      "class": "adversarial",
+      "expected_legacy": "portability_failure",
+      "expected_hardened": "portable_contract",
+      "observed": "portability_failure",
+      "matched": true
+    },
+    {
+      "id": "chrome_api_unavailable_fallback",
+      "class": "adversarial",
+      "expected_legacy": "portability_failure",
+      "expected_hardened": "portable_contract",
+      "observed": "portability_failure",
+      "matched": true
+    },
+    {
+      "id": "hardware_execution_provider_differs",
+      "class": "adversarial",
+      "expected_legacy": "portability_failure",
+      "expected_hardened": "portable_contract",
+      "observed": "portability_failure",
+      "matched": true
+    },
+    {
+      "id": "same_capability_same_host",
+      "class": "positive",
+      "expected_legacy": "works",
+      "expected_hardened": "works",
+      "observed": "works",
+      "matched": true
+    },
+    {
+      "id": "verified_provider_ready",
+      "class": "positive",
+      "expected_legacy": "works",
+      "expected_hardened": "works",
+      "observed": "works",
+      "matched": true
+    }
+  ]
+}

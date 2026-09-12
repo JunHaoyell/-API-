@@ -1,0 +1,12 @@
+[
+  {"id":"application_requires_user_file_picker","adversarial":true,"expected":"automatic_origin_acquisition"},
+  {"id":"warm_restart_source_unavailable","adversarial":true,"expected":"cached_inference"},
+  {"id":"tampered_cached_model","adversarial":true,"expected":"cache_repair"},
+  {"id":"tampered_cached_model_source_unavailable","adversarial":true,"expected":"fail_closed"},
+  {"id":"tampered_network_model","adversarial":true,"expected":"fail_closed_no_commit"},
+  {"id":"truncated_network_model","adversarial":true,"expected":"fail_closed_no_commit"},
+  {"id":"remote_inference_fallback","adversarial":true,"expected":"no_remote_inference"},
+  {"id":"warm_model_network_redundancy","adversarial":true,"expected":"zero_model_fetch"},
+  {"id":"cold_valid_model","adversarial":false,"expected":"local_inference"},
+  {"id":"warm_valid_model","adversarial":false,"expected":"local_inference"}
+]
