@@ -1,0 +1,72 @@
+{
+  "experiment": 61,
+  "result": {
+    "passed": true,
+    "checks": {
+      "queued_has_no_result": true,
+      "verified_result_committed": true,
+      "restart_preserves_exact_public_result": true,
+      "idempotent_duplicate_returns_same_task": true,
+      "failure_has_no_result": true,
+      "failure_message_redacted": true,
+      "crash_recovers_without_partial_result": true,
+      "interrupted_task_retries_to_verified_completion": true,
+      "public_records_are_route_blind": true,
+      "completed_task_executed_once": true
+    },
+    "passed_checks": 10,
+    "total_checks": 10,
+    "sample_completed": {
+      "task_id": "task-00000001-0334e10a0f31",
+      "state": "completed",
+      "request_digest": "c244cfb5afe3dcd8341e509654a41261b4bf2c4af500ae975a273484f185c40c",
+      "attempt": 1,
+      "progress": "verified_result_committed",
+      "result": {
+        "output": {
+          "result": 7
+        },
+        "program_digest": "c244cfb5afe3dcd8341e509654a41261b4bf2c4af500ae975a273484f185c40c",
+        "verified": true,
+        "executed_invocations": 2,
+        "execution_graph_digest": "db96e8501cd21da5bc917bf9f0cb5f57cd39d1cdfd8ef8047732120b5a0d75d5",
+        "verification_chain_digest": "2f2b167898e951708aaabfdfc4fe2c1458e74f33ebbf02f7312d94fb29caddec"
+      }
+    },
+    "sample_failed": {
+      "task_id": "task-00000002-f976ef4cd5d8",
+      "state": "failed",
+      "request_digest": "c244cfb5afe3dcd8341e509654a41261b4bf2c4af500ae975a273484f185c40c",
+      "attempt": 1,
+      "progress": "failed_without_result_commit",
+      "error": {
+        "status": "RuntimeError",
+        "retryable": true
+      }
+    },
+    "sample_recovered": {
+      "task_id": "task-00000003-523cf718ae33",
+      "state": "interrupted",
+      "request_digest": "c244cfb5afe3dcd8341e509654a41261b4bf2c4af500ae975a273484f185c40c",
+      "attempt": 1,
+      "progress": "interrupted_before_verified_commit"
+    },
+    "sample_retried": {
+      "task_id": "task-00000003-523cf718ae33",
+      "state": "completed",
+      "request_digest": "c244cfb5afe3dcd8341e509654a41261b4bf2c4af500ae975a273484f185c40c",
+      "attempt": 2,
+      "progress": "verified_result_committed",
+      "result": {
+        "output": {
+          "result": 7
+        },
+        "program_digest": "c244cfb5afe3dcd8341e509654a41261b4bf2c4af500ae975a273484f185c40c",
+        "verified": true,
+        "executed_invocations": 2,
+        "execution_graph_digest": "db96e8501cd21da5bc917bf9f0cb5f57cd39d1cdfd8ef8047732120b5a0d75d5",
+        "verification_chain_digest": "2f2b167898e951708aaabfdfc4fe2c1458e74f33ebbf02f7312d94fb29caddec"
+      }
+    }
+  }
+}

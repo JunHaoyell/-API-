@@ -1,0 +1,287 @@
+{
+  "experiment": 60,
+  "result": {
+    "passed": true,
+    "status": "observed",
+    "browser_version": "Chrome/152.0.7977.84",
+    "availability": "available",
+    "readiness": {
+      "passed": true,
+      "results": [
+        {
+          "text": "i love this excellent lesson",
+          "expected": "positive",
+          "label": "positive",
+          "passed": true
+        },
+        {
+          "text": "i hated this awful lesson",
+          "expected": "negative",
+          "label": "negative",
+          "passed": true
+        }
+      ]
+    },
+    "eval_total": 8,
+    "eval_passed": 8,
+    "eval_rows": [
+      {
+        "text": "the feedback was excellent and useful",
+        "passed": true
+      },
+      {
+        "text": "excellent and useful feedback",
+        "passed": true
+      },
+      {
+        "text": "the feedback was terrible and confusing",
+        "passed": true
+      },
+      {
+        "text": "terrible and confusing feedback",
+        "passed": true
+      },
+      {
+        "text": "the tutor was kind and helpful",
+        "passed": true
+      },
+      {
+        "text": "the rude tutor gave bad unhelpful feedback",
+        "passed": true
+      },
+      {
+        "text": "this lesson was wonderful and clear",
+        "passed": true
+      },
+      {
+        "text": "this lesson was awful and confusing",
+        "passed": true
+      }
+    ],
+    "offline_during_challenge_and_eval": true,
+    "external_page_requests": [],
+    "external_page_request_count": 0,
+    "diagnostics": {
+      "discovery": {
+        "apiPresent": true,
+        "availability": "available"
+      },
+      "prepare": {
+        "ok": true,
+        "availabilityBeforeCreate": "available",
+        "downloadProgressEvents": [
+          0,
+          1
+        ],
+        "availabilityAfterCreate": "available",
+        "contextWindow": 9216
+      },
+      "calls": [
+        {
+          "readiness": true,
+          "text": "i love this excellent lesson",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": true,
+          "text": "i hated this awful lesson",
+          "label": "negative",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "the feedback was excellent and useful",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "excellent and useful feedback",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "the feedback was terrible and confusing",
+          "label": "negative",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "terrible and confusing feedback",
+          "label": "negative",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "the tutor was kind and helpful",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "the rude tutor gave bad unhelpful feedback",
+          "label": "negative",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "this lesson was wonderful and clear",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "this lesson was awful and confusing",
+          "label": "negative",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "the feedback was excellent and useful",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "excellent and useful feedback",
+          "label": "positive",
+          "ok": true
+        }
+      ]
+    },
+    "integration": {
+      "passed": true,
+      "native_eval_rows": [
+        {
+          "text": "the feedback was excellent and useful",
+          "passed": true
+        },
+        {
+          "text": "excellent and useful feedback",
+          "passed": true
+        },
+        {
+          "text": "the feedback was terrible and confusing",
+          "passed": true
+        },
+        {
+          "text": "terrible and confusing feedback",
+          "passed": true
+        },
+        {
+          "text": "the tutor was kind and helpful",
+          "passed": true
+        },
+        {
+          "text": "the rude tutor gave bad unhelpful feedback",
+          "passed": true
+        },
+        {
+          "text": "this lesson was wonderful and clear",
+          "passed": true
+        },
+        {
+          "text": "this lesson was awful and confusing",
+          "passed": true
+        }
+      ],
+      "metamorphic_rows": [
+        {
+          "source": "the feedback was excellent and useful",
+          "transformed": "excellent and useful feedback",
+          "relation": "equals_ref",
+          "result": "positive",
+          "executed_invocations": 4,
+          "program_digest": "00f08674b7767d7be4d2d616f5b38fb92e6489ed0040fc5df99738fec5928da1",
+          "execution_graph_digest": "0c62a7f06b716159fc1e9235c88088a8b91608e81de6529e1f693ad0ab6addab",
+          "verification_chain_digest": "2ce697220ccfda28188c1d344ece480063f4527002869730782679721d864227",
+          "consensus_witness_counts": [
+            2,
+            2
+          ],
+          "consensus_route_class_counts": [
+            2,
+            2
+          ],
+          "passed": true
+        },
+        {
+          "source": "the feedback was terrible and confusing",
+          "transformed": "terrible and confusing feedback",
+          "relation": "equals_ref",
+          "result": "negative",
+          "executed_invocations": 4,
+          "program_digest": "d02127af7c55ba402ce69400c23c063dd1e87c875db88a286e8abe4d215bd75d",
+          "execution_graph_digest": "e9be62045948864ac703fbbeee25dda56e87ea5d40799497be0825989e1d7ee5",
+          "verification_chain_digest": "71eaccf919d89c9215d754f42ce42fa0579e43421a7c87935ba438d4714c98f8",
+          "consensus_witness_counts": [
+            2,
+            2
+          ],
+          "consensus_route_class_counts": [
+            2,
+            2
+          ],
+          "passed": true
+        },
+        {
+          "source": "the tutor was kind and helpful",
+          "transformed": "the rude tutor gave bad unhelpful feedback",
+          "relation": "not_equals_ref",
+          "result": "negative",
+          "executed_invocations": 4,
+          "program_digest": "4b139ffe255de1fc669c72953d15359b015195d3105b915521b93287116ff1bb",
+          "execution_graph_digest": "2e20cc20c89da3bac8a88702a6374935266087e993b978c4f892281af662f0fe",
+          "verification_chain_digest": "d4b0febbc56c0094d6d51863ff149265ab1d82cea86fa84792fc063d87d9711a",
+          "consensus_witness_counts": [
+            2,
+            2
+          ],
+          "consensus_route_class_counts": [
+            2,
+            2
+          ],
+          "passed": true
+        },
+        {
+          "source": "this lesson was wonderful and clear",
+          "transformed": "this lesson was awful and confusing",
+          "relation": "not_equals_ref",
+          "result": "negative",
+          "executed_invocations": 4,
+          "program_digest": "0e90fb5ced103d7c831006cd8641ef9e8d80bee159b444d06846c32782ca9443",
+          "execution_graph_digest": "96517fedbc011996008f1fdd77fae3f09ccfcf7b95fc1fa44599110439419026",
+          "verification_chain_digest": "d4b0febbc56c0094d6d51863ff149265ab1d82cea86fa84792fc063d87d9711a",
+          "consensus_witness_counts": [
+            2,
+            2
+          ],
+          "consensus_route_class_counts": [
+            2,
+            2
+          ],
+          "passed": true
+        }
+      ],
+      "metamorphic_passed": 4,
+      "metamorphic_total": 4,
+      "all_input_strings_absent_from_training_and_prior_eval": true,
+      "case_specific_expected_labels_in_bytecode": false,
+      "relation_violation_control": {
+        "rejected": true,
+        "executed_invocations": 4,
+        "committed_verified_register_count": 1,
+        "transformed_value_committed": false
+      },
+      "artifact_acquisitions": 2,
+      "artifact_commits": 2,
+      "local_model_http_requests": 2,
+      "managed_neural_inferences": 10,
+      "contract_digest": "518de7a8cb89ca6e69c04cee1d32c2197f3a5c37e4c5869b959f770cc9a5d270",
+      "external_ai_api_calls": 0
+    },
+    "external_ai_api_calls": 0
+  }
+}

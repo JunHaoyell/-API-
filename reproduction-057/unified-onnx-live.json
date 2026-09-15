@@ -1,0 +1,46 @@
+{
+  "experiment": 57,
+  "passed": true,
+  "program_digest": "9926d0ea9a033f2e1262d56be758f78177e59a86f5680eecb55ed77b7ac9ddc2",
+  "cold_output": "sha256:a62fb5cd892c5bfdab155a7cac5752ee3c768faf8db2b140fa65e33a178b81c5",
+  "warm_output": "sha256:a62fb5cd892c5bfdab155a7cac5752ee3c768faf8db2b140fa65e33a178b81c5",
+  "expected_output": "sha256:a62fb5cd892c5bfdab155a7cac5752ee3c768faf8db2b140fa65e33a178b81c5",
+  "cold_graph_digest": "5967a16e7fa40052c113764464b069c02ce948f7c5a25f946407e9870e8c66fb",
+  "warm_graph_digest": "5967a16e7fa40052c113764464b069c02ce948f7c5a25f946407e9870e8c66fb",
+  "cold_bind_route": "managed",
+  "warm_bind_route": "managed",
+  "cold_acquisition_calls": 1,
+  "cold_source_opens": 1,
+  "cold_artifact_commits": 1,
+  "warm_acquisition_calls": 0,
+  "warm_source_opens": 0,
+  "cold_worker": {
+    "wall_millis": 25.224791999789886,
+    "cpu_millis": 20.564248000000006,
+    "peak_rss_delta_bytes": 2949120,
+    "exit_code": 0,
+    "artifact_rehash_bytes": 0,
+    "platform_sandbox_backend": "darwin-seatbelt-experimental",
+    "native_inference_calls": 1,
+    "native_output": [
+      0.06530820578336716,
+      -0.031824901700019836
+    ],
+    "runtime_family": "ONNX Runtime/CPUExecutionProvider"
+  },
+  "warm_worker": {
+    "wall_millis": 22.699082997860387,
+    "cpu_millis": 19.053620000000024,
+    "peak_rss_delta_bytes": 2752512,
+    "exit_code": 0,
+    "artifact_rehash_bytes": 0,
+    "platform_sandbox_backend": "darwin-seatbelt-experimental",
+    "native_inference_calls": 1,
+    "native_output": [
+      0.06530820578336716,
+      -0.031824901700019836
+    ],
+    "runtime_family": "ONNX Runtime/CPUExecutionProvider"
+  },
+  "external_ai_api_calls": 0
+}

@@ -1,0 +1,40 @@
+{
+  "experiment": 58,
+  "revision": "initial-frozen",
+  "title": "Live Native / Managed Switching Under One Semantic Contract",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-14",
+  "target": {
+    "host_os": "macos",
+    "browser": "Chrome/152.0.7977.84",
+    "platform_availability": "available",
+    "browser_context_offline_during_challenge_and_eval": true,
+    "readiness_controls": "2/2",
+    "native_frozen_eval": "8/8",
+    "managed_frozen_eval": "8/8",
+    "same_program_output_graph_and_verification_chain_per_phrase": true,
+    "external_page_requests": 0,
+    "external_ai_api_calls": 0
+  },
+  "unified_contract_digest": "518de7a8cb89ca6e69c04cee1d32c2197f3a5c37e4c5869b959f770cc9a5d270",
+  "native_before_managed": {
+    "artifact_acquisitions": 0,
+    "local_model_http_requests": 0,
+    "managed_neural_inferences": 0
+  },
+  "managed_cold_start": {
+    "local_model_http_requests": 2,
+    "verified_artifact_acquisitions": 2,
+    "artifact_commits": 2,
+    "learned_mlp_forward_passes": 8
+  },
+  "tests": {
+    "targeted": "6/6",
+    "related": "29/29",
+    "full_regression": "518/518",
+    "expected_skips": 1,
+    "result": "OK"
+  },
+  "evidence_file": "reproduction-058/unified-sentiment-live.json",
+  "claim_boundary": "Live same-bytecode native Chrome and signed managed MLP agreement for eight frozen short English sentiment phrases on one Mac. Does not establish broad semantic equivalence, cross-OS portability, first-time Chrome model provisioning, packet-level isolation, or ONNX sandbox execution for this sentiment capability."
+}

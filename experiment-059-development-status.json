@@ -1,0 +1,39 @@
+{
+  "experiment": 59,
+  "revision": "initial-frozen",
+  "title": "Cross-Route Consensus for Exact-Unseen Inputs",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-15",
+  "isa": "vdnc-cap-isa/0.6",
+  "opcode": "cap.invoke.consensus",
+  "target": {
+    "host_os": "macos",
+    "browser": "Chrome/152.0.7977.84",
+    "browser_context_offline_during_challenge_and_eval": true,
+    "readiness_controls": "2/2",
+    "exact_unseen_consensus_eval": "8/8",
+    "witnesses_per_admitted_case": 2,
+    "route_classes_per_admitted_case": 2,
+    "case_specific_expected_answers_in_bytecode": false,
+    "disagreement_control_rejected": true,
+    "disagreement_verified_register_commits": 0,
+    "single_route_control_rejected": true,
+    "external_page_requests": 0,
+    "external_ai_api_calls": 0
+  },
+  "unified_contract_digest": "518de7a8cb89ca6e69c04cee1d32c2197f3a5c37e4c5869b959f770cc9a5d270",
+  "managed_execution": {
+    "local_model_http_requests": 2,
+    "verified_artifact_acquisitions": 2,
+    "artifact_commits": 2,
+    "learned_mlp_forward_passes": 10
+  },
+  "tests": {
+    "targeted": "15/15",
+    "full_regression": "533/533",
+    "expected_skips": 1,
+    "result": "OK"
+  },
+  "evidence_file": "reproduction-059/consensus-sentiment-live.json",
+  "claim_boundary": "Cross-route agreement on eight exact-unseen short English sentiment phrases on one target Mac. Agreement is not truth or statistical independence; correlated errors can pass, and the corpus remains close to the managed model's training vocabulary."
+}

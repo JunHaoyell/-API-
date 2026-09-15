@@ -1,0 +1,105 @@
+{
+  "experiment": 65,
+  "result": {
+    "passed": false,
+    "checks": {
+      "dmg_checksum_valid": true,
+      "dmg_contains_app_and_applications_link": true,
+      "relocated_copy_outlives_unmount": true,
+      "app_shell_is_universal2": true,
+      "embedded_python_is_universal2": true,
+      "relocated_signature_valid": true,
+      "sanitized_environment_native_app_passed": true,
+      "arm64_verified_neural_execution": true,
+      "x86_64_verified_neural_execution": true,
+      "both_architectures_use_relocated_modules": false,
+      "installed_python_framework_not_loaded": true,
+      "original_project_path_not_used": true,
+      "interpreter_dependency_remains_relocatable": true,
+      "bundle_version_is_065": true,
+      "external_ai_api_calls_zero": true
+    },
+    "passed_checks": 14,
+    "total_checks": 15,
+    "dmg": {
+      "path": "/Users/junhao/Documents/ChatGPT/研究用户不用API下载模型就可以用的技术/dist/VDNC-Preview-0.2.dmg",
+      "bytes": 34530168,
+      "sha256": "16532382b272cef8ab8558f627c87f4e0072620ee3d2f41c8edf82938b88b965"
+    },
+    "installed_path": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app",
+    "architectures": {
+      "app": [
+        "x86_64",
+        "arm64"
+      ],
+      "python": [
+        "x86_64",
+        "arm64"
+      ]
+    },
+    "arm64": {
+      "base_prefix": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/Resources/python",
+      "executable": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/MacOS/python3",
+      "machine": "arm64",
+      "module_paths": {
+        "cffi": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/Resources/python/lib/python3.14/site-packages/cffi/__init__.py",
+        "cryptography": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/Resources/python/lib/python3.14/site-packages/cryptography/__init__.py",
+        "psutil": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/Resources/python/lib/python3.14/site-packages/psutil/__init__.py",
+        "vdnc_vm": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/Resources/runtime/vdnc_vm/__init__.py"
+      },
+      "output": "negative",
+      "prefix": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/Resources/python",
+      "user_site_enabled": false,
+      "verified": true
+    },
+    "x86_64": {
+      "base_prefix": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/Resources/python",
+      "executable": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/MacOS/python3",
+      "machine": "x86_64",
+      "module_paths": {
+        "cffi": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/Resources/python/lib/python3.14/site-packages/cffi/__init__.py",
+        "cryptography": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/Resources/python/lib/python3.14/site-packages/cryptography/__init__.py",
+        "psutil": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/Resources/python/lib/python3.14/site-packages/psutil/__init__.py",
+        "vdnc_vm": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/Resources/runtime/vdnc_vm/__init__.py"
+      },
+      "output": "negative",
+      "prefix": "/var/folders/d_/nrpygx1s37lcst6m_twmncyw0000gn/T/vdnc-exp065-3c710lq6/Relocated 安装 Path/VDNC Preview.app/Contents/Resources/python",
+      "user_site_enabled": false,
+      "verified": true
+    },
+    "dynamic_images": {
+      "arm64": 382,
+      "x86_64": 376,
+      "installed_python_framework": []
+    },
+    "native_app": {
+      "passed": true,
+      "checks": {
+        "native_mach_o": true,
+        "ad_hoc_signature_valid": true,
+        "native_app_started_daemon": true,
+        "signed_local_neural_result_verified": true,
+        "daemon_socket_removed_on_app_exit": true,
+        "external_ai_api_calls_zero": true
+      },
+      "passed_checks": 6,
+      "total_checks": 6,
+      "sample_result": {
+        "attempt": 1,
+        "progress": "verified_result_committed",
+        "request_digest": "29eaa1fd4b262933e999841ae2fd17adb1f0334fd9177e03cd57e7fd11ae193d",
+        "result": {
+          "executed_invocations": 1,
+          "execution_graph_digest": "9c0279341a5bc64cf09572aace0e191b74d81e40f7e91a800e9b35ed1bae477d",
+          "output": "negative",
+          "program_digest": "29eaa1fd4b262933e999841ae2fd17adb1f0334fd9177e03cd57e7fd11ae193d",
+          "verification_chain_digest": "c7bb79947e2b9c343bd93d0060173044d4c2634b1e68f7f25c1e068615b9b0ad",
+          "verified": true
+        },
+        "state": "completed",
+        "task_id": "task-00000001-05117c7d14be"
+      },
+      "app_bytes": 96693297
+    }
+  }
+}

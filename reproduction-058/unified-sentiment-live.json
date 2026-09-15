@@ -1,0 +1,376 @@
+{
+  "experiment": 58,
+  "result": {
+    "passed": true,
+    "status": "observed",
+    "browser_version": "Chrome/152.0.7977.84",
+    "availability": "available",
+    "readiness": {
+      "passed": true,
+      "results": [
+        {
+          "text": "i love this excellent lesson",
+          "expected": "positive",
+          "label": "positive",
+          "passed": true
+        },
+        {
+          "text": "i hated this awful lesson",
+          "expected": "negative",
+          "label": "negative",
+          "passed": true
+        }
+      ]
+    },
+    "eval_total": 8,
+    "eval_passed": 8,
+    "eval_rows": [
+      {
+        "text": "excellent helpful feedback",
+        "expected": "positive",
+        "label": "positive",
+        "route": "native",
+        "program_digest": "e81543280105bf99e4bca78cf2647d70b45dacb482c149d3ce5e789b3c19b01d",
+        "execution_graph_digest": "0e8abae224ca8eb768aea9de870e6ea3d4fee3adddaab9624f444a3095dabd12",
+        "verification_chain_digest": "c6f9cd01969e6a31a0c522eafe418c5d5dd4d5b27b00db8ecf9235311cabb85d",
+        "passed": true
+      },
+      {
+        "text": "i enjoyed the clear lesson",
+        "expected": "positive",
+        "label": "positive",
+        "route": "native",
+        "program_digest": "64bc0af19c7b58fa399747cebd3f058874ad6555ae25b270080609c665baa892",
+        "execution_graph_digest": "3723a3cfbc01e9d5c1c76a2a08105e2e77e23dcf1077e1ddd4301f5182e3344b",
+        "verification_chain_digest": "c6f9cd01969e6a31a0c522eafe418c5d5dd4d5b27b00db8ecf9235311cabb85d",
+        "passed": true
+      },
+      {
+        "text": "good supportive tutor",
+        "expected": "positive",
+        "label": "positive",
+        "route": "native",
+        "program_digest": "82a8614ee8a86d01665299f8e9f731472c653fae005ef78f5a00ae5bd3aa7561",
+        "execution_graph_digest": "b56ef84abb9161420ffad58b628e6bad516007f6cfc2a45a3f2305bc5b3c3ed8",
+        "verification_chain_digest": "c6f9cd01969e6a31a0c522eafe418c5d5dd4d5b27b00db8ecf9235311cabb85d",
+        "passed": true
+      },
+      {
+        "text": "wonderful useful practice",
+        "expected": "positive",
+        "label": "positive",
+        "route": "native",
+        "program_digest": "cea70b7f7406e9928bcc3dfddb336eb02f23aae2c223ecc56d0ffff10f781b31",
+        "execution_graph_digest": "0628b97172a582341276e0095e523b2b4fa6e72adb383670b2acae53558a9402",
+        "verification_chain_digest": "c6f9cd01969e6a31a0c522eafe418c5d5dd4d5b27b00db8ecf9235311cabb85d",
+        "passed": true
+      },
+      {
+        "text": "terrible confusing feedback",
+        "expected": "negative",
+        "label": "negative",
+        "route": "native",
+        "program_digest": "244782c3bea33695182a9f1b230f3dc35adf35619efd888feb6a5ed63923f7e2",
+        "execution_graph_digest": "edc59966f071cf6ac4c581d0936e8db4426a87bf5d9f1d99c60af9052c7d51fb",
+        "verification_chain_digest": "d5daf754f3578734436556f8bb2d860e9dc842405f0df1415d2220d8f16d736b",
+        "passed": true
+      },
+      {
+        "text": "i hated the bad lesson",
+        "expected": "negative",
+        "label": "negative",
+        "route": "native",
+        "program_digest": "19caf77d2d8155ebf09236f9c4b0d3b2394b57e222b4e44cc7d33d67fec50b96",
+        "execution_graph_digest": "938d52fcd91cbbf722daf648c74b1b89798a582d57ef0673d20742c2984c4d27",
+        "verification_chain_digest": "d5daf754f3578734436556f8bb2d860e9dc842405f0df1415d2220d8f16d736b",
+        "passed": true
+      },
+      {
+        "text": "rude unhelpful tutor",
+        "expected": "negative",
+        "label": "negative",
+        "route": "native",
+        "program_digest": "e9a4dd092b0e2056df42085a8dcf32ea5750639b3990e4f2e91d8bebe5592b54",
+        "execution_graph_digest": "ec8620374e317d173b543e6e9c72a3b3dfab602c5dcd81f40489b4900e0aee08",
+        "verification_chain_digest": "d5daf754f3578734436556f8bb2d860e9dc842405f0df1415d2220d8f16d736b",
+        "passed": true
+      },
+      {
+        "text": "awful useless practice",
+        "expected": "negative",
+        "label": "negative",
+        "route": "native",
+        "program_digest": "31b41af6588b0b0ed4e382ca0a35d7f07f9f835265cf361c0fed73e436fa9428",
+        "execution_graph_digest": "a82e109f7c4bb6ed2cb0df0082904f56c9df89415a11dd0a3084985657fcfd6d",
+        "verification_chain_digest": "d5daf754f3578734436556f8bb2d860e9dc842405f0df1415d2220d8f16d736b",
+        "passed": true
+      }
+    ],
+    "offline_during_challenge_and_eval": true,
+    "external_page_requests": [],
+    "external_page_request_count": 0,
+    "diagnostics": {
+      "discovery": {
+        "apiPresent": true,
+        "availability": "available"
+      },
+      "prepare": {
+        "ok": true,
+        "availabilityBeforeCreate": "available",
+        "downloadProgressEvents": [
+          0,
+          1
+        ],
+        "availabilityAfterCreate": "available",
+        "contextWindow": 9216
+      },
+      "calls": [
+        {
+          "readiness": true,
+          "text": "i love this excellent lesson",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": true,
+          "text": "i hated this awful lesson",
+          "label": "negative",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "excellent helpful feedback",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "i enjoyed the clear lesson",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "good supportive tutor",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "wonderful useful practice",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "terrible confusing feedback",
+          "label": "negative",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "i hated the bad lesson",
+          "label": "negative",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "rude unhelpful tutor",
+          "label": "negative",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "awful useless practice",
+          "label": "negative",
+          "ok": true
+        }
+      ]
+    },
+    "integration": {
+      "passed": true,
+      "contract_digest": "518de7a8cb89ca6e69c04cee1d32c2197f3a5c37e4c5869b959f770cc9a5d270",
+      "native_eval_rows": [
+        {
+          "text": "excellent helpful feedback",
+          "expected": "positive",
+          "label": "positive",
+          "route": "native",
+          "program_digest": "e81543280105bf99e4bca78cf2647d70b45dacb482c149d3ce5e789b3c19b01d",
+          "execution_graph_digest": "0e8abae224ca8eb768aea9de870e6ea3d4fee3adddaab9624f444a3095dabd12",
+          "verification_chain_digest": "c6f9cd01969e6a31a0c522eafe418c5d5dd4d5b27b00db8ecf9235311cabb85d",
+          "passed": true
+        },
+        {
+          "text": "i enjoyed the clear lesson",
+          "expected": "positive",
+          "label": "positive",
+          "route": "native",
+          "program_digest": "64bc0af19c7b58fa399747cebd3f058874ad6555ae25b270080609c665baa892",
+          "execution_graph_digest": "3723a3cfbc01e9d5c1c76a2a08105e2e77e23dcf1077e1ddd4301f5182e3344b",
+          "verification_chain_digest": "c6f9cd01969e6a31a0c522eafe418c5d5dd4d5b27b00db8ecf9235311cabb85d",
+          "passed": true
+        },
+        {
+          "text": "good supportive tutor",
+          "expected": "positive",
+          "label": "positive",
+          "route": "native",
+          "program_digest": "82a8614ee8a86d01665299f8e9f731472c653fae005ef78f5a00ae5bd3aa7561",
+          "execution_graph_digest": "b56ef84abb9161420ffad58b628e6bad516007f6cfc2a45a3f2305bc5b3c3ed8",
+          "verification_chain_digest": "c6f9cd01969e6a31a0c522eafe418c5d5dd4d5b27b00db8ecf9235311cabb85d",
+          "passed": true
+        },
+        {
+          "text": "wonderful useful practice",
+          "expected": "positive",
+          "label": "positive",
+          "route": "native",
+          "program_digest": "cea70b7f7406e9928bcc3dfddb336eb02f23aae2c223ecc56d0ffff10f781b31",
+          "execution_graph_digest": "0628b97172a582341276e0095e523b2b4fa6e72adb383670b2acae53558a9402",
+          "verification_chain_digest": "c6f9cd01969e6a31a0c522eafe418c5d5dd4d5b27b00db8ecf9235311cabb85d",
+          "passed": true
+        },
+        {
+          "text": "terrible confusing feedback",
+          "expected": "negative",
+          "label": "negative",
+          "route": "native",
+          "program_digest": "244782c3bea33695182a9f1b230f3dc35adf35619efd888feb6a5ed63923f7e2",
+          "execution_graph_digest": "edc59966f071cf6ac4c581d0936e8db4426a87bf5d9f1d99c60af9052c7d51fb",
+          "verification_chain_digest": "d5daf754f3578734436556f8bb2d860e9dc842405f0df1415d2220d8f16d736b",
+          "passed": true
+        },
+        {
+          "text": "i hated the bad lesson",
+          "expected": "negative",
+          "label": "negative",
+          "route": "native",
+          "program_digest": "19caf77d2d8155ebf09236f9c4b0d3b2394b57e222b4e44cc7d33d67fec50b96",
+          "execution_graph_digest": "938d52fcd91cbbf722daf648c74b1b89798a582d57ef0673d20742c2984c4d27",
+          "verification_chain_digest": "d5daf754f3578734436556f8bb2d860e9dc842405f0df1415d2220d8f16d736b",
+          "passed": true
+        },
+        {
+          "text": "rude unhelpful tutor",
+          "expected": "negative",
+          "label": "negative",
+          "route": "native",
+          "program_digest": "e9a4dd092b0e2056df42085a8dcf32ea5750639b3990e4f2e91d8bebe5592b54",
+          "execution_graph_digest": "ec8620374e317d173b543e6e9c72a3b3dfab602c5dcd81f40489b4900e0aee08",
+          "verification_chain_digest": "d5daf754f3578734436556f8bb2d860e9dc842405f0df1415d2220d8f16d736b",
+          "passed": true
+        },
+        {
+          "text": "awful useless practice",
+          "expected": "negative",
+          "label": "negative",
+          "route": "native",
+          "program_digest": "31b41af6588b0b0ed4e382ca0a35d7f07f9f835265cf361c0fed73e436fa9428",
+          "execution_graph_digest": "a82e109f7c4bb6ed2cb0df0082904f56c9df89415a11dd0a3084985657fcfd6d",
+          "verification_chain_digest": "d5daf754f3578734436556f8bb2d860e9dc842405f0df1415d2220d8f16d736b",
+          "passed": true
+        }
+      ],
+      "managed_eval_rows": [
+        {
+          "text": "excellent helpful feedback",
+          "expected": "positive",
+          "label": "positive",
+          "route": "managed",
+          "program_digest": "e81543280105bf99e4bca78cf2647d70b45dacb482c149d3ce5e789b3c19b01d",
+          "execution_graph_digest": "0e8abae224ca8eb768aea9de870e6ea3d4fee3adddaab9624f444a3095dabd12",
+          "verification_chain_digest": "c6f9cd01969e6a31a0c522eafe418c5d5dd4d5b27b00db8ecf9235311cabb85d",
+          "passed": true
+        },
+        {
+          "text": "i enjoyed the clear lesson",
+          "expected": "positive",
+          "label": "positive",
+          "route": "managed",
+          "program_digest": "64bc0af19c7b58fa399747cebd3f058874ad6555ae25b270080609c665baa892",
+          "execution_graph_digest": "3723a3cfbc01e9d5c1c76a2a08105e2e77e23dcf1077e1ddd4301f5182e3344b",
+          "verification_chain_digest": "c6f9cd01969e6a31a0c522eafe418c5d5dd4d5b27b00db8ecf9235311cabb85d",
+          "passed": true
+        },
+        {
+          "text": "good supportive tutor",
+          "expected": "positive",
+          "label": "positive",
+          "route": "managed",
+          "program_digest": "82a8614ee8a86d01665299f8e9f731472c653fae005ef78f5a00ae5bd3aa7561",
+          "execution_graph_digest": "b56ef84abb9161420ffad58b628e6bad516007f6cfc2a45a3f2305bc5b3c3ed8",
+          "verification_chain_digest": "c6f9cd01969e6a31a0c522eafe418c5d5dd4d5b27b00db8ecf9235311cabb85d",
+          "passed": true
+        },
+        {
+          "text": "wonderful useful practice",
+          "expected": "positive",
+          "label": "positive",
+          "route": "managed",
+          "program_digest": "cea70b7f7406e9928bcc3dfddb336eb02f23aae2c223ecc56d0ffff10f781b31",
+          "execution_graph_digest": "0628b97172a582341276e0095e523b2b4fa6e72adb383670b2acae53558a9402",
+          "verification_chain_digest": "c6f9cd01969e6a31a0c522eafe418c5d5dd4d5b27b00db8ecf9235311cabb85d",
+          "passed": true
+        },
+        {
+          "text": "terrible confusing feedback",
+          "expected": "negative",
+          "label": "negative",
+          "route": "managed",
+          "program_digest": "244782c3bea33695182a9f1b230f3dc35adf35619efd888feb6a5ed63923f7e2",
+          "execution_graph_digest": "edc59966f071cf6ac4c581d0936e8db4426a87bf5d9f1d99c60af9052c7d51fb",
+          "verification_chain_digest": "d5daf754f3578734436556f8bb2d860e9dc842405f0df1415d2220d8f16d736b",
+          "passed": true
+        },
+        {
+          "text": "i hated the bad lesson",
+          "expected": "negative",
+          "label": "negative",
+          "route": "managed",
+          "program_digest": "19caf77d2d8155ebf09236f9c4b0d3b2394b57e222b4e44cc7d33d67fec50b96",
+          "execution_graph_digest": "938d52fcd91cbbf722daf648c74b1b89798a582d57ef0673d20742c2984c4d27",
+          "verification_chain_digest": "d5daf754f3578734436556f8bb2d860e9dc842405f0df1415d2220d8f16d736b",
+          "passed": true
+        },
+        {
+          "text": "rude unhelpful tutor",
+          "expected": "negative",
+          "label": "negative",
+          "route": "managed",
+          "program_digest": "e9a4dd092b0e2056df42085a8dcf32ea5750639b3990e4f2e91d8bebe5592b54",
+          "execution_graph_digest": "ec8620374e317d173b543e6e9c72a3b3dfab602c5dcd81f40489b4900e0aee08",
+          "verification_chain_digest": "d5daf754f3578734436556f8bb2d860e9dc842405f0df1415d2220d8f16d736b",
+          "passed": true
+        },
+        {
+          "text": "awful useless practice",
+          "expected": "negative",
+          "label": "negative",
+          "route": "managed",
+          "program_digest": "31b41af6588b0b0ed4e382ca0a35d7f07f9f835265cf361c0fed73e436fa9428",
+          "execution_graph_digest": "a82e109f7c4bb6ed2cb0df0082904f56c9df89415a11dd0a3084985657fcfd6d",
+          "verification_chain_digest": "d5daf754f3578734436556f8bb2d860e9dc842405f0df1415d2220d8f16d736b",
+          "passed": true
+        }
+      ],
+      "same_program_and_graph_for_all_cases": true,
+      "native_before_managed": {
+        "artifact_acquisitions": 0,
+        "http_requests": 0,
+        "managed_neural_inferences": 0
+      },
+      "managed_artifact_acquisitions": 2,
+      "managed_artifact_commits": 2,
+      "managed_http_requests": 2,
+      "managed_neural_inferences": 8,
+      "native_bind_preferred_route": "native",
+      "managed_bind_preferred_route": "managed",
+      "native_attestation_digest": "8aff4f62946e2f029ed905431b5a0a98b6a9afa6773a886ded6bf661208bec08",
+      "native_semantic_evidence_digest": "72b872c83d6f947eb9825b7b03a2b2685cda590fc9736f598e783acdd570ea3f",
+      "managed_semantic_evidence_digest": "sha256:d47e3835c532f48a6869b69b84d01776387619e255fb97d2b063ed8a2e70d409",
+      "external_ai_api_calls": 0
+    },
+    "external_ai_api_calls": 0
+  }
+}

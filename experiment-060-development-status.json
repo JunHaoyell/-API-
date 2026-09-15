@@ -1,0 +1,37 @@
+{
+  "experiment": 60,
+  "revision": "initial-frozen",
+  "title": "Metamorphic Cross-Route Verification Without Known Labels",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-15",
+  "verification_rules": ["equals_ref", "not_equals_ref"],
+  "target": {
+    "host_os": "macos",
+    "browser": "Chrome/152.0.7977.84",
+    "browser_context_offline": true,
+    "readiness_controls": "2/2",
+    "metamorphic_relations": "4/4",
+    "invariance_relations": "2/2",
+    "polarity_reversal_relations": "2/2",
+    "cross_route_invocations_per_relation": 4,
+    "case_specific_expected_labels_in_bytecode": false,
+    "relation_violation_control_rejected": true,
+    "transformed_value_committed_on_failure": false,
+    "external_page_requests": 0,
+    "external_ai_api_calls": 0
+  },
+  "managed_execution": {
+    "local_model_http_requests": 2,
+    "verified_artifact_acquisitions": 2,
+    "artifact_commits": 2,
+    "learned_mlp_forward_passes": 10
+  },
+  "tests": {
+    "targeted": "6/6",
+    "full_regression": "539/539",
+    "expected_skips": 1,
+    "result": "OK"
+  },
+  "evidence_file": "reproduction-060/metamorphic-sentiment-live.json",
+  "claim_boundary": "Four controlled binary-sentiment relations on one Mac. Relations constrain outputs without ground-truth labels but do not prove truth, transformation validity, broad language equivalence, or independence of route errors."
+}

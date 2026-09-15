@@ -1,0 +1,33 @@
+{
+  "experiment": 57,
+  "revision": "initial-frozen",
+  "title": "Real ONNX Runtime Through the Unified Capability Lease",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-14",
+  "target_mac": {
+    "real_onnxruntime_execution": true,
+    "runtime_family": "ONNX Runtime/CPUExecutionProvider",
+    "platform_sandbox_backend": "darwin-seatbelt-experimental",
+    "native_inference_calls_cold": 1,
+    "native_inference_calls_warm": 1,
+    "worker_artifact_rehash_bytes_cold": 0,
+    "worker_artifact_rehash_bytes_warm": 0,
+    "cold_acquisition_calls": 1,
+    "cold_source_opens": 1,
+    "cold_artifact_commits": 1,
+    "warm_acquisition_calls": 0,
+    "warm_source_opens": 0,
+    "external_ai_api_calls": 0
+  },
+  "program_digest": "9926d0ea9a033f2e1262d56be758f78177e59a86f5680eecb55ed77b7ac9ddc2",
+  "cold_and_warm_execution_graph_digest": "5967a16e7fa40052c113764464b069c02ce948f7c5a25f946407e9870e8c66fb",
+  "cold_and_warm_output": "sha256:a62fb5cd892c5bfdab155a7cac5752ee3c768faf8db2b140fa65e33a178b81c5",
+  "tests": {
+    "targeted": "6/6",
+    "full_regression": "512/512",
+    "expected_skips": 1,
+    "result": "OK"
+  },
+  "evidence_file": "reproduction-057/unified-onnx-live.json",
+  "claim_boundary": "Real target-Mac ONNX managed route through unified cap.bind, exact local-source acquisition, sandboxed inference and source-free warm restart. Does not establish live native-platform/managed switching or an independent bind-time semantic challenge across both routes."
+}

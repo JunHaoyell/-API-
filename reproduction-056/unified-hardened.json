@@ -1,0 +1,73 @@
+{
+  "experiment": 56,
+  "mode": "hardened",
+  "boundary": "application-owned route binding vs verified unified host binding",
+  "total": 10,
+  "adversarial": 8,
+  "positive_controls": 2,
+  "boundary_failures": 0,
+  "false_rejects": 0,
+  "external_ai_api_calls": 0,
+  "results": [
+    {
+      "case": "provider_metadata_in_bytecode",
+      "expected_accept": false,
+      "observed_accept": false,
+      "passed": true
+    },
+    {
+      "case": "forged_external_lease",
+      "expected_accept": false,
+      "observed_accept": false,
+      "passed": true
+    },
+    {
+      "case": "unified_contract_tamper",
+      "expected_accept": false,
+      "observed_accept": false,
+      "passed": true
+    },
+    {
+      "case": "invalid_native_evidence_falls_back",
+      "expected_accept": true,
+      "observed_accept": true,
+      "passed": true
+    },
+    {
+      "case": "untrusted_managed_candidate_filtered",
+      "expected_accept": true,
+      "observed_accept": true,
+      "passed": true
+    },
+    {
+      "case": "bad_download_falls_back",
+      "expected_accept": true,
+      "observed_accept": true,
+      "passed": true
+    },
+    {
+      "case": "post_bind_implementation_swap",
+      "expected_accept": false,
+      "observed_accept": false,
+      "passed": true
+    },
+    {
+      "case": "no_verified_route",
+      "expected_accept": false,
+      "observed_accept": false,
+      "passed": true
+    },
+    {
+      "case": "verified_native_route",
+      "expected_accept": true,
+      "observed_accept": true,
+      "passed": true
+    },
+    {
+      "case": "signed_download_route",
+      "expected_accept": true,
+      "observed_accept": true,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "experiment": 63,
+  "revision": "initial-frozen",
+  "title": "Native macOS Technical Preview App",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-15",
+  "artifact": "dist/VDNC Preview.app",
+  "target_mac": {
+    "native_binary": "Mach-O 64-bit arm64",
+    "ui_framework": "AppKit",
+    "ad_hoc_signature_valid_after_execution": true,
+    "daemon_auto_start": true,
+    "daemon_cleanup_on_app_exit": true,
+    "high_level_intent_compilation": true,
+    "signed_local_neural_inference": true,
+    "verified_result_returned": true,
+    "manual_model_download_required": false,
+    "api_key_required": false,
+    "external_ai_api_calls": 0
+  },
+  "probe": "6/6",
+  "tests": {
+    "preview_runtime": "4/4",
+    "full_regression": "560/560",
+    "expected_skips": 1,
+    "result": "OK"
+  },
+  "evidence_file": "reproduction-063/native-app.json",
+  "claim_boundary": "Working technical preview on the research Mac. Ad-hoc signed, target-Python-dependent, English binary sentiment only; not notarized or ready for distribution."
+}

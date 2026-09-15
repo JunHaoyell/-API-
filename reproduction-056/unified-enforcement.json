@@ -1,0 +1,118 @@
+{
+  "experiment": 56,
+  "boundary": "automatic verified binding across native and signed managed implementations",
+  "total": 26,
+  "passed": 26,
+  "failed": 0,
+  "program_digest": "55d615e35f72b722c62cfd631b97dc0a15919811f6e3001a756937bf72774353",
+  "execution_graph_digest": "4f60144fbb790c9bde6f869766f63a8f598f9780467eb01b659296b60134be6c",
+  "verification_chain_digest": "5f29280e7f536ec681f4dc86963bbe84f451ec3ea4b975817fe082fa40d15044",
+  "external_ai_api_calls": 0,
+  "results": [
+    {
+      "name": "automatic_cap_bind_native",
+      "passed": true
+    },
+    {
+      "name": "native_route_preferred",
+      "passed": true
+    },
+    {
+      "name": "native_route_zero_managed_loader",
+      "passed": true
+    },
+    {
+      "name": "native_route_zero_artifact_download",
+      "passed": true
+    },
+    {
+      "name": "automatic_cap_bind_managed",
+      "passed": true
+    },
+    {
+      "name": "cold_artifact_acquired",
+      "passed": true
+    },
+    {
+      "name": "verified_artifact_loader_executed_once",
+      "passed": true
+    },
+    {
+      "name": "same_program_digest_across_routes",
+      "passed": true
+    },
+    {
+      "name": "same_public_execution_evidence",
+      "passed": true
+    },
+    {
+      "name": "native_runtime_failure_managed_fallback",
+      "passed": true
+    },
+    {
+      "name": "invalid_native_filtered_before_invoke",
+      "passed": true
+    },
+    {
+      "name": "bad_artifact_source_fallback",
+      "passed": true
+    },
+    {
+      "name": "bad_artifact_never_reaches_loader",
+      "passed": true
+    },
+    {
+      "name": "untrusted_publisher_filtered",
+      "passed": true
+    },
+    {
+      "name": "untrusted_artifact_not_downloaded",
+      "passed": true
+    },
+    {
+      "name": "no_route_preexecution_reject",
+      "passed": true
+    },
+    {
+      "name": "no_route_zero_loader_calls",
+      "passed": true
+    },
+    {
+      "name": "contract_digest_tamper_rejected",
+      "passed": true
+    },
+    {
+      "name": "provider_metadata_rejected_statically",
+      "passed": true
+    },
+    {
+      "name": "forged_opaque_lease_rejected",
+      "passed": true
+    },
+    {
+      "name": "post_bind_manifest_swap_rejected",
+      "passed": true
+    },
+    {
+      "name": "post_bind_publisher_revocation_rechecked",
+      "passed": true
+    },
+    {
+      "name": "missing_managed_semantic_evidence_rejected",
+      "passed": true
+    },
+    {
+      "name": "missing_semantic_evidence_zero_download",
+      "passed": true
+    },
+    {
+      "name": "external_lease_backward_compatible",
+      "passed": true
+    },
+    {
+      "name": "public_surface_route_blind",
+      "passed": true,
+      "leaks": []
+    }
+  ]
+}

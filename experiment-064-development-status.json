@@ -1,0 +1,39 @@
+{
+  "experiment": 64,
+  "revision": "initial-frozen",
+  "title": "Self-Contained macOS Runtime",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-15",
+  "artifact": "dist/VDNC Preview.app",
+  "target_mac": {
+    "native_app_binary": "Mach-O 64-bit arm64",
+    "embedded_python": "3.14 universal",
+    "installed_python_runtime_required": false,
+    "python_prefix_embedded": true,
+    "required_modules_embedded": true,
+    "user_site_packages_disabled": true,
+    "installed_python_framework_dynamic_loads": 0,
+    "embedded_dynamic_images": 34,
+    "deep_ad_hoc_signature_valid": true,
+    "signed_local_neural_inference": true,
+    "verified_result_returned": true,
+    "manual_model_download_required": false,
+    "api_key_required": false,
+    "external_ai_api_calls": 0
+  },
+  "artifact_metrics": {
+    "regular_file_bytes": 84436949,
+    "files": 1079,
+    "disk_usage_mib": 79
+  },
+  "probe": "10/10",
+  "native_app_subprobe": "6/6",
+  "tests": {
+    "targeted": "9/9",
+    "full_regression": "565/565",
+    "expected_skips": 1,
+    "result": "OK"
+  },
+  "evidence_file": "reproduction-064/bundled-runtime.json",
+  "claim_boundary": "Self-contained runtime for the tested Apple Silicon Mac App path. Build still needs Python.org 3.14 and Apple tools; artifact is ad-hoc signed, unnotarized, single-capability, and not yet clean-machine validated."
+}

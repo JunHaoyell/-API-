@@ -1,0 +1,28 @@
+{
+  "experiment": 61,
+  "revision": "initial-frozen",
+  "title": "Durable Application Session Boundary",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-15",
+  "app_boundary": {
+    "atomic_state_persistence": true,
+    "idempotent_submission": true,
+    "different_program_key_conflict_rejected": true,
+    "verified_only_result_publication": true,
+    "running_crash_recovers_as_interrupted": true,
+    "partial_result_cleared_on_recovery": true,
+    "interrupted_retry_supported": true,
+    "failure_message_redacted": true,
+    "public_route_identity_exposed": false,
+    "canonical_store_digest_checked": true
+  },
+  "probe": "10/10",
+  "tests": {
+    "targeted": "10/10",
+    "full_regression": "549/549",
+    "expected_skips": 1,
+    "result": "OK"
+  },
+  "evidence_file": "reproduction-061/app-session.json",
+  "claim_boundary": "Durable single-process application session boundary. Not yet authenticated IPC, multi-writer coordination, cancellation, streaming progress, a desktop UI, or malicious-local-tamper protection."
+}

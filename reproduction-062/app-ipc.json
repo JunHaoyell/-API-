@@ -1,0 +1,45 @@
+{
+  "experiment": 62,
+  "result": {
+    "passed": true,
+    "checks": {
+      "authenticated_verified_completion": true,
+      "wrong_token_rejected": true,
+      "second_writer_rejected": true,
+      "owner_only_runtime_files": true,
+      "queued_cancel_has_no_result": true,
+      "public_result_route_blind": true
+    },
+    "passed_checks": 6,
+    "total_checks": 6,
+    "permissions": {
+      "directory": "0o700",
+      "token": "0o600",
+      "socket": "0o600"
+    },
+    "sample_completed": {
+      "attempt": 1,
+      "progress": "verified_result_committed",
+      "request_digest": "c244cfb5afe3dcd8341e509654a41261b4bf2c4af500ae975a273484f185c40c",
+      "result": {
+        "executed_invocations": 2,
+        "execution_graph_digest": "db96e8501cd21da5bc917bf9f0cb5f57cd39d1cdfd8ef8047732120b5a0d75d5",
+        "output": {
+          "result": 7
+        },
+        "program_digest": "c244cfb5afe3dcd8341e509654a41261b4bf2c4af500ae975a273484f185c40c",
+        "verification_chain_digest": "2f2b167898e951708aaabfdfc4fe2c1458e74f33ebbf02f7312d94fb29caddec",
+        "verified": true
+      },
+      "state": "completed",
+      "task_id": "task-00000001-c5dc7e3e365b"
+    },
+    "sample_cancelled": {
+      "attempt": 0,
+      "progress": "cancelled_without_result_commit",
+      "request_digest": "c244cfb5afe3dcd8341e509654a41261b4bf2c4af500ae975a273484f185c40c",
+      "state": "cancelled",
+      "task_id": "task-00000002-6bc4ccf61c49"
+    }
+  }
+}

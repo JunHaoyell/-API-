@@ -1,0 +1,48 @@
+{
+  "experiment": 56,
+  "revision": "initial-frozen",
+  "title": "Unified Native / Signed-Managed Capability Binding",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-12",
+  "capability_binding": {
+    "cap_bind_external_lease_required": false,
+    "trusted_lease_resolver": true,
+    "explicit_lease_backward_compatible": true,
+    "native_route_preferred": true,
+    "managed_route_signed_acquisition": true,
+    "native_to_managed_runtime_fallback": true
+  },
+  "unified_contract": {
+    "binds_native_contract_digest": true,
+    "binds_managed_capability_manifest": true,
+    "binds_semantic_profile": true,
+    "managed_semantic_evidence_ed25519_signed": true,
+    "managed_semantic_evidence_binds_implementation_manifest": true
+  },
+  "deterministic_boundary": {
+    "legacy_adversarial_failures": "8/8",
+    "hardened_adversarial_failures": "0/8",
+    "positive_control_false_rejects": "0/2"
+  },
+  "enforcement": {
+    "passed": "26/26",
+    "program_digest": "55d615e35f72b722c62cfd631b97dc0a15919811f6e3001a756937bf72774353",
+    "execution_graph_digest": "4f60144fbb790c9bde6f869766f63a8f598f9780467eb01b659296b60134be6c",
+    "verification_chain_digest": "5f29280e7f536ec681f4dc86963bbe84f451ec3ea4b975817fe082fa40d15044",
+    "public_surface_route_blind": true,
+    "cold_managed_artifact_acquired": true,
+    "untrusted_or_semantically_unbound_artifact_downloads": 0,
+    "external_ai_api_calls": 0
+  },
+  "tests": {
+    "related": "53/53",
+    "full_regression": "506/506",
+    "expected_skips": 1,
+    "result": "OK"
+  },
+  "live_target_evidence": {
+    "new_live_run": false,
+    "required_next_gate": "same cap.bind bytecode over a real native target adapter and exact signed ONNX acquisition/sandbox route"
+  },
+  "claim_boundary": "Frozen for the deterministic architectural bridge, signed managed semantic authorization, route-blind evidence, fallback, and bind-to-invoke revalidation. Does not yet prove one live target host switching between a real native language-model adapter and a real downloaded ONNX model under the unified host."
+}

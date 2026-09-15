@@ -1,0 +1,30 @@
+{
+  "experiment": 62,
+  "revision": "initial-frozen",
+  "title": "Authenticated Local App IPC and Cooperative Cancellation",
+  "status": "frozen-for-stated-claim",
+  "date": "2026-09-15",
+  "protocol": "vdnc.app-ipc/1",
+  "target_mac": {
+    "unix_domain_socket_live": true,
+    "same_user_peer_check": true,
+    "bearer_token_bits": 256,
+    "constant_time_token_comparison": true,
+    "directory_mode": "0700",
+    "token_mode": "0600",
+    "socket_mode": "0600",
+    "single_writer_lock": true,
+    "wrong_token_rejected": true,
+    "second_writer_rejected": true,
+    "cancelled_result_committed": false
+  },
+  "probe": "6/6",
+  "tests": {
+    "targeted": "17/17",
+    "full_regression": "556/556",
+    "expected_skips": 1,
+    "result": "OK"
+  },
+  "evidence_file": "reproduction-062/app-ipc.json",
+  "claim_boundary": "Authenticated same-user local IPC, single daemon writer, progress phases and cooperative cancellation commit fencing. Not Keychain-backed authentication, launchd management, hard execution kill, signed app packaging or a desktop UI."
+}

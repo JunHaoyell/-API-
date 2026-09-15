@@ -1,0 +1,41 @@
+{
+  "experiment": 57,
+  "passed": false,
+  "program_digest": "9926d0ea9a033f2e1262d56be758f78177e59a86f5680eecb55ed77b7ac9ddc2",
+  "cold_output": "sha256:a62fb5cd892c5bfdab155a7cac5752ee3c768faf8db2b140fa65e33a178b81c5",
+  "warm_output": "sha256:a62fb5cd892c5bfdab155a7cac5752ee3c768faf8db2b140fa65e33a178b81c5",
+  "expected_output": "sha256:a62fb5cd892c5bfdab155a7cac5752ee3c768faf8db2b140fa65e33a178b81c5",
+  "cold_graph_digest": "5967a16e7fa40052c113764464b069c02ce948f7c5a25f946407e9870e8c66fb",
+  "warm_graph_digest": "5967a16e7fa40052c113764464b069c02ce948f7c5a25f946407e9870e8c66fb",
+  "cold_bind_route": "managed",
+  "warm_bind_route": "managed",
+  "cold_worker": {
+    "wall_millis": 59.915250007179566,
+    "cpu_millis": 49.270576000000005,
+    "peak_rss_delta_bytes": 2883584,
+    "exit_code": 0,
+    "artifact_rehash_bytes": 0,
+    "platform_sandbox_backend": "darwin-seatbelt-experimental",
+    "native_inference_calls": 1,
+    "native_output": [
+      0.06530820578336716,
+      -0.031824901700019836
+    ],
+    "runtime_family": "ONNX Runtime/CPUExecutionProvider"
+  },
+  "warm_worker": {
+    "wall_millis": 53.622292005456984,
+    "cpu_millis": 47.38599599999998,
+    "peak_rss_delta_bytes": 2818048,
+    "exit_code": 0,
+    "artifact_rehash_bytes": 0,
+    "platform_sandbox_backend": "darwin-seatbelt-experimental",
+    "native_inference_calls": 1,
+    "native_output": [
+      0.06530820578336716,
+      -0.031824901700019836
+    ],
+    "runtime_family": "ONNX Runtime/CPUExecutionProvider"
+  },
+  "external_ai_api_calls": 0
+}

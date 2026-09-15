@@ -1,0 +1,32 @@
+{
+  "experiment": 63,
+  "result": {
+    "passed": true,
+    "checks": {
+      "native_mach_o": true,
+      "ad_hoc_signature_valid": true,
+      "native_app_started_daemon": true,
+      "signed_local_neural_result_verified": true,
+      "daemon_socket_removed_on_app_exit": true,
+      "external_ai_api_calls_zero": true
+    },
+    "passed_checks": 6,
+    "total_checks": 6,
+    "sample_result": {
+      "attempt": 1,
+      "progress": "verified_result_committed",
+      "request_digest": "29eaa1fd4b262933e999841ae2fd17adb1f0334fd9177e03cd57e7fd11ae193d",
+      "result": {
+        "executed_invocations": 1,
+        "execution_graph_digest": "9c0279341a5bc64cf09572aace0e191b74d81e40f7e91a800e9b35ed1bae477d",
+        "output": "negative",
+        "program_digest": "29eaa1fd4b262933e999841ae2fd17adb1f0334fd9177e03cd57e7fd11ae193d",
+        "verification_chain_digest": "c7bb79947e2b9c343bd93d0060173044d4c2634b1e68f7f25c1e068615b9b0ad",
+        "verified": true
+      },
+      "state": "completed",
+      "task_id": "task-00000001-4f2ebbfaec2e"
+    },
+    "app_bytes": 62972934
+  }
+}

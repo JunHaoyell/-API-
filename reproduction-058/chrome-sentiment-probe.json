@@ -1,0 +1,164 @@
+{
+  "experiment": 58,
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "result": {
+    "passed": true,
+    "status": "observed",
+    "browser_version": "Chrome/152.0.7977.84",
+    "availability": "available",
+    "readiness": {
+      "passed": true,
+      "results": [
+        {
+          "text": "i love this excellent lesson",
+          "expected": "positive",
+          "label": "positive",
+          "passed": true
+        },
+        {
+          "text": "i hated this awful lesson",
+          "expected": "negative",
+          "label": "negative",
+          "passed": true
+        }
+      ]
+    },
+    "eval_total": 8,
+    "eval_passed": 8,
+    "eval_rows": [
+      {
+        "text": "excellent helpful feedback",
+        "expected": "positive",
+        "label": "positive",
+        "passed": true
+      },
+      {
+        "text": "i enjoyed the clear lesson",
+        "expected": "positive",
+        "label": "positive",
+        "passed": true
+      },
+      {
+        "text": "good supportive tutor",
+        "expected": "positive",
+        "label": "positive",
+        "passed": true
+      },
+      {
+        "text": "wonderful useful practice",
+        "expected": "positive",
+        "label": "positive",
+        "passed": true
+      },
+      {
+        "text": "terrible confusing feedback",
+        "expected": "negative",
+        "label": "negative",
+        "passed": true
+      },
+      {
+        "text": "i hated the bad lesson",
+        "expected": "negative",
+        "label": "negative",
+        "passed": true
+      },
+      {
+        "text": "rude unhelpful tutor",
+        "expected": "negative",
+        "label": "negative",
+        "passed": true
+      },
+      {
+        "text": "awful useless practice",
+        "expected": "negative",
+        "label": "negative",
+        "passed": true
+      }
+    ],
+    "offline_during_challenge_and_eval": true,
+    "external_page_requests": [],
+    "external_page_request_count": 0,
+    "diagnostics": {
+      "discovery": {
+        "apiPresent": true,
+        "availability": "available"
+      },
+      "prepare": {
+        "ok": true,
+        "availabilityBeforeCreate": "available",
+        "downloadProgressEvents": [
+          0,
+          1
+        ],
+        "availabilityAfterCreate": "available",
+        "contextWindow": 9216
+      },
+      "calls": [
+        {
+          "readiness": true,
+          "text": "i love this excellent lesson",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": true,
+          "text": "i hated this awful lesson",
+          "label": "negative",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "excellent helpful feedback",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "i enjoyed the clear lesson",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "good supportive tutor",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "wonderful useful practice",
+          "label": "positive",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "terrible confusing feedback",
+          "label": "negative",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "i hated the bad lesson",
+          "label": "negative",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "rude unhelpful tutor",
+          "label": "negative",
+          "ok": true
+        },
+        {
+          "readiness": false,
+          "text": "awful useless practice",
+          "label": "negative",
+          "ok": true
+        }
+      ]
+    },
+    "external_ai_api_calls": 0
+  }
+}

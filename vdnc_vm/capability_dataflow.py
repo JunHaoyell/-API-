@@ -159,15 +159,21 @@ class DataflowStaticResult:
 
 
 class CapabilityDataflowStaticVerifier:
-    """Static information-flow verifier for Capability ISA v0.2-v0.5.
+    """Static information-flow verifier for Capability ISA v0.2-v0.6.
 
     Neural outputs are RAW until cap.verify. A downstream cap.invoke may reference only
     VERIFIED registers. This is the key Experiment 052 boundary: semantic verification
     is an information-flow gate, not merely a pre-return check.
     """
 
-    ALLOWED_OPS = {"cap.bind", "cap.invoke", "cap.verify", "cap.join", "cap.parallel", "cap.parallel.deadline", "ret"}
-    SUPPORTED_VERSIONS = {"vdnc-cap-isa/0.2", "vdnc-cap-isa/0.3", "vdnc-cap-isa/0.4", "vdnc-cap-isa/0.5"}
+    ALLOWED_OPS = {
+        "cap.bind", "cap.invoke", "cap.invoke.consensus", "cap.verify",
+        "cap.join", "cap.parallel", "cap.parallel.deadline", "ret",
+    }
+    SUPPORTED_VERSIONS = {
+        "vdnc-cap-isa/0.2", "vdnc-cap-isa/0.3", "vdnc-cap-isa/0.4",
+        "vdnc-cap-isa/0.5", "vdnc-cap-isa/0.6",
+    }
     RESERVED_METADATA_KEYS = {
         "provider", "provider_id", "model", "model_id", "backend", "backend_id",
         "runtime", "runtime_id", "api_surface", "adapter", "adapter_id", "os",
@@ -244,13 +250,15 @@ class CapabilityDataflowStaticVerifier:
                 reasons.append(f"unknown_or_vendor_opcode:{idx}:{inst.op}")
                 continue
             if inst.op == "cap.join" and program.version != "vdnc-cap-isa/0.3":
-                if program.version not in {"vdnc-cap-isa/0.3", "vdnc-cap-isa/0.4", "vdnc-cap-isa/0.5"}:
+                if program.version not in {"vdnc-cap-isa/0.3", "vdnc-cap-isa/0.4", "vdnc-cap-isa/0.5", "vdnc-cap-isa/0.6"}:
                     reasons.append(f"opcode_requires_v0.3:{idx}:cap.join")
             if inst.op == "cap.parallel" and program.version != "vdnc-cap-isa/0.4":
-                if program.version not in {"vdnc-cap-isa/0.4", "vdnc-cap-isa/0.5"}:
+                if program.version not in {"vdnc-cap-isa/0.4", "vdnc-cap-isa/0.5", "vdnc-cap-isa/0.6"}:
                     reasons.append(f"opcode_requires_v0.4:{idx}:cap.parallel")
-            if inst.op == "cap.parallel.deadline" and program.version != "vdnc-cap-isa/0.5":
+            if inst.op == "cap.parallel.deadline" and program.version not in {"vdnc-cap-isa/0.5", "vdnc-cap-isa/0.6"}:
                 reasons.append(f"opcode_requires_v0.5:{idx}:cap.parallel.deadline")
+            if inst.op == "cap.invoke.consensus" and program.version != "vdnc-cap-isa/0.6":
+                reasons.append(f"opcode_requires_v0.6:{idx}:cap.invoke.consensus")
             forbidden = self._forbidden_metadata_paths(inst.args)
             if forbidden:
                 reasons.append(f"provider_or_transport_metadata_forbidden:{idx}:{','.join(sorted(forbidden))}")
@@ -281,6 +289,40 @@ class CapabilityDataflowStaticVerifier:
                     reasons.append(f"invalid_invoke_request:{idx}")
                 else:
                     check_verified_refs(request, idx, "request")
+                if not isinstance(dst, str) or not dst.startswith("%"):
+                    reasons.append(f"invalid_register:{idx}")
+                elif dst in state:
+                    reasons.append(f"register_redefinition:{idx}:{dst}")
+                else:
+                    state[dst] = "raw"
+
+            elif inst.op == "cap.invoke.consensus":
+                required = {"lease", "dst", "request", "min_witnesses", "min_route_classes"}
+                if set(a) != required:
+                    reasons.append(f"invalid_consensus_invoke_shape:{idx}")
+                    continue
+                lease, dst, request = a.get("lease"), a.get("dst"), a.get("request")
+                min_witnesses = a.get("min_witnesses")
+                min_route_classes = a.get("min_route_classes")
+                if state.get(str(lease)) != "lease":
+                    reasons.append(f"consensus_invoke_without_verified_binding:{idx}")
+                if not isinstance(request, Mapping) or "payload" not in request:
+                    reasons.append(f"invalid_consensus_invoke_request:{idx}")
+                else:
+                    check_verified_refs(request, idx, "consensus_request")
+                if (
+                    isinstance(min_witnesses, bool)
+                    or not isinstance(min_witnesses, int)
+                    or not 2 <= min_witnesses <= 8
+                ):
+                    reasons.append(f"consensus_witness_count_invalid:{idx}")
+                if (
+                    isinstance(min_route_classes, bool)
+                    or not isinstance(min_route_classes, int)
+                    or not 2 <= min_route_classes <= 8
+                    or (isinstance(min_witnesses, int) and not isinstance(min_witnesses, bool) and min_route_classes > min_witnesses)
+                ):
+                    reasons.append(f"consensus_route_class_count_invalid:{idx}")
                 if not isinstance(dst, str) or not dst.startswith("%"):
                     reasons.append(f"invalid_register:{idx}")
                 elif dst in state:
@@ -430,6 +472,17 @@ class DataflowLeaseExecutor(Protocol):
         ...
 
 
+class DataflowLeaseResolver(Protocol):
+    """Trusted host-side resolver used by ``cap.bind``.
+
+    Application bytecode supplies only a capability slot. Provider, model,
+    backend, acquisition and cache selection remain outside the program.
+    """
+
+    def resolve(self, slot: DataflowCapabilitySlot) -> PortableCapabilityLease | None:
+        ...
+
+
 def _get_path(value: Any, path: str) -> Any:
     cur = value
     if not path:
@@ -464,7 +517,25 @@ def _verify_rules(value: Any, rules: list[Mapping[str, Any]], verified_registers
     failures: list[str] = []
     for rule in rules:
         kind = rule.get("type")
-        if kind == "json_object":
+        if kind == "equals":
+            if _canon(value) != _canon(rule.get("value")):
+                failures.append("equals:mismatch")
+        elif kind == "one_of":
+            allowed = rule.get("value")
+            if not isinstance(allowed, list) or not allowed or not any(
+                _canon(value) == _canon(candidate) for candidate in allowed
+            ):
+                failures.append("one_of:mismatch")
+        elif kind in {"equals_ref", "not_equals_ref"}:
+            try:
+                expected = _resolve_refs(rule.get("expected"), verified_registers)
+            except CapabilityDataflowError:
+                failures.append(f"{kind}:missing")
+            else:
+                equal = _canon(value) == _canon(expected)
+                if (kind == "equals_ref" and not equal) or (kind == "not_equals_ref" and equal):
+                    failures.append(f"{kind}:mismatch")
+        elif kind == "json_object":
             if not isinstance(value, Mapping):
                 failures.append("json_object")
         elif kind == "non_empty":
@@ -536,14 +607,27 @@ class CapabilityDataflowExecutionResult:
 
 
 class CapabilityDataflowVM:
-    def __init__(self, executor: DataflowLeaseExecutor, verifier: CapabilityDataflowStaticVerifier | None = None):
+    def __init__(
+        self,
+        executor: DataflowLeaseExecutor,
+        verifier: CapabilityDataflowStaticVerifier | None = None,
+        *,
+        lease_resolver: DataflowLeaseResolver | None = None,
+    ):
         self.executor = executor
         self.verifier = verifier or CapabilityDataflowStaticVerifier()
+        self.lease_resolver = lease_resolver
 
-    def run(self, program: CapabilityDataflowProgram, leases: Mapping[str, PortableCapabilityLease]) -> CapabilityDataflowExecutionResult:
+    def run(
+        self,
+        program: CapabilityDataflowProgram,
+        leases: Mapping[str, PortableCapabilityLease] | None = None,
+    ) -> CapabilityDataflowExecutionResult:
         static = self.verifier.verify(program)
         if not static.passed:
             raise CapabilityDataflowError("static_verification_failed:" + "|".join(static.reasons))
+
+        supplied_leases = leases or {}
 
         slots = {s.name: s for s in program.slots}
         bound: dict[str, PortableCapabilityLease] = {}
@@ -570,9 +654,12 @@ class CapabilityDataflowVM:
             if inst.op == "cap.bind":
                 slot_name = str(a["slot"])
                 slot = slots[slot_name]
-                lease = leases.get(slot_name)
+                lease = supplied_leases.get(slot_name)
+                if lease is None and self.lease_resolver is not None:
+                    lease = self.lease_resolver.resolve(slot)
                 if lease is None:
-                    raise CapabilityDataflowError(f"missing_external_lease:{slot_name}")
+                    reason = "capability_bind_unresolved" if self.lease_resolver is not None else "missing_external_lease"
+                    raise CapabilityDataflowError(f"{reason}:{slot_name}")
                 if lease.capability_id != slot.capability_id:
                     raise CapabilityDataflowError("lease_capability_mismatch")
                 if lease.contract_digest != slot.contract_digest:
@@ -598,6 +685,77 @@ class CapabilityDataflowVM:
                         _sha(_get_path(verified[reg], path)) for reg, path, _loc in refs if reg in verified
                     ],
                     "output_digest": _sha(output),
+                })
+
+            elif inst.op == "cap.invoke.consensus":
+                lease = bound[str(a["lease"])]
+                request = _resolve_refs(a["request"], verified)
+                invoke_consensus = getattr(self.executor, "invoke_consensus", None)
+                if not callable(invoke_consensus):
+                    raise execution_failure("runtime_consensus_executor_unavailable", idx)
+                fence_token = secrets.token_hex(16)
+                try:
+                    outcome = invoke_consensus(
+                        lease,
+                        request,
+                        int(a["min_witnesses"]),
+                        int(a["min_route_classes"]),
+                        fence_token,
+                    )
+                except Exception as exc:
+                    attempted = getattr(exc, "attempted_witnesses", 0)
+                    if isinstance(attempted, int) and not isinstance(attempted, bool) and attempted >= 0:
+                        invocations += attempted
+                    status = str(getattr(exc, "status", type(exc).__name__))
+                    raise execution_failure("runtime_consensus_failed:" + status, idx) from exc
+                required = {
+                    "fence_token", "output", "witness_count", "route_class_count",
+                    "attempted_witnesses", "agreement_digest",
+                }
+                if not isinstance(outcome, Mapping) or set(outcome) != required:
+                    raise execution_failure("runtime_consensus_outcome_invalid", idx)
+                witness_count = outcome.get("witness_count")
+                route_class_count = outcome.get("route_class_count")
+                attempted = outcome.get("attempted_witnesses")
+                valid_counts = all(
+                    isinstance(value, int) and not isinstance(value, bool)
+                    for value in (witness_count, route_class_count, attempted)
+                )
+                if (
+                    outcome.get("fence_token") != fence_token
+                    or not valid_counts
+                    or not 2 <= witness_count <= 8
+                    or not 2 <= route_class_count <= witness_count
+                    or witness_count < int(a["min_witnesses"])
+                    or route_class_count < int(a["min_route_classes"])
+                    or not witness_count <= attempted <= 8
+                ):
+                    raise execution_failure("runtime_consensus_outcome_invalid", idx)
+                output = outcome["output"]
+                expected_agreement = _sha({
+                    "request_digest": _sha(request),
+                    "output_digest": _sha(output),
+                    "witness_count": witness_count,
+                    "route_class_count": route_class_count,
+                })
+                if outcome.get("agreement_digest") != expected_agreement:
+                    raise execution_failure("runtime_consensus_agreement_digest_mismatch", idx)
+                invocations += attempted
+                dst = str(a["dst"])
+                raw[dst] = output
+                refs = CapabilityDataflowStaticVerifier._collect_refs(a["request"])
+                graph_nodes.append({
+                    "op": "cap.invoke.consensus",
+                    "instruction": idx,
+                    "request_digest": _sha(request),
+                    "input_value_digests": [
+                        _sha(_get_path(verified[reg], path)) for reg, path, _loc in refs if reg in verified
+                    ],
+                    "output_digest": _sha(output),
+                    "witness_count": witness_count,
+                    "route_class_count": route_class_count,
+                    "attempted_witnesses": attempted,
+                    "agreement_digest": expected_agreement,
                 })
 
             elif inst.op == "cap.verify":

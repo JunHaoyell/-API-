@@ -1,0 +1,9 @@
+# Experiment 063 — Native macOS Technical Preview App
+
+Experiment 063 turns the 062 IPC boundary into a double-clickable native macOS application. `VDNC Preview.app` is an arm64 AppKit bundle with a text field, execution status and verified result display. The user enters a short English review; the UI sends only a high-level `{type: sentiment, text}` intent. The daemon validates the exact intent shape and length, compiles provider-free Capability ISA bytecode, invokes the signed Experiment 035 local MLP and publishes the label only after VM verification.
+
+The bundle contains the Python VDNC runtime source and the small signed model/tokenizer resources. It starts the authenticated local daemon automatically and uses the 062 Unix socket protocol. Python bytecode writes are disabled inside the bundle so runtime execution cannot invalidate the application signature. The daemon monitors the native App parent process and removes its socket on App exit.
+
+The target-Mac end-to-end probe passes 6/6 checks: arm64 Mach-O executable, valid ad-hoc signature after execution, daemon startup from the native App, signed local neural result returned as VERIFIED, daemon socket cleanup on App exit, and zero external AI API calls. Four preview-runtime tests verify intent rejection, absence of case-specific expected answers, real local MLP inference and authenticated high-level intent submission. Full regression passes **560/560**, with one expected conditional skip. Evidence is `reproduction-063/native-app.json`.
+
+The generated artifact is `dist/VDNC Preview.app`. This is a working technical preview on the research Mac, not a distributable beta. It is ad-hoc signed, depends on the target machine's `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3`, supports only English binary sentiment, and has no Apple notarization, Keychain token, launchd service, bundled Python runtime, general task selector or polished accessibility/localization pass.
